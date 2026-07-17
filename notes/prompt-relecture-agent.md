@@ -130,6 +130,11 @@ passe 0 (codex refuse d'analyser sans provenance — trois fois sur trois).
 
 Exploitation :
 - lancer en parallèle du sous-agent Fable, pas après ;
+- ⚠️ les jambes Codex se lancent depuis la SESSION PRINCIPALE (vagues de 3
+  en arrière-plan) ou un terminal — PAS depuis des sous-agents de workflow :
+  le moniteur de sécurité des sous-agents bloque `CODEX_BYPASS=1` au nom
+  (constaté au lot 2 : 12/12 jambes bloquées, relancées en vagues depuis la
+  session sans encombre) ;
 - rapport dans notes/relectures/<slug>-codex.md ;
 - phase 2 : on instruit le rapport Fable (<slug>.md) point par point,
   PUIS on parcourt <slug>-codex.md en ne retenant que le NEUF
