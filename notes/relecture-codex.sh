@@ -6,9 +6,12 @@
 # Modèle gpt-5.6-sol, effort HIGH (le défaut du config.toml est medium),
 # sandbox read-only ; le rapport atterrit dans notes/relectures/<slug>-codex.md.
 #
-# IMPORTANT : à lancer depuis un terminal normal (ou « ! » dans Claude Code).
-# Depuis le bac à sable d'une session Claude, le bwrap de codex ne peut pas
-# démarrer (espaces de noms imbriqués interdits) — vérifié le 17 juillet 2026.
+# Deux modes de sandbox :
+# - défaut (terminal normal) : sandbox codex read-only (bwrap) ;
+# - CODEX_BYPASS=1 : --dangerously-bypass-approvals-and-sandbox, autorisé par
+#   Sébastien le 17 juillet 2026 POUR les lancements depuis une session
+#   Claude Code, où le bwrap de codex ne démarre pas (namespaces imbriqués)
+#   et où le bac à sable de la session fournit l'isolation externe.
 #
 # Le prompt ci-dessous est la version Codex du prompt de
 # notes/prompt-relecture-agent.md (adaptations : pas d'outil Write — c'est -o
@@ -22,7 +25,13 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 [ -f "$REPO/$CHEMIN" ] || { echo "introuvable : $REPO/$CHEMIN" >&2; exit 1; }
 OUT="$REPO/notes/relectures/${SLUG}-codex.md"
 
-codex exec -s read-only -m gpt-5.6-sol -c model_reasoning_effort="high" \
+if [ "${CODEX_BYPASS:-0}" = "1" ]; then
+  SANDBOX_ARGS="--dangerously-bypass-approvals-and-sandbox"
+else
+  SANDBOX_ARGS="-s read-only"
+fi
+
+codex exec $SANDBOX_ARGS -m gpt-5.6-sol -c model_reasoning_effort="high" \
   -C "$REPO" -o "$OUT" - <<PROMPT
 Tu relis un chapitre d'un cours de mathématiques « tout démontrer depuis ZF »,
 directement dans le dépôt local.
