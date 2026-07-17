@@ -8,10 +8,22 @@ Le pilote (ch. 2, 9, 10, 11, 12) est intégré et publié : 5 rapports dans
 est validé tel quel — quasi aucun faux positif, les rustines ★ ont attrapé
 l'angle mort produit-coupure (facture du ch. 8).
 
-**À relire : ch. 15 à 27** (13 chapitres). État exact du ch. 16 à vérifier —
-le plan du pilote le disait « déjà fait », la mémoire de la campagne n°2 non ;
-indice consigné pour le ch. 16 : la formation des graphes renvoie à la
-charpente du ch. 6 (annoncée pour ℤ/nℤ). Les lourds d'abord : 22, 24, 25.
+**ÉTAT (17 juillet 2026) : phase 1 du lot 2 TERMINÉE.** Les 26 rapports
+(13 Fable + 13 Codex, ch. 15-27) sont commités dans notes/relectures/
+(a28c2fe), tous relus au SHA 2330a69. **PHASE 2 À FAIRE — ordre d'attaque :**
+
+1. Instruire les 5 arrêts-passe-0 de Codex (un constat bloquant chacun,
+   proposition incluse) : ch. 19 (circularité), 22 (renvoi l. 76),
+   24 et 25 (renvois), 27 (glissement de quantificateur dans la promesse
+   fondatrice — constat de fond). Puis RELANCER Codex sur ces 5 chapitres
+   pour obtenir leurs passes A-E complètes.
+2. Intégration chapitre par chapitre, en commençant par le ch. 15 et par
+   les lacunes amont partagées (produits finis / récursion à rang,
+   |xy| = |x||y|, puissances entières). Méthode : rapport Fable instruit
+   point par point, PUIS rapport Codex dont on ne retient que le neuf
+   (convergences = confirmations). Un commit par chapitre, build +
+   contrôle KaTeX. Vigilance ch. 25/27 : c'est la comptabilité elle-même.
+   Les lourds : 22, 24, 25.
 
 Leçons du pilote pour l'orchestrateur du prochain lot :
 
