@@ -15,7 +15,14 @@ charpente du ch. 6 (annoncée pour ℤ/nℤ). Les lourds d'abord : 22, 24, 25.
 
 Leçons du pilote pour l'orchestrateur du prochain lot :
 
-1. Lancer par vagues de ~5 agents xhigh en parallèle (~30 min, ~800k tokens).
+1. Lancer par vagues de ~5 agents xhigh en parallèle (~30 min, ~800k tokens),
+   **plus un run Codex par chapitre** (gpt-5.6-sol, effort high, sandbox
+   read-only) via `notes/relecture-codex.sh <chemin> <slug>` — à lancer
+   depuis un terminal normal ou `!` dans Claude Code, JAMAIS depuis le bac
+   à sable d'une session Claude (bwrap imbriqué bloqué ; détails dans
+   `notes/prompt-relecture-agent.md`, section « Second relecteur croisé ») ;
+   rapport Codex dans `notes/relectures/<slug>-codex.md`, exploité en
+   phase 2 après le rapport Fable (ne retenir que le neuf, dédoublonner).
 2. **Traiter les retouches amont partagées avant les commits de chapitres**
    (au pilote : lemmes de composition au ch. 3, compatibilité/simplification
    de l'ordre au ch. 5, neutre multiplicatif au ch. 8) — plusieurs rapports

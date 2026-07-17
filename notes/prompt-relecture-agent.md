@@ -98,3 +98,42 @@ le rapport : rends-le complet et autonome.
   un commit par chapitre. Répercussions ch. 25/27 si badge rouge ou dette.
 - Après le pilote : les 13 restants (15-27 sauf 16 déjà fait… vérifier la
   mémoire relectures-cours-maths pour l'état exact).
+
+---
+
+## Second relecteur croisé : Codex CLI (ajouté 17 juillet 2026)
+
+Pourquoi : les angles morts de Fable sont STABLES d'une session à l'autre
+(produit-coupure : 3 échecs sur 3 avant les rustines). Un modèle d'une autre
+famille ne partage pas les mêmes ; on croise donc chaque chapitre avec un
+run Codex indépendant, même prompt.
+
+Lancement : **script clé en main** `notes/relecture-codex.sh` (modèle
+**gpt-5.6-sol**, effort **high** — ne pas prendre le défaut du config.toml,
+qui est medium ; sandbox codex read-only ; le prompt adapté est embarqué
+dans le script — le tenir en phase avec celui-ci s'il évolue) :
+
+```sh
+notes/relecture-codex.sh src/pages/maths/partie-iv/arithmetique.mdx arithmetique
+```
+
+⚠️ CONTRAINTE D'ENVIRONNEMENT (constatée le 17 juillet 2026) : le script
+doit être lancé depuis un **terminal normal** — ou via `!` dans Claude
+Code, qui exécute dans la session de l'utilisateur. Depuis le bac à sable
+d'une session Claude, le bwrap de codex ne démarre pas (espaces de noms
+imbriqués : `bwrap: loopback: Failed RTM_NEWADDR`), et codex s'arrête
+proprement à la passe 0 — testé sous toutes les coutures (avant/arrière-
+plan, nohup, permissions réseau du sandbox). Ce qui EST validé depuis la
+session : la CLI, l'authentification ChatGPT, le modèle gpt-5.6-sol en
+effort high, la capture du rapport par `-o`, et la discipline de la
+passe 0 (codex refuse d'analyser sans provenance — trois fois sur trois).
+
+Exploitation :
+- lancer en parallèle du sous-agent Fable, pas après ;
+- rapport dans notes/relectures/<slug>-codex.md ;
+- phase 2 : on instruit le rapport Fable (<slug>.md) point par point,
+  PUIS on parcourt <slug>-codex.md en ne retenant que le NEUF
+  (dédoublonner par ligne/claim) — chaque point neuf se vérifie sur pièces
+  comme les autres ; les convergences des deux rapports valent confirmation ;
+- latence : ~1 min pour un smoke test ; compter plus long (probablement
+  10-30 min) pour un chapitre complet en high — à mesurer au premier run.
