@@ -101,7 +101,7 @@ export const PARTIES: Partie[] = [
     titre: 'Les limites de l’édifice',
     accroche: 'Gödel, le choix, le continu, les grandes conjectures : ce que l’édifice ne peut pas atteindre — dit avec précision.',
     chapitres: [
-      { slug: 'godel', path: '/partie-vi/godel', num: 24, titre: 'Les théorèmes d’incomplétude de Gödel', court: 'Gödel', accroche: 'Tout système assez riche contient des énoncés vrais indémontrables — l’idée de la preuve, et ce qu’elle ne dit pas.' },
+      { slug: 'godel', path: '/partie-vi/godel', num: 24, titre: 'Les théorèmes d’incomplétude de Gödel', court: 'Gödel', accroche: 'Tout système cohérent et assez riche contient des énoncés qu’il ne peut ni démontrer ni réfuter — l’idée de la preuve, et ce qu’elle ne dit pas.' },
       { slug: 'axiome-du-choix', path: '/partie-vi/axiome-du-choix', num: 25, titre: 'L’axiome du choix et ses monstres', court: 'L’axiome du choix', accroche: 'Zorn, le bon ordre, Banach–Tarski : ce que le neuvième axiome permet — et ce qu’il coûte.' },
       { slug: 'grandes-conjectures', path: '/partie-vi/grandes-conjectures', num: 26, titre: 'Le front ouvert : les grandes conjectures', court: 'Les grandes conjectures', accroche: 'Riemann, Goldbach, Collatz, P vs NP — et celles qui sont tombées : Fermat, Poincaré.' },
       { slug: 'synthese', path: '/partie-vi/synthese', num: 27, titre: 'Synthèse : la carte de l’édifice', court: 'Synthèse', accroche: 'Ce qui est posé, ce qui est démontré, ce qui est indécidable — et ce qui reste ouvert.' },

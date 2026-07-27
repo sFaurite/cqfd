@@ -63,12 +63,12 @@ export const GLOSSAIRE: TermeGlossaire[] = [
   // — Partie IV : structures de l’algèbre
   { terme: 'Groupe', def: 'Ensemble muni d’une opération associative, avec neutre et inverses. Axiomatise la symétrie ; abélien si l’opération commute.', voir: '/maths/partie-iv/groupes' },
   { terme: 'Théorème de Lagrange', def: 'Dans un groupe fini, l’ordre de tout sous-groupe divise l’ordre du groupe. Se démontre par les classes latérales (une partition).', voir: '/maths/partie-iv/groupes' },
-  { terme: 'Division euclidienne', def: 'Pour a et b > 0, unique écriture a = bq + r avec 0 ≤ r < b. Existence par le bon ordre de ℕ.', voir: '/maths/partie-iv/arithmetique' },
+  { terme: 'Division euclidienne', def: 'Pour a ∈ ℤ et b > 0, unique écriture a = bq + r avec 0 ≤ r < b. Existence par le bon ordre de ℕ.', voir: '/maths/partie-iv/arithmetique' },
   { terme: 'Identité de Bézout', def: 'Il existe des entiers u, v tels que au + bv = pgcd(a, b). Clé du lemme d’Euclide et de l’inversibilité modulo p.', voir: '/maths/partie-iv/arithmetique' },
   { terme: 'Nombre premier', def: 'Entier > 1 dont les seuls diviseurs positifs sont 1 et lui-même ; caractérisé par le lemme d’Euclide (p | ab ⇒ p | a ou p | b). Il en existe une infinité (Euclide).', voir: '/maths/partie-iv/arithmetique' },
   { terme: 'Théorème fondamental de l’arithmétique', def: 'Tout entier > 1 se factorise en produit de nombres premiers, de façon unique (à l’ordre près).', voir: '/maths/partie-iv/arithmetique' },
-  { terme: 'Anneau', def: 'Ensemble muni d’une addition (groupe abélien) et d’une multiplication associative distributive. Dans ce cours : commutatif et unitaire. ℤ en est un.', voir: '/maths/partie-iv/anneaux-corps' },
-  { terme: 'Arithmétique modulaire (ℤ/nℤ)', def: 'Quotient de ℤ par la congruence modulo n : un anneau fini à n éléments (« l’horloge »). C’est un corps si et seulement si n est premier.', voir: '/maths/partie-iv/anneaux-corps' },
+  { terme: 'Anneau', def: 'Ensemble muni d’une addition (groupe abélien) et d’une multiplication associative distributive. Dans ce cours : commutatif, unitaire et avec 1 ≠ 0. ℤ en est un.', voir: '/maths/partie-iv/anneaux-corps' },
+  { terme: 'Arithmétique modulaire (ℤ/nℤ)', def: 'Quotient de ℤ par la congruence modulo n : un anneau fini à n éléments pour n ≥ 2 (« l’horloge »). C’est un corps si et seulement si n est premier.', voir: '/maths/partie-iv/anneaux-corps' },
   { terme: 'Petit théorème de Fermat', def: 'Si p est premier et ne divise pas a, alors a^(p−1) ≡ 1 (mod p). Démontré en trois lignes par le théorème de Lagrange.', voir: '/maths/partie-iv/anneaux-corps' },
   { terme: 'Polynôme', def: 'Suite presque nulle de coefficients — un objet, pas une fonction. Sur le corps ℤ/pℤ (p premier), le polynôme X^p − X est non nul mais sa fonction est nulle.', voir: '/maths/partie-iv/polynomes' },
   { terme: 'Théorème fondamental de l’algèbre', def: 'Tout polynôme non constant à coefficients complexes a une racine dans ℂ. La preuve utilise l’analyse.', voir: '/maths/partie-iv/polynomes' },
@@ -89,7 +89,7 @@ export const GLOSSAIRE: TermeGlossaire[] = [
   { terme: 'Formule d’Euler', def: 'e^{iθ} = cos θ + i sin θ, d’où e^{iπ} + 1 = 0 : cinq constantes réunies, démontrée terme à terme. π y est défini comme le double du plus petit zéro positif de cos.', voir: '/maths/partie-v/exponentielle' },
 
   // — Partie VI : les limites de l’édifice
-  { terme: 'Théorèmes d’incomplétude (Gödel)', def: 'Résultats (1931) : tout système cohérent, récursivement axiomatisable et assez riche pour l’arithmétique contient des énoncés vrais indémontrables, et ne peut prouver sa propre cohérence.', voir: '/maths/partie-vi/godel' },
+  { terme: 'Théorèmes d’incomplétude (Gödel)', def: 'Résultats (1931) : tout système cohérent, récursivement axiomatisable et assez riche pour l’arithmétique contient des énoncés qu’il ne peut ni démontrer ni réfuter — vrais dans ℕ si le système est correct pour le modèle standard — et, s’il est cohérent, ne peut prouver sa propre cohérence.', voir: '/maths/partie-vi/godel' },
   { terme: 'Arithmétisation', def: 'Codage des formules et des démonstrations par des nombres (codes de Gödel), via la factorisation unique. Permet à l’arithmétique de parler d’elle-même.', voir: '/maths/partie-vi/godel' },
   { terme: 'Axiome du choix (AC)', def: 'Pour toute famille d’ensembles non vides, il existe une fonction qui choisit un élément dans chacun. Indépendant de ZF ; ZF + AC = ZFC.', voir: '/maths/partie-vi/axiome-du-choix' },
   { terme: 'Lemme de Zorn', def: 'Tout ensemble ordonné inductif (où toute chaîne a un majorant) possède un élément maximal. Équivalent à l’axiome du choix.', voir: '/maths/partie-vi/axiome-du-choix' },

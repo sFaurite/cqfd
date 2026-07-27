@@ -22,6 +22,7 @@ export const SYMBOLES: Symbole[] = [
   { katex: 'A \\times B', nom: 'Produit cartésien', desc: 'Ensemble des couples (a, b) avec a ∈ A et b ∈ B.', voir: '/maths/partie-i/relations-fonctions' },
   { katex: '\\forall,\\ \\exists', nom: 'Quantificateurs', desc: '∀ « pour tout », ∃ « il existe ». Briques du langage logique des démonstrations.', voir: '/maths/partie-i/methode-axiomatique' },
   { katex: '\\Rightarrow,\\ \\iff', nom: 'Implication, équivalence', desc: 'P ⇒ Q : « si P alors Q ». P ⇔ Q : « P équivaut à Q ».', voir: '/maths/partie-i/methode-axiomatique' },
+  { katex: '\\vdash,\\ \\nvdash', nom: 'Démontrabilité', desc: 'T ⊢ φ : « φ est démontrable dans la théorie T » ; T ⊬ φ en est la négation. Le tourniquet parle de preuves, pas de vérité.', voir: '/maths/partie-vi/godel' },
 
   // — Fonctions et relations
   { katex: 'f : A \\to B', nom: 'Fonction', desc: 'Associe à chaque a ∈ A un unique f(a) ∈ B. C’est un ensemble de couples.', voir: '/maths/partie-i/relations-fonctions' },
