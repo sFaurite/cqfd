@@ -2,7 +2,7 @@
 layout: ../../../layouts/LessonLayout.astro
 title: "La dérivée"
 chapter: derivation
-description: "Dérivée = limite du taux d’accroissement ; dérivable ⇒ continue ; dérivées de base (constante, identité) établies ; Fermat sans limites unilatérales ; règles (somme, produit, composée, réciproque) ; extremum intérieur ⇒ dérivée nulle ; ROLLE ; ACCROISSEMENTS FINIS ; f croissante ssi f′ ≥ 0 ; Weierstrass cité (continue nulle part dérivable)."
+description: "Dérivée = limite du taux d’accroissement ; dérivable ⇒ continue ; dérivées de base (constante, identité) établies ; Fermat sans limites unilatérales ; règles (somme, produit, composée, réciproque) ; extremum intérieur ⇒ dérivée nulle ; ROLLE ; ACCROISSEMENTS FINIS ; f′ ≥ 0 ⇒ f croissante (et f′ = 0 sur un intervalle ⇒ f constante) ; Weierstrass cité (continue nulle part dérivable)."
 ---
 
 import Encart from '../../../components/Encart.astro';
@@ -27,14 +27,16 @@ Dans les deux cas, un même objet : un rapport dont on prend la limite.
 Le rapport ci-dessus s'appelle le **taux d'accroissement** de $f$ entre $a$ et $x$. Pour lui donner un sens rigoureux, il faut la limite d'une *fonction* — pas d'une suite.
 
 <Encart type="rappel" titre="La limite d'une fonction (ε-δ), établie au chapitre précédent">
-On écrit $\lim_{x \to a} \varphi(x) = L$ lorsque : pour tout $\varepsilon > 0$, il existe $\delta > 0$ tel que, pour tout $x$ du domaine, $0 < |x - a| < \delta$ implique $|\varphi(x) - L| < \varepsilon$. Autrement dit, on rend $\varphi(x)$ aussi proche que voulu de $L$ en prenant $x$ assez proche de $a$ — *sans jamais poser* $x = a$ (d'où le $0 < |x-a|$). Cette définition, ainsi que les opérations sur les limites, sont posées au chapitre <Prereq href="/maths/partie-v/continuite">continuité</Prereq>.
+On écrit $\lim_{x \to a} \varphi(x) = L$ lorsque : pour tout $\varepsilon > 0$, il existe $\delta > 0$ tel que, pour tout $x$ du domaine, $0 < |x - a| < \delta$ implique $|\varphi(x) - L| < \varepsilon$. Autrement dit, on rend $\varphi(x)$ aussi proche que voulu de $L$ en prenant $x$ assez proche de $a$ — *sans jamais poser* $x = a$ (d'où le $0 < |x-a|$). Cette définition est posée — et les opérations sur les limites démontrées — au chapitre <Prereq href="/maths/partie-v/continuite">continuité</Prereq>.
 </Encart>
 
 **Définition.** $f$ est *dérivable en $a$* si son taux d'accroissement admet une limite finie quand $x \to a$. Cette limite, notée $f'(a)$, est le **nombre dérivé** :
 
 $$ f'(a) := \lim_{x \to a} \frac{f(x) - f(a)}{x - a}. $$
 
-<Badge niveau="admis">C'est une définition : nous choisissons de nommer « dérivée » cette limite. Rien n'est à démontrer ici — tout le reste du chapitre en découlera par pure déduction.</Badge>
+<Badge niveau="admis">C'est une définition : nous choisissons de nommer « dérivée » cette limite. Rien n'est à démontrer ici — tout le reste du chapitre s'en déduira, toute dette héritée de l'amont étant signalée sur place.</Badge>
+
+Un sous-entendu du chapitre 20, que nous gardons : $a$ est un **point d'accumulation** du domaine de $f$ — sans quoi la question de la limite ne se pose même pas. C'est le cas de tout point d'un intervalle non réduit à un point, seul cadre que ce chapitre pratique ; et l'unicité de la limite (chapitre 20) rend la notation $f'(a)$ légitime. Enfin, lorsque $f$ est dérivable en chaque point d'une partie $D'$ de son domaine, l'ensemble des couples $(a, f'(a))$ pour $a \in D'$ — découpé par séparation dans $D' \times \mathbb{R}$ — est une **fonction**, cette même unicité garantissant l'unicité de l'image : c'est la **dérivée** $f'$, et les écritures comme $(x^2)' = 2x$ parlent d'elle.
 
 <Encart type="calcul" titre="Le prototype : (x²)′ = 2x">
 
@@ -47,6 +49,8 @@ $$ \frac{x^2 - a^2}{x - a} = x + a. $$
 **Étape 3.** Par les opérations sur les limites, $\lim_{x \to a}(x + a) = 2a$.
 
 Donc $f'(a) = 2a$, et comme $a$ est quelconque : $\boxed{(x^2)' = 2x}$.
+
+<Badge niveau="demontre" slot="badge">Factorisation, simplification licite pour $x \neq a$, puis opérations sur les limites.</Badge>
 </Encart>
 
 <Encart type="calcul" titre="La valeur absolue n'est PAS dérivable en 0">
@@ -55,7 +59,9 @@ Donc $f'(a) = 2a$, et comme $a$ est quelconque : $\boxed{(x^2)' = 2x}$.
 
 **Étape 2.** Si $x > 0$, alors $|x| = x$ et le taux vaut $+1$. Si $x < 0$, alors $|x| = -x$ et le taux vaut $-1$.
 
-**Étape 3.** Supposons que le taux ait une limite $L$ en $0$, et prenons l'exigence $\varepsilon = \tfrac12$ : un $\delta$ existerait tel que $0 \lt |x| \lt \delta$ donne $|\text{taux}(x) - L| \lt \tfrac12$. Or tout voisinage épointé de $0$ contient des $x \gt 0$ (taux $= +1$, d'où $|1 - L| \lt \tfrac12$) **et** des $x \lt 0$ (taux $= -1$, d'où $|{-1} - L| \lt \tfrac12$). L'inégalité triangulaire donnerait $2 = |1 - (-1)| \le |1 - L| + |L + 1| \lt 1$ : absurde — le même patron que la divergence de $(-1)^n$ au chapitre 18. Le taux n'a **pas** de limite en $0$.
+**Étape 3.** Supposons que le taux ait une limite $L$ en $0$, et prenons l'exigence $\varepsilon = \tfrac12$ : un $\delta$ existerait tel que $0 \lt |x| \lt \delta$ donne $|\text{taux}(x) - L| \lt \tfrac12$. Or tout <Prereq href="/maths/partie-v/continuite">voisinage épointé</Prereq> de $0$ contient des $x \gt 0$ (taux $= +1$, d'où $|1 - L| \lt \tfrac12$) **et** des $x \lt 0$ (taux $= -1$, d'où $|{-1} - L| \lt \tfrac12$). L'inégalité triangulaire donnerait $2 = |1 - (-1)| \le |1 - L| + |L + 1| \lt 1$ : absurde — le même patron que la divergence de $(-1)^n$ au chapitre 18. Le taux n'a **pas** de limite en $0$.
+
+**Étape 4 — continue, elle l'est, et partout.** Pour tous $x, a$ : $|x| = |(x-a)+a| \le |x-a| + |a|$ et, symétriquement, $|a| \le |a-x| + |x|$ (inégalité triangulaire du chapitre 18, et $|a-x| = |x-a|$), d'où $\bigl|\,|x|-|a|\,\bigr| \le |x-a|$ : le défi $\varepsilon$ est battu par $\delta = \varepsilon$, en tout point $a$. Le coin de $0$ n'empêche pas la continuité — il n'empêche que la tangente.
 
 $$ \boxed{x \mapsto |x| \text{ est continue partout, mais non dérivable en } 0.} $$
 
@@ -83,14 +89,16 @@ $$ \lim_{x \to a}\bigl(f(x) - f(a)\bigr) = f'(a) \times 0 = 0. $$
 <Badge niveau="demontre">Démonstration complète ci-dessus. La réciproque est FAUSSE : $x \mapsto |x|$ est continue en $0$ sans y être dérivable.</Badge>
 
 <Encart type="plusloin" titre="Le vertige de Weierstrass : continue partout, dérivable nulle part">
-Notre intuition murmure : « continue = lisse, sauf en quelques coins ». Weierstrass l'a assassinée en 1872. Il existe une fonction $W : \mathbb{R} \to \mathbb{R}$ **continue en tout point et dérivable en aucun** — une courbe faite *intégralement* de coins, rugueuse à toutes les échelles. Weierstrass l'obtenait comme une somme de cosinus de plus en plus rapides ; une variante moderne, due à van der Waerden, en donne une version plus visuelle — une somme de « dents de scie » de plus en plus fines : à la couche $n$, on empile une sciure d'amplitude $2^{-n}$ mais oscillant $4^n$ fois plus vite. Chaque couche est minuscule et les amplitudes forment une série convergente $\sum 2^{-n}$, d'où la continuité ; mais la pente d'une couche, elle — de l'ordre de $2^{-n}\times 4^n = 2^n$ — *croît* d'une couche à l'autre : en zoomant, on découvre toujours un nouveau zigzag plus raide, et le taux d'accroissement n'a jamais de limite. La construction rigoureuse (par séries de fonctions) dépasse ce cours. <Badge niveau="demontre" slot="badge">Théorème de Weierstrass (1872), rigoureusement démontré ; nous le citons sans donner la preuve, qui requiert des outils postérieurs. <a href="https://fr.wikipedia.org/wiki/Fonction_de_Weierstrass" target="_blank" rel="noopener">réf. ↗</a></Badge>
+Notre intuition murmure : « continue = lisse, sauf en quelques coins ». Weierstrass l'a assassinée en 1872. Il existe une fonction $W : \mathbb{R} \to \mathbb{R}$ **continue en tout point et dérivable en aucun** — une courbe faite *intégralement* de coins, rugueuse à toutes les échelles. Weierstrass l'obtenait comme une somme de cosinus de plus en plus rapides ; une variante moderne, à la van der Waerden, en donne une version plus visuelle — une somme de « dents de scie » de plus en plus fines : à la couche $n$, on empile une scie d'amplitude $2^{-n}$ mais oscillant $4^n$ fois plus vite. Chaque couche est minuscule et les amplitudes forment une série convergente $\sum 2^{-n}$, d'où la continuité ; mais la pente d'une couche, elle — de l'ordre de $2^{-n}\times 4^n = 2^n$ — *croît* d'une couche à l'autre : en zoomant, on découvre toujours un nouveau zigzag plus raide, et le taux d'accroissement n'a jamais de limite. La construction rigoureuse (par séries de fonctions) dépasse ce cours. <Badge niveau="demontre" slot="badge">Théorème de Weierstrass (1872), rigoureusement démontré ; nous le citons sans donner la preuve, qui requiert des outils postérieurs. <a href="https://fr.wikipedia.org/wiki/Fonction_de_Weierstrass" target="_blank" rel="noopener">réf. ↗</a></Badge>
 </Encart>
 
 ## Les règles du calcul différentiel
 
-**Somme.** Le taux de $f + g$ est la somme des taux : $\frac{(f+g)(x)-(f+g)(a)}{x-a} = \frac{f(x)-f(a)}{x-a} + \frac{g(x)-g(a)}{x-a}$. En passant à la limite, $\boxed{(f+g)' = f' + g'}$. <Badge niveau="demontre">Deux lignes, par linéarité de la limite.</Badge>
+**Somme.** Soient $f$ et $g$ dérivables en $a$, définies sur un même domaine. Le taux de $f + g$ est la somme des taux : $\frac{(f+g)(x)-(f+g)(a)}{x-a} = \frac{f(x)-f(a)}{x-a} + \frac{g(x)-g(a)}{x-a}$. En passant à la limite, $\boxed{(f+g)' = f' + g'}$. <Badge niveau="demontre">Deux lignes, par linéarité de la limite.</Badge>
 
 <Encart type="calcul" titre="Produit : (fg)′ = f′g + fg′">
+
+**Hypothèses.** $f$ et $g$ sont dérivables en $a$, définies sur un même domaine.
 
 **Étape 1 — l'astuce du terme croisé.** Dans $f(x)g(x) - f(a)g(a)$, on **ajoute et retranche** le terme croisé $f(x)g(a)$ (une astuce d'ajout-retranchement que l'on recroise souvent en analyse) :
 
@@ -104,6 +112,7 @@ $$ \frac{(fg)(x)-(fg)(a)}{x-a} = f(x)\cdot\frac{g(x)-g(a)}{x-a} + g(a)\cdot\frac
 
 $$ \boxed{(fg)' = f'g + fg'} $$
 
+<Badge niveau="demontre" slot="badge">L'astuce du terme croisé, puis les opérations sur les limites — la continuité de $f$ venant de sa dérivabilité.</Badge>
 </Encart>
 
 <Encart type="calcul" titre="Inverse : (1/x)′ = −1/x²">
@@ -113,10 +122,12 @@ $$ \boxed{(fg)' = f'g + fg'} $$
 **Étape 2.** Comme $a - x = -(x - a)$, on simplifie par $x - a$ : le taux vaut $-\dfrac{1}{xa}$.
 
 **Étape 3.** Quand $x \to a$, ceci tend vers $-\dfrac{1}{a^2}$. Donc $\boxed{\left(\tfrac1x\right)' = -\tfrac{1}{x^2}}$.
+
+<Badge niveau="demontre" slot="badge">Simplification licite ($x, a \neq 0$), puis opérations sur les limites.</Badge>
 </Encart>
 
 <Encart type="plusloin" titre="Composée (règle de la chaîne) : le trou de la preuve naïve">
-On veut $(g \circ f)'(a) = g'\bigl(f(a)\bigr)\,f'(a)$. La preuve « évidente » écrit $\frac{g(f(x))-g(f(a))}{x-a} = \frac{g(f(x))-g(f(a))}{f(x)-f(a)} \cdot \frac{f(x)-f(a)}{x-a}$. **Trou célèbre** : rien n'interdit à $f(x)-f(a)$ de s'annuler pour des $x$ arbitrairement proches de $a$ — on diviserait alors par zéro.
+**Hypothèses.** $f$ est dérivable en $a$, et $g$ — définie là où $f$ prend ses valeurs — est dérivable en $f(a)$. On veut $(g \circ f)'(a) = g'\bigl(f(a)\bigr)\,f'(a)$. La preuve « évidente » écrit $\frac{g(f(x))-g(f(a))}{x-a} = \frac{g(f(x))-g(f(a))}{f(x)-f(a)} \cdot \frac{f(x)-f(a)}{x-a}$. **Trou célèbre** : rien n'interdit à $f(x)-f(a)$ de s'annuler pour des $x$ arbitrairement proches de $a$ — on diviserait alors par zéro.
 
 **Parade propre (la fonction taux auxiliaire).** Posons $b := f(a)$ et définissons $\varphi(y) := \frac{g(y)-g(b)}{y-b}$ pour $y \neq b$, et $\varphi(b) := g'(b)$. Deux faits : (i) $\varphi$ est **continue en $b$**, car sa limite en $b$ est justement $g'(b)$, sa valeur ; (ii) pour *tout* $y$, on a $g(y)-g(b) = \varphi(y)(y-b)$ — y compris en $y = b$, où les deux membres valent $0$. Aucune division. Alors :
 
@@ -124,7 +135,7 @@ $$ \frac{g(f(x))-g(f(a))}{x-a} = \varphi\bigl(f(x)\bigr)\cdot\frac{f(x)-f(a)}{x-
 
 Quand $x \to a$ : $f$ dérivable donc continue, d'où $f(x) \to b$ ; $\varphi$ continue en $b$ donne $\varphi(f(x)) \to \varphi(b) = g'(b)$ ; le second facteur tend vers $f'(a)$. Produit : $g'(f(a))\,f'(a)$. <Badge niveau="demontre" slot="badge">Preuve sans division par zéro, valable même si $f$ prend la valeur $f(a)$ près de $a$.</Badge>
 
-**Quotient, en déduction.** Puisque $\frac{f}{g} = f \cdot \bigl(h \circ g\bigr)$ avec $h(y) = \frac1y$, la chaîne donne $\bigl(\tfrac1g\bigr)' = -\tfrac{g'}{g^2}$, puis le produit : $\boxed{\left(\tfrac{f}{g}\right)' = \dfrac{f'g - fg'}{g^2}}$ (là où $g \neq 0$). <Badge niveau="demontre" slot="badge">Assemblage produit + chaîne + inverse, tous démontrés ci-dessus.</Badge>
+**Quotient, en déduction.** Si $g(a) \neq 0$, la continuité de $g$ en $a$ (dérivable, donc continue) fournit tout un voisinage de $a$ où $g$ ne s'annule pas ; sur ce voisinage, $\frac{f}{g} = f \cdot \bigl(h \circ g\bigr)$ avec $h(y) = \frac1y$ définie sur $\mathbb{R}^*$, et la chaîne donne $\bigl(\tfrac1g\bigr)' = -\tfrac{g'}{g^2}$, puis le produit : $\boxed{\left(\tfrac{f}{g}\right)' = \dfrac{f'g - fg'}{g^2}}$ (là où $g \neq 0$). <Badge niveau="demontre" slot="badge">Assemblage produit + chaîne + inverse, tous démontrés ci-dessus.</Badge>
 </Encart>
 
 Deux dérivées de base, si évidentes qu'on oublie de les établir — alors que tout le chapitre s'appuie dessus (le contre-exemple $x^3$ ci-dessous, la fonction auxiliaire des accroissements finis). Une **constante** a un taux identiquement nul, donc une dérivée nulle. L'**identité** $x \mapsto x$ a un taux identiquement égal à $1$ — $\tfrac{x - a}{x - a} = 1$ pour $x \neq a$ —, donc une dérivée égale à $1$. Par la règle du produit, $(kx)' = k \cdot 1 + 0 \cdot x = k$. <Badge niveau="demontre">Taux constants, limites immédiates.</Badge>
@@ -168,22 +179,22 @@ $$
 **Étape 3.** Ainsi $-\varepsilon \lt f'(c) \lt \varepsilon$ pour **tout** $\varepsilon \gt 0$ : $\boxed{f'(c) = 0}$. (Le cas d'un minimum est symétrique. Notez qu'aucune « limite unilatérale » — notion que ce cours n'a pas définie — n'a été nécessaire : deux points bien choisis par exigence $\varepsilon$ suffisent.)
 </Encart>
 
-Les deux hypothèses sont indispensables. **Sans extremum :** $x \mapsto x^3$ a une dérivée nulle en $0$ (la règle du produit appliquée à $x^3 = x^2 \cdot x$ donne $(x^3)' = 3x^2$) alors que $0$ n'est *ni* max *ni* min — la réciproque de Fermat est donc fausse. **Sans intériorité :** $x \mapsto x$ sur $[0,1]$ atteint son maximum en $x = 1$, mais $f'(1) = 1 \neq 0$ car l'extremum est au **bord**. <Badge niveau="demontre">Théorème démontré ; les contre-exemples montrent que chaque hypothèse est nécessaire.</Badge>
+Les hypothèses sont indispensables. **Sans extremum :** $x \mapsto x$ est dérivable en $0$, point intérieur de $\mathbb{R}$, mais $f'(0) = 1 \neq 0$ — sans extremum, rien ne force la dérivée à s'annuler. **Sans intériorité :** $x \mapsto x$ sur $[0,1]$ atteint son maximum en $x = 1$, mais $f'(1) = 1 \neq 0$ car l'extremum est au **bord**. **Et la réciproque est fausse :** $x \mapsto x^3$ a une dérivée nulle en $0$ (la règle du produit appliquée à $x^3 = x^2 \cdot x$ donne $(x^3)' = 3x^2$) alors que $0$ n'est *ni* max *ni* min — une dérivée nulle ne signale pas toujours un extremum. <Badge niveau="demontre">Théorème démontré ; les contre-exemples montrent la nécessité de chaque hypothèse, et $x^3$ réfute la réciproque.</Badge>
 
 ## Le théorème de Rolle
 
 <Resultat label="Théorème de Rolle">
 
-$$ f \text{ continue sur } [a,b],\ \text{dérivable sur } ]a,b[,\ f(a)=f(b) \ \Longrightarrow\ \exists\, c \in \,]a,b[,\ f'(c)=0. $$
+$$ a \lt b,\ f \text{ continue sur } [a,b],\ \text{dérivable sur } ]a,b[,\ f(a)=f(b) \ \Longrightarrow\ \exists\, c \in \,]a,b[,\ f'(c)=0. $$
 
-<Badge niveau="demontre" slot="badge">Démonstration complète ci-dessous, le cas « max et min au bord » compris.</Badge>
+<Badge niveau="demontre" slot="badge">Démonstration complète ci-dessous, le cas « max et min au bord » compris. Les bornes atteintes du chapitre 20 y entrent avec leur dette $AC_\omega$ — déclarée et évitable là-bas, soldée au chapitre 25 — dont Rolle, le TAF et leurs récoltes héritent.</Badge>
 </Resultat>
 
 <Encart type="calcul" titre="Preuve de Rolle">
 
 **Étape 1.** $f$ est continue sur le segment $[a,b]$ : par le théorème des <Prereq href="/maths/partie-v/continuite">bornes atteintes</Prereq>, elle y atteint son maximum $M$ et son minimum $m$.
 
-**Étape 2 — premier cas.** Si le maximum *ou* le minimum est atteint en un point $c$ **intérieur** à $]a,b[$, alors $f$ y est dérivable et le théorème de Fermat donne $f'(c) = 0$.
+**Étape 2 — premier cas.** Si le maximum *ou* le minimum est atteint en un point $c$ **intérieur** à $]a,b[$ — c'est alors un extremum *local* au sens de Fermat : $\eta := \min(c-a,\ b-c) \gt 0$ loge $\left]c - \eta,\, c + \eta\right[$ dans $[a,b]$, et l'extremum sur $[a,b]$ est a fortiori local —, alors $f$ y est dérivable et le théorème de Fermat donne $f'(c) = 0$.
 
 **Étape 3 — second cas (celui qu'on oublie).** Si $M$ **et** $m$ ne sont atteints qu'aux extrémités $a$ et $b$, alors, comme $f(a) = f(b)$, on a $M = m$. Une fonction dont le max égale le min est **constante** sur $[a,b]$ ($m \leq f(x) \leq M = m$ partout) : son taux d'accroissement est identiquement nul, sa dérivée aussi, et n'importe quel $c \in \,]a,b[$ convient. $\blacksquare$
 </Encart>
@@ -193,7 +204,7 @@ Chaque hypothèse est nécessaire — un contre-exemple éclair pour chacune :
 | Hypothèse retirée | Contre-exemple sur $[0,1]$ | Verdict |
 |---|---|---|
 | Continuité (au bord) | $f(x)=x$ sur $[0,1[$, $f(1)=0$ | $f(0)=f(1)$, dérivable sur $]0,1[$, mais $f'=1$ partout |
-| Dérivabilité | $f(x)=\bigl\lvert x-\tfrac12\bigr\rvert$ | continue, $f(0)=f(1)$, mais un coin : $f' = \pm 1$ |
+| Dérivabilité | $f(x)=\bigl\lvert x-\tfrac12\bigr\rvert$ | continue, $f(0)=f(1)$, mais un coin : $f' = -1$ puis $+1$ de part et d'autre de $\tfrac12$, jamais nulle — et non définie au coin |
 | $f(a)=f(b)$ | $f(x)=x$ | dérivable, mais $f'=1$ ne s'annule jamais |
 
 ## Les accroissements finis
@@ -202,7 +213,7 @@ En inclinant Rolle, on obtient le théorème le plus utile de tout le calcul dif
 
 <Encart type="calcul" titre="Théorème des accroissements finis (TAF)">
 
-**Énoncé.** $f$ continue sur $[a,b]$ et dérivable sur $]a,b[$ $\Rightarrow$ il existe $c \in \,]a,b[$ tel que $f(b)-f(a) = f'(c)\,(b-a)$.
+**Énoncé.** $a \lt b$, $f$ continue sur $[a,b]$ et dérivable sur $]a,b[$ $\Rightarrow$ il existe $c \in \,]a,b[$ tel que $f(b)-f(a) = f'(c)\,(b-a)$.
 
 **Étape 1 — la fonction auxiliaire.** Soit $k := \dfrac{f(b)-f(a)}{b-a}$ la pente moyenne. Posons $g(x) := f(x) - k\,x$. Elle est continue sur $[a,b]$, dérivable sur $]a,b[$.
 
@@ -214,11 +225,11 @@ $$ \boxed{f(b) - f(a) = f'(c)\,(b - a).} $$
 
 </Encart>
 
-<Badge niveau="demontre">Démontré via Rolle. Lecture cinématique honnête : sur un trajet, il existe *au moins un instant* où la vitesse instantanée égale exactement la vitesse moyenne.</Badge>
+<Badge niveau="demontre">Démontré via Rolle — dont il hérite la dette $AC_\omega$ signalée ci-dessus. Lecture cinématique honnête : sur un trajet, il existe *au moins un instant* où la vitesse instantanée égale exactement la vitesse moyenne.</Badge>
 
 ## La récolte
 
-Le TAF paie enfin une dette que tout lycéen contracte dès la Première : le lien entre le **signe de la dérivée** et les **variations**, utilisé mille fois sans jamais être prouvé. Le voici démontré.
+Le TAF tient enfin une promesse que tout lycéen reçoit dès la Première : le lien entre le **signe de la dérivée** et les **variations**, utilisé mille fois sans jamais être prouvé. Le voici démontré.
 
 <Resultat label="Signe de la dérivée et croissance">
 
@@ -227,8 +238,8 @@ $$ f'\geq 0 \text{ sur un intervalle } I \ \Longrightarrow\ f \text{ croissante 
 <Badge niveau="demontre" slot="badge">Deux lignes par le TAF.</Badge>
 </Resultat>
 
-En effet, soient $x < y$ dans $I$. Le TAF sur $[x,y]$ donne $f(y) - f(x) = f'(c)(y - x)$ avec $c \in \,]x,y[$. Comme $f'(c) \geq 0$ et $y - x > 0$, on a $f(y) - f(x) \geq 0$, donc $f(x) \leq f(y)$. (Avec $f' > 0$ strict, l'inégalité devient stricte : $f$ est strictement croissante.)
+En effet, soient $x < y$ dans $I$. Le TAF sur $[x,y]$ donne $f(y) - f(x) = f'(c)(y - x)$ avec $c \in \,]x,y[$. Comme $f'(c) \geq 0$ et $y - x > 0$, on a $f(y) - f(x) \geq 0$, donc $f(x) \leq f(y)$ : c'est très exactement la <Prereq href="/maths/partie-v/continuite">croissance</Prereq> au sens large du chapitre 20. (Avec $f' > 0$ strict, l'inégalité devient stricte : $f$ est strictement croissante.)
 
-Le même argument, avec $f' = 0$, donne $f(y) - f(x) = 0$ pour tous $x, y$ : $f$ est **constante**. Mais attention — le résultat vaut **sur un intervalle**. <Badge niveau="demontre">$f' = 0$ sur un *intervalle* $\Rightarrow$ $f$ constante ; par le TAF, qui exige de relier $x$ à $y$ *sans quitter le domaine*.</Badge> Sur une réunion d'intervalles disjoints, c'est faux : la fonction valant $-1$ sur $\,]-\infty,0[\,$ et $+1$ sur $\,]0,+\infty[\,$ a une dérivée partout nulle sans être constante. Le TAF ne peut franchir le trou en $0$ : la finesse est dans le mot *intervalle*.
+Le même argument, avec $f' = 0$, donne $f(y) - f(x) = 0$ pour tous $x, y$ : $f$ est **constante**. Mais attention — le résultat vaut **sur un intervalle**. <Badge niveau="demontre">$f' = 0$ sur un *intervalle* $\Rightarrow$ $f$ constante ; par le TAF, qui exige de relier $x$ à $y$ *sans quitter le domaine*.</Badge> Sur une réunion d'intervalles disjoints, c'est faux : la fonction valant $-1$ sur $\,]-\infty,0[\,$ et $+1$ sur $\,]0,+\infty[\,$ a une dérivée partout nulle — autour de chaque point $a$ de son domaine, un rayon $\delta \leq |a|$ ne voit qu'une fonction constante, de taux nul — sans être constante. Le TAF ne peut franchir le trou en $0$ : la finesse est dans le mot *intervalle*.
 
 Dériver, décomposer une variation en pente instantanée : nous savons le faire. Reste le geste inverse — **recoller** une infinité d'accroissements infinitésimaux pour reconstituer la variation totale. Ce geste porte un nom, et c'est le sujet du prochain chapitre : l'intégrale.
