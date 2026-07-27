@@ -73,7 +73,7 @@ Calculons une intégrale **sans aucune formule toute faite**, directement depuis
 
 $$s(f,\sigma_n) = \sum_{k=1}^{n} \frac{k-1}{n}\cdot\frac1n = \frac{1}{n^2}\sum_{k=1}^{n}(k-1) = \frac{1}{n^2}\sum_{j=0}^{n-1} j, \qquad S(f,\sigma_n) = \frac{1}{n^2}\sum_{k=1}^{n} k.$$
 
-**Étape 4 — la somme des premiers entiers.** On utilise $\displaystyle\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$, démontrée par récurrence au chapitre sur <Prereq href="/maths/partie-ii/arithmetique-de-n">l'arithmétique de $\mathbb{N}$</Prereq> (et donc $\sum_{j=0}^{n-1} j = \frac{(n-1)n}{2}$). D'où
+**Étape 4 — la somme des premiers entiers.** On utilise $\displaystyle\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$. Vérifions-la par <Prereq href="/maths/partie-ii/arithmetique-de-n">récurrence</Prereq> : elle vaut pour $n = 1$ ; et si elle vaut au rang $n$, alors $\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}$. En décalant l'indice, $\sum_{j=0}^{n-1} j = \frac{(n-1)n}{2}$. D'où
 
 $$s(f,\sigma_n) = \frac{(n-1)n}{2n^2} = \frac{n-1}{2n}, \qquad S(f,\sigma_n) = \frac{n(n+1)}{2n^2} = \frac{n+1}{2n}.$$
 
