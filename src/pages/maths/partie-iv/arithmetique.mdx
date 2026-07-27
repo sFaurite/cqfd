@@ -16,13 +16,13 @@ import MathsCribleEratosthene from '../../../components/interactive/MathsCribleE
 
 ## Le plus vieux chapitre, et le plus vivant
 
-L'arithmétique des entiers est la plus ancienne mathématique encore enseignée telle quelle. La démonstration qui clôt ce chapitre — l'infinité des nombres premiers — a été écrite par Euclide vers 300 avant notre ère, et nous la reproduirons **sans en changer une ligne**. Pourtant c'est aussi le terrain le plus vivant qui soit : certaines questions posées ici, vieilles de siècles, restent **ouvertes aujourd'hui**.
+L'arithmétique des entiers est la plus ancienne mathématique encore enseignée telle quelle. Le joyau de ce chapitre — l'infinité des nombres premiers — a été écrit par Euclide vers 300 avant notre ère, et nous en reprendrons l'argument **dans toute sa force**. Pourtant c'est aussi le terrain le plus vivant qui soit : certaines questions posées ici, vieilles de siècles, restent **ouvertes aujourd'hui**.
 
 Rappelons la règle du jeu de ce cours : depuis ZF, **aucune hypothèse nouvelle n'est ajoutée**. Tout ce qui suit est pure déduction à partir de $\mathbb{Z}$ — ses opérations, son ordre, son intégrité — établi au chapitre des <Prereq href="/maths/partie-ii/entiers-relatifs">entiers relatifs</Prereq>. Et un outil unique, forgé en partie II, va tout porter.
 
-<Encart type="intuition" titre="Un seul outil, trois fois : le bon ordre">
+<Encart type="intuition" titre="Un seul outil, quatre fois : le bon ordre">
 
-Tout ce chapitre repose sur une propriété d'apparence anodine : **toute partie non vide de $\mathbb{N}$ possède un plus petit élément**. Nous l'avons démontrée pour $\mathbb{N}$ ; elle va servir **trois fois**, et à chaque fois elle produit un objet par la même incantation : « prenons le plus petit tel que… ». La division euclidienne prendra le plus petit *reste* positif ; l'algorithme d'Euclide s'arrêtera parce que les restes ne peuvent pas décroître indéfiniment ; le théorème de Bézout capturera le plus petit *combiné* strictement positif $au + bv$. Gardez l'œil sur ce fil rouge : c'est la même clé qui ouvre les trois portes.
+Tout ce chapitre repose sur une propriété d'apparence anodine : **toute partie non vide de $\mathbb{N}$ possède un plus petit élément**. Nous l'avons démontrée pour $\mathbb{N}$ ; elle va servir **quatre fois**, et à chaque fois elle produit un objet par la même incantation : « prenons le plus petit tel que… ». La division euclidienne prendra le plus petit *reste* positif ; l'algorithme d'Euclide s'arrêtera parce que les restes ne peuvent pas décroître indéfiniment ; le théorème de Bézout capturera le plus petit *combiné* strictement positif $au + bv$ ; et le plus petit *diviseur dépassant $1$* d'un entier sera son plus petit facteur premier. Gardez l'œil sur ce fil rouge : c'est la même clé qui ouvre les quatre portes.
 
 </Encart>
 
@@ -32,19 +32,19 @@ Intuitivement, diviser $17$ par $5$, c'est « ranger $17$ objets par paquets de 
 
 <Encart type="calcul" titre="Division euclidienne : existence et unicité">
 
-**Théorème.** Pour tout $a \in \mathbb{Z}$ et tout $b \in \mathbb{N}^*$, il existe un unique couple $(q, r)$ avec $a = bq + r$ et $0 \le r < b$.
+**Théorème.** Pour tout $a \in \mathbb{Z}$ et tout $b \in \mathbb{N}^*$ — les naturels non nuls, sur le modèle du $\mathbb{Z}^*$ du chapitre 7 —, il existe un unique couple $(q, r)$ avec $a = bq + r$ et $0 \le r < b$.
 
-**Deux préliminaires d'une ligne.** La **valeur absolue** : posons $|z| := z$ si $z \geq 0$, et $-z$ sinon — licite, l'ordre de $\mathbb{Z}$ est total ; c'est un entier $\geq 0$, nul seulement si $z = 0$. La **règle des signes minimale** : le produit de deux entiers $\geq 0$ est $\geq 0$ — par <Prereq href="/maths/partie-ii/entiers-relatifs">représentants canoniques</Prereq>, $[(m,0)] \cdot [(n,0)] = [(mn,\,0)] \geq 0$ — et en particulier tout carré est $\geq 0$, car $[(0,n)]^2 = [(n^2,\,0)]$ aussi.
+**Deux préliminaires d'une ligne.** La **valeur absolue** : posons $|z| := z$ si $z \geq 0$, et $-z$ sinon — licite, l'ordre de $\mathbb{Z}$ est total ; c'est un entier $\geq 0$, nul seulement si $z = 0$. <Badge niveau="admis">Définition de la valeur absolue — le choix par cas est licite, l'ordre étant total.</Badge> La **règle des signes minimale** : le produit de deux entiers $\geq 0$ est $\geq 0$ — par <Prereq href="/maths/partie-ii/entiers-relatifs">représentants canoniques</Prereq>, $[(m,0)] \cdot [(n,0)] = [(mn,\,0)] \geq 0$ — et en particulier tout carré est $\geq 0$, car $[(0,n)]^2 = [(n^2,\,0)]$ aussi.
 
-**Existence.** Posons $E = \{\, a - bq : q \in \mathbb{Z} \,\} \cap \mathbb{N}$ : les valeurs $a - bq$ qui sont $\ge 0$.
+**Existence.** Posons $E = \{\, r \in \mathbb{N} : \exists q \in \mathbb{Z},\ r = a - bq \,\}$ : les valeurs $a - bq$ qui sont $\ge 0$ — une **séparation** dans l'ambiant tout trouvé $\mathbb{N}$, aucun remplacement nécessaire. Tous les ensembles de ce chapitre se forment sur ce moule, par séparation dans $\mathbb{Z}$ ou $\mathbb{N}$ ; nous ne le redirons pas.
 
 **Étape 1 — $E$ est non vide.** Prenons $q = -|a|$. Alors $a - bq = a + b|a|$ ; or $b|a| - |a| = (b-1)|a| \geq 0$ (produit de positifs, $b \geq 1$), donc $a + b|a| \geq a + |a|$, qui vaut $2a \geq 0$ si $a \geq 0$ et $a - a = 0$ sinon. Cet élément est dans $E$.
 
-**Étape 2 — le plus petit reste.** $E$ est une partie non vide de $\mathbb{N}$ : par le <Prereq href="/maths/partie-ii/arithmetique-de-n">bon ordre de $\mathbb{N}$</Prereq> (**premier service**), $E$ a un plus petit élément $r = a - bq$. Par construction $r \ge 0$.
+**Étape 2 — le plus petit reste.** $E$ est une partie non vide de $\mathbb{N}$ : par le <Prereq href="/maths/partie-ii/arithmetique-de-n">bon ordre de $\mathbb{N}$</Prereq> (**premier service** — appliqué, ici comme partout, via l'identification $\mathbb{N} \subseteq \mathbb{Z}$ du chapitre 6), $E$ a un plus petit élément $r = a - bq$. Par construction $r \ge 0$.
 
 **Étape 3 — $r < b$.** Si l'on avait $r \ge b$, alors $r - b = a - b(q+1)$ serait encore $\ge 0$, donc dans $E$, et **strictement plus petit** que $r$ : cela contredirait la minimalité de $r$. Donc $0 \le r < b$.
 
-**Unicité.** Supposons $a = bq + r = bq' + r'$ avec $0 \le r, r' < b$. En soustrayant : $b(q - q') = r' - r$. Si $q \neq q'$, l'ordre total tranche — disons $q > q'$, donc $q - q' \geq 1$, et $b(q - q') \geq b$, car $b(q - q') - b = b(q - q' - 1) \geq 0$ (produit de positifs). Mais $r' - r \leq r' < b$ puisque $r \geq 0$ : contradiction. Le cas $q < q'$ est symétrique (échanger les rôles des deux écritures). Donc $q = q'$, puis $r = r'$ par régularité de l'addition. $\blacksquare$
+**Unicité.** Supposons $a = bq + r = bq' + r'$ avec $0 \le r, r' < b$. En soustrayant : $b(q - q') = r' - r$. Si $q \neq q'$, l'ordre total tranche — disons $q > q'$, donc $q - q' \geq 1$, et $b(q - q') \geq b$, car $b(q - q') - b = b(q - q' - 1) \geq 0$ (produit de positifs). Mais $r' - r \leq r' < b$ puisque $r \geq 0$ : contradiction. Le cas $q < q'$ est symétrique (échanger les rôles des deux écritures). Donc $q = q'$, puis $r = r'$ en ajoutant l'opposé de $bq$ aux deux membres — dans $\mathbb{Z}$, la soustraction fait le travail que la régularité faisait dans $\mathbb{N}$. $\blacksquare$
 
 </Encart>
 
@@ -58,13 +58,13 @@ $$ \forall a \in \mathbb{Z},\ \forall b \in \mathbb{N}^*,\ \exists!\,(q,r) \in \
 
 ## Diviseurs, pgcd et l'algorithme d'Euclide
 
-On dit que $b$ **divise** $a$, noté $b \mid a$, s'il existe $k \in \mathbb{Z}$ tel que $a = bk$. Deux munitions d'une ligne, qui serviront sans relâche. **Linéarité** : si $d \mid a$ et $d \mid b$, alors $d \mid au + bv$ pour tous $u, v \in \mathbb{Z}$ — car $a = dk$ et $b = dl$ donnent $au + bv = d(ku + lv)$. **Borne des diviseurs** : si $d \mid a$ avec $a \neq 0$, alors $d \leq |a|$ — pour $d \leq 0$, c'est clair ($|a| \geq 1$) ; pour $d > 0$, l'égalité $a = dk$ donne, au signe de $k$ près, $|a| = dm$ avec $m \geq 1$ (un $m \leq 0$ rendrait $dm \leq 0 < |a|$), d'où $d \leq dm = |a|$, car $d(m-1) \geq 0$. <Badge niveau="demontre">Deux vérifications directes sur les lois de $\mathbb{Z}$ et la règle des signes de l'encart précédent.</Badge>
+On dit que $b$ **divise** $a$, noté $b \mid a$, s'il existe $k \in \mathbb{Z}$ tel que $a = bk$. <Badge niveau="admis">Définition de la divisibilité dans $\mathbb{Z}$.</Badge> Deux munitions d'une ligne, qui serviront sans relâche. **Linéarité** : si $d \mid a$ et $d \mid b$, alors $d \mid au + bv$ pour tous $u, v \in \mathbb{Z}$ — car $a = dk$ et $b = dl$ donnent $au + bv = d(ku + lv)$. **Borne des diviseurs** : si $d \mid a$ avec $a \neq 0$, alors $d \leq |a|$ — pour $d \leq 0$, c'est clair ($|a| \geq 1$) ; pour $d > 0$, l'égalité $a = dk$ donne $k \neq 0$ par intégrité ; posons $m := |k| \geq 1$ : si $k > 0$, $|a| = a = dk = dm$, et si $k < 0$, $|a| = -a = d(-k) = dm$ — dans les deux cas $d \leq dm = |a|$, car $d(m-1) \geq 0$. <Badge niveau="demontre">Deux vérifications directes sur les lois de $\mathbb{Z}$, la règle des signes de l'encart précédent et le paquet ordre × multiplication du chapitre 6.</Badge>
 
-Pour $a, b$ non tous deux nuls, l'ensemble de leurs diviseurs communs est alors non vide (il contient $1$) et **majoré** — par $|a|$ ou $|b|$, celui qui est non nul, grâce à la borne des diviseurs. Or toute partie non vide et majorée de $\mathbb{Z}$ admet un plus grand élément : c'est le <Prereq href="/maths/partie-ii/reels-dedekind">bon ordre étendu à $\mathbb{Z}$</Prereq>, démontré au chapitre 8. D'où l'existence du **pgcd** $\mathrm{pgcd}(a,b)$. Reste à savoir le calculer — et c'est là qu'intervient une observation d'une simplicité redoutable.
+Pour $a, b$ non tous deux nuls, l'ensemble de leurs diviseurs communs est alors non vide (il contient $1$) et **majoré** — par $|a|$ ou $|b|$, celui qui est non nul, grâce à la borne des diviseurs. Or toute partie non vide et majorée de $\mathbb{Z}$ admet un plus grand élément : c'est le <Prereq href="/maths/partie-ii/reels-dedekind">bon ordre étendu à $\mathbb{Z}$</Prereq>, démontré au chapitre 8 — et ce plus grand élément est unique, deux plus grands se majorant mutuellement, ce que l'antisymétrie tranche. Ce plus grand diviseur commun est, par définition, le **pgcd** — *plus grand commun diviseur* — de $a$ et $b$ : c'est son unicité qui légitime la notation $\mathrm{pgcd}(a,b)$. <Badge niveau="admis">Définition du pgcd ; l'existence et l'unicité, elles, viennent d'être démontrées.</Badge> Reste à savoir le calculer — et c'est là qu'intervient une observation d'une simplicité redoutable.
 
 <Encart type="calcul" titre="Le cœur de l'algorithme : pgcd(a, b) = pgcd(b, r)">
 
-**Lemme.** Si $a = bq + r$, alors $a$ et $b$ ont **exactement** les mêmes diviseurs communs que $b$ et $r$ — donc $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r)$.
+**Lemme.** Si $a = bq + r$ avec $b \neq 0$ — de sorte que les paires $(a,b)$ et $(b,r)$ ont chacune leur pgcd —, alors $a$ et $b$ ont **exactement** les mêmes diviseurs communs que $b$ et $r$ — donc $\mathrm{pgcd}(a,b) = \mathrm{pgcd}(b,r)$.
 
 **Sens direct.** Si $d \mid a$ et $d \mid b$, alors $d \mid a - bq = r$ (linéarité, avec $u = 1$ et $v = -q$) : donc $d$ divise $b$ et $r$.
 
@@ -72,9 +72,11 @@ Pour $a, b$ non tous deux nuls, l'ensemble de leurs diviseurs communs est alors 
 
 Les deux paires ont les mêmes diviseurs communs, donc le même plus grand. $\blacksquare$
 
-**Terminaison.** En itérant, les restes forment une suite $b > r_1 > r_2 > \cdots \ge 0$ **strictement décroissante** dans $\mathbb{N}$ : c'est très exactement la <Prereq href="/maths/partie-ii/arithmetique-de-n">descente infinie</Prereq> (**deuxième service** du bon ordre, dont elle découle) qui interdit qu'elle se poursuive sans fin — un reste finit par être nul. Le dernier reste non nul est le pgcd, car $\mathrm{pgcd}(x, 0) = x$ pour $x > 0$ : tout entier divise $0$ ($0 = d \cdot 0$), donc les diviseurs communs de $(x, 0)$ sont exactement les diviseurs de $x$ — dont le plus grand est $x$ lui-même, la borne des diviseurs étant atteinte par $x \mid x$.
+**Terminaison.** Un scrupule avant de dire « en itérant » : itérer exige une *fonction*. La division en fournit une — le graphe $\mathrm{reste} := \{\,((x,y),r) \in (\mathbb{Z}\times\mathbb{N})\times\mathbb{N} : (y \neq 0\ \text{et}\ \exists q \in \mathbb{Z},\ x = yq + r\ \text{et}\ 0 \le r < y)\ \text{ou}\ (y = 0\ \text{et}\ r = 0)\,\}$ se forme par séparation, total et univoque par le théorème ci-dessus (la convention $\mathrm{reste}(x,0) := 0$ totalise). Le théorème de récursion du <Prereq href="/maths/partie-ii/arithmetique-de-n">chapitre 5</Prereq>, appliqué au pas $(x,y) \mapsto (y,\ \mathrm{reste}(x,y))$, forme alors la suite des couples issus de $(a,b)$ : les restes $b > r_1 > r_2 > \cdots \ge 0$ en sont les secondes composantes, **strictement décroissantes** tant qu'elles ne sont pas nulles. Si aucun reste n'était nul, l'ensemble des restes — séparation, le graphe de la suite en paramètre — serait une partie non vide de $\mathbb{N}$ dont le plus petit élément serait battu par le suivant : c'est la <Prereq href="/maths/partie-ii/arithmetique-de-n">descente infinie</Prereq> (**deuxième service** du bon ordre, dont elle découle) qui l'interdit — un reste finit par être nul. Le lemme, propagé par récurrence le long de ces couples, garde le pgcd constant : le dernier reste non nul est le pgcd, car $\mathrm{pgcd}(x, 0) = x$ pour $x > 0$ : tout entier divise $0$ ($0 = d \cdot 0$), donc les diviseurs communs de $(x, 0)$ sont exactement les diviseurs de $x$ — dont le plus grand est $x$ lui-même, la borne des diviseurs étant atteinte par $x \mid x$.
 
 </Encart>
+
+<Badge niveau="demontre">Lemme par double linéarité, déroulé ; terminaison par la suite des restes — formée par récursion — et la descente infinie ; $\mathrm{pgcd}(x,0) = x$ par la borne des diviseurs.</Badge>
 
 Déroulons-le sur $\mathrm{pgcd}(252, 198)$ :
 
@@ -108,37 +110,41 @@ $$ a,b \in \mathbb{Z}\ \text{non tous deux nuls} \ \Longrightarrow\ \exists\, u,
 
 </Resultat>
 
-En particulier, $a$ et $b$ sont **premiers entre eux** ($\mathrm{pgcd} = 1$) si et seulement s'il existe $u, v$ avec $au + bv = 1$. Cette équivalence est le levier de tout ce qui suit.
+En particulier, $a$ et $b$ sont dits **premiers entre eux** si $\mathrm{pgcd}(a,b) = 1$. <Badge niveau="admis">Définition.</Badge> Cela vaut si et seulement s'il existe $u, v$ avec $au + bv = 1$ : dans un sens, c'est Bézout ; dans l'autre, si $au + bv = 1$, tout diviseur commun $c$ divise $1$ (linéarité), donc $c \le 1$ (borne des diviseurs) — et $1$, diviseur commun, est bien le plus grand. <Badge niveau="demontre">Sens direct par Bézout, réciproque par linéarité et borne des diviseurs.</Badge> Cette équivalence est le levier de tout ce qui suit.
 
 ## Le lemme d'Euclide
 
-Un entier $p \ge 2$ est **premier** si ses seuls diviseurs positifs sont $1$ et $p$. Mais la propriété qui fait *vraiment* travailler les premiers n'est pas celle-là — c'est la suivante.
+Un entier $p \ge 2$ est **premier** si ses seuls diviseurs positifs sont $1$ et $p$. <Badge niveau="admis">Définition d'un nombre premier.</Badge> Mais la propriété qui fait *vraiment* travailler les premiers n'est pas celle-là — c'est la suivante.
 
 <Encart type="calcul" titre="Lemme d'Euclide : si p premier divise ab, il divise a ou b">
 
 **Théorème.** $p$ premier et $p \mid ab \ \Rightarrow\ p \mid a$ ou $p \mid b$.
 
-**Étape 1.** Supposons $p \nmid a$. Les seuls diviseurs positifs de $p$ sont $1$ et $p$ ; puisque $p \nmid a$, leur seul diviseur commun positif est $1$, donc $\mathrm{pgcd}(p, a) = 1$.
+**Étape 1.** Supposons $p \nmid a$ — $p$ ne divise pas $a$. Les seuls diviseurs positifs de $p$ sont $1$ et $p$ ; puisque $p \nmid a$, leur seul diviseur commun positif est $1$, donc $\mathrm{pgcd}(p, a) = 1$.
 
 **Étape 2 — Bézout.** Il existe donc $u, v$ tels que $pu + av = 1$.
 
-**Étape 3 — on multiplie par $b$.** $\ pub + avb = b$, autrement dit $b = p\,(ub) + (ab)\,v$.
+**Étape 3 — on multiplie par $b$.** $pub + avb = b$, autrement dit $b = p\,(ub) + (ab)\,v$.
 
 **Étape 4 — conclusion.** $p$ divise $p(ub)$ (évident) et $p$ divise $ab$ (hypothèse), donc $p \mid (ab)v$ ; par **linéarité**, $p$ divise la somme des deux : $p \mid b$. $\blacksquare$
 
 </Encart>
 
-<Badge niveau="demontre">Lemme d'Euclide, démontré depuis Bézout. C'est **cette** propriété — pas « n'avoir que deux diviseurs » — qui caractérise le nombre premier et qui, généralisée, définira les éléments premiers d'un anneau quelconque.</Badge>
+<Badge niveau="demontre">Lemme d'Euclide, démontré depuis Bézout. C'est **cette** propriété — pas « n'avoir que deux diviseurs » — qui caractérise le nombre premier : la réciproque tient en une ligne — si $n \ge 2$ n'est pas premier, écrivons $n = ab$ avec $1 < a, b < n$ ; alors $n \mid ab$, mais ni $n \mid a$ ni $n \mid b$, qui donneraient $n \le a < n$ ou $n \le b < n$ par la borne des diviseurs. C'est elle qui, généralisée, définira les éléments premiers d'un anneau quelconque.</Badge>
+
+Le même calcul, la primalité mise à part, démontre au passage le **lemme de Gauss** : si $d \mid ab$ et $\mathrm{pgcd}(d, a) = 1$, alors $d \mid b$ — seule la coprimalité a servi aux étapes 2 à 4. <Badge niveau="demontre">Mêmes étapes 2 à 4, l'hypothèse $\mathrm{pgcd}(d,a) = 1$ remplaçant la primalité.</Badge>
 
 ## L'infinité des nombres premiers
 
 <VideoManim src="maths-euclide-premiers" scene="EuclidePremiers" titre="L'infinité des nombres premiers" legende="N = p₁p₂⋯pₖ + 1 : aucun premier de la liste ne divise N — la liste n'était pas complète. Euclide, il y a 23 siècles." />
 
+Un mot de charpente avant de dérouler la preuve : que désigne $p_1 p_2 \cdots p_k$ ? Une **liste finie** est une fonction de $\{1, \dots, k\}$ dans $\mathbb{Z}$ — le « fini » est celui de la <Prereq href="/maths/partie-iii/equipotence">partie III</Prereq> — et son produit se forme par le théorème de récursion du <Prereq href="/maths/partie-ii/arithmetique-de-n">chapitre 5</Prereq>, dans sa version à pas dépendant du rang, annoncée là-bas : $P_0 := 1$, puis $P_{i+1} := P_i \cdot p_{i+1}$ ; le produit est $P_k$. Deux faits suivent par récurrence sur $k$, les seuls qui serviront : **chaque facteur divise le produit**, et **un produit d'entiers $\ge 1$ est $\ge 1$** — d'où, ci-dessous, $N \ge 2$. « Être un produit de premiers » signifiera : être le produit d'une telle liste à valeurs premières. <Badge niveau="demontre">Produits finis formés par récursion ; les deux faits, par récurrence sur la longueur de la liste.</Badge>
+
 <Encart type="calcul" titre="Il y a une infinité de nombres premiers (Euclide)">
 
-**Lemme préalable.** Tout entier $n \ge 2$ admet un diviseur premier. L'ensemble des diviseurs de $n$ qui dépassent $1$ est non vide — $n$, qui est $\geq 2$, s'y trouve — donc le bon ordre lui donne un plus petit élément $p$. Ce $p$ est premier : s'il avait un diviseur $e$ avec $1 < e < p$, la **transitivité** de la divisibilité ($e \mid p$ et $p \mid n$ s'écrivent $p = ek$ et $n = pl$, d'où $n = e(kl)$) ferait de $e$ un diviseur de $n$ dépassant $1$ et plus petit que $p$ — contradiction avec la minimalité.
+**Lemme préalable.** Tout entier $n \ge 2$ admet un diviseur premier. L'ensemble des diviseurs de $n$ qui dépassent $1$ est non vide — $n$, qui est $\geq 2$, s'y trouve — donc le bon ordre (**quatrième service**) lui donne un plus petit élément $p$. Ce $p$ est premier : s'il avait un diviseur $e$ avec $1 < e < p$, la **transitivité** de la divisibilité ($e \mid p$ et $p \mid n$ s'écrivent $p = ek$ et $n = pl$, d'où $n = e(kl)$) ferait de $e$ un diviseur de $n$ dépassant $1$ et plus petit que $p$ — contradiction avec la minimalité. Et la fourchette $1 < e < p$ couvre bien tous les cas : un diviseur positif de $p$ autre que $1$ et $p$ vérifie $e \le p$ (borne des diviseurs), donc $e < p$, et $e \neq 1$ avec $e \ge 1$ donne $e > 1$ ; enfin $p > 1$ assure $p \ge 2$.
 
-**Démonstration** (par l'absurde). Supposons les premiers en nombre **fini** : $p_1, p_2, \dots, p_k$. Posons
+**Démonstration** (par l'absurde). Supposons les premiers en nombre **fini** : $p_1, p_2, \dots, p_k$ — liste non vide, car il existe au moins un premier : $2$, qui est $\ge 2$, a un diviseur premier par le lemme préalable. Posons
 
 $$ N = p_1 p_2 \cdots p_k + 1. $$
 
@@ -150,7 +156,7 @@ $$ N = p_1 p_2 \cdots p_k + 1. $$
 
 </Encart>
 
-<Badge niveau="demontre">Démonstration d'Euclide, intacte depuis 23 siècles.</Badge>
+<Badge niveau="demontre">Démonstration déroulée intégralement ci-dessus — l'idée est celle d'Euclide, vieille de 23 siècles.</Badge>
 
 Attention au contresens classique — le plus répandu de toute l'arithmétique. La preuve **ne dit pas** que $N$ lui-même est premier ; elle dit seulement qu'un **facteur premier** de $N$ échappe à la liste. Contre-exemple net :
 
@@ -162,23 +168,27 @@ $30031$ n'est pas premier : mais $59$ et $509$, ses facteurs, ne figurent bel et
 
 Les premiers sont les **briques multiplicatives** des entiers — et chaque entier se bâtit d'une seule façon.
 
-**Existence.** Tout $n \ge 2$ est un produit de premiers. Par <Prereq href="/maths/partie-ii/arithmetique-de-n">récurrence forte</Prereq> (démontrée avec le bon ordre de $\mathbb{N}$) : soit $n$ est premier (produit d'un seul facteur), soit il a un diviseur $a$ avec $1 < a < n$, et le cofacteur $b$ de l'écriture $n = ab$ vérifie lui aussi $1 < b < n$ — $b = 1$ donnerait $n = a$, et $b \geq n$ donnerait $n = ab \geq 2n > n$. Par hypothèse de récurrence, $a$ et $b$ sont des produits de premiers, donc $n$ aussi. <Badge niveau="demontre">Existence par récurrence forte — un théorème, pas un principe admis.</Badge>
+**Existence.** Tout $n \ge 2$ est un produit de premiers. Par <Prereq href="/maths/partie-ii/arithmetique-de-n">récurrence forte</Prereq> (démontrée avec le bon ordre de $\mathbb{N}$), appliquée à l'énoncé « $n < 2$, ou $n$ est un produit de premiers » — le cas $n < 2$ étant immédiat : soit $n$ est premier (produit d'un seul facteur), soit il a un diviseur $a$ avec $1 < a < n$ (tout diviseur positif autre que $1$ et $n$ tombe dans cette fourchette, comme au lemme préalable), et le cofacteur $b$ de l'écriture $n = ab$ vérifie lui aussi $1 < b < n$ — un $b \leq 0$ rendrait $n = ab \leq 0 < n$ (règle des signes), $b = 1$ donnerait $n = a$, et $b \geq n$ donnerait $n = ab \geq 2n > n$. Par hypothèse de récurrence, $a$ et $b$ sont des produits de premiers, donc $n$ aussi. <Badge niveau="demontre">Existence par récurrence forte — un théorème, pas un principe admis.</Badge>
 
 **Unicité.** La décomposition est unique **à l'ordre des facteurs près**.
 
-<Encart type="plusloin" titre="Unicité de la factorisation : l'esquisse honnête">
+<Encart type="plusloin" titre="Unicité de la factorisation : la démonstration">
 
-Supposons $p_1 \cdots p_r = q_1 \cdots q_s$, deux produits de premiers. Alors $p_1$ divise le membre de droite ; par le **lemme d'Euclide** (étendu par récurrence à un produit de plusieurs facteurs), $p_1$ divise l'un des $q_j$. Mais $q_j$ est premier : ses seuls diviseurs $>1$ sont lui-même, donc $p_1 = q_j$. On simplifie ce facteur des deux côtés — la <Prereq href="/maths/partie-ii/rationnels">régularité multiplicative</Prereq>, affichée en tête du chapitre 7, l'autorise puisque $p_1 \neq 0$ — et l'on recommence. De proche en proche, les deux listes coïncident (à l'ordre près). C'est le lemme d'Euclide, et lui seul, qui fait l'unicité : voilà pourquoi il était le vrai héros du chapitre. $\blacksquare$
+D'abord, le **lemme d'Euclide** s'étend aux produits, par récurrence sur $s$ : si $p \mid q_1 \cdots q_s$, alors $p \mid q_j$ pour un certain $j$ — le cas $s = 1$ est immédiat, et au rang suivant le lemme binaire, appliqué à $q_1$ et au produit $q_2 \cdots q_s$, renvoie soit au premier facteur, soit à l'hypothèse de récurrence.
+
+Supposons alors $p_1 \cdots p_r = q_1 \cdots q_s$, deux produits de premiers, et raisonnons par récurrence sur $r$. $p_1$ divise le membre de droite ; par le lemme étendu, $p_1$ divise l'un des $q_j$. Mais $q_j$ est premier : ses seuls diviseurs $>1$ sont lui-même, donc $p_1 = q_j$. On simplifie ce facteur des deux côtés — la <Prereq href="/maths/partie-ii/rationnels">régularité multiplicative</Prereq>, affichée en tête du chapitre 7, l'autorise puisque $p_1 \neq 0$ — et l'hypothèse de récurrence identifie les deux listes restantes (à l'ordre près). Aucune liste ne peut s'épuiser avant l'autre : il resterait $1$ égal à un produit non vide de premiers, qui vaut au moins son premier facteur, donc au moins $2$ — les autres facteurs sont $\ge 1$, et multiplier par eux ne fait pas descendre sous le premier. C'est le lemme d'Euclide, et lui seul, qui fait l'unicité : voilà pourquoi il était le vrai héros du chapitre. $\blacksquare$
 
 </Encart>
 
 <Resultat label="Théorème fondamental de l'arithmétique">
 
-$$ \forall n \ge 2,\quad n = p_1^{\,\alpha_1} \cdots p_m^{\,\alpha_m}\quad\text{de manière unique à l'ordre des facteurs près.} $$
+$$ \forall n \ge 2,\quad n = p_1 p_2 \cdots p_r,\ \text{produit de premiers, unique à l'ordre des facteurs près.} $$
 
-<Badge niveau="demontre" slot="badge">Existence par récurrence forte, unicité par le lemme d'Euclide.</Badge>
+<Badge niveau="demontre" slot="badge">Existence par récurrence forte, unicité par le lemme d'Euclide étendu et récurrence sur le nombre de facteurs — démonstrations déroulées ci-dessus.</Badge>
 
 </Resultat>
+
+L'écriture usuelle en **puissances**, $n = p_1^{\,\alpha_1} \cdots p_m^{\,\alpha_m}$ avec des $p_i$ deux à deux distincts et des $\alpha_i \ge 1$, s'en déduit en regroupant les facteurs égaux — une fois l'exponentiation définie, récursion du chapitre 5 encore : $p^0 := 1$, puis $p^{\alpha+1} := p^{\alpha} \cdot p$. <Badge niveau="admis">Définition de l'exponentiation par récursion ; le regroupement n'est qu'une relecture de la liste, à l'ordre près.</Badge>
 
 C'est ce théorème qui explique **pourquoi $1$ n'est pas premier**. Si on le comptait parmi les premiers, l'unicité s'effondrerait : $12 = 2^2\cdot 3 = 1 \cdot 2^2 \cdot 3 = 1^2 \cdot 2^2 \cdot 3 = \cdots$, une infinité d'écritures. On **exclut $1$ par convention**, mais pour une raison profonde : préserver l'unicité. <Badge niveau="admis">Convention de définition, adoptée précisément pour que la factorisation reste unique.</Badge>
 
@@ -197,6 +207,8 @@ $$ \pi(x) \ \sim\ \frac{x}{\ln x}\qquad (x \to +\infty). $$
 <Badge niveau="demontre" slot="badge">Théorème pleinement démontré. Sa preuve mobilise l'analyse complexe (la fonction zêta de Riemann), **très au-delà** de ce cours : nous l'énonçons sans la donner, honnêtement. <a href="https://fr.wikipedia.org/wiki/Théorème_des_nombres_premiers" target="_blank" rel="noopener">réf. ↗</a></Badge>
 
 </Resultat>
+
+(Une honnêteté de langue : $\pi(x)$ compte les premiers $\le x$ — un « nombre », donc un cardinal fini, au sens de la <Prereq href="/maths/partie-iii/equipotence">partie III</Prereq> —, $\ln$ est le logarithme naturel, et $f \sim g$ signifie que le quotient $f/g$ tend vers $1$. Le logarithme et cette équivalence asymptotique ne seront construits qu'en partie V : l'énoncé est cité pour le paysage, et sa langue, comme sa preuve, vit en aval de ce chapitre.)
 
 Face à ce théorème, deux questions d'énoncé enfantin résistent depuis des siècles — et la comparaison des statuts est tout le sel du chapitre.
 
