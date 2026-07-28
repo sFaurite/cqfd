@@ -2,7 +2,7 @@
 layout: ../../../layouts/LessonLayout.astro
 title: "L’intégrale de Riemann"
 chapter: integrale
-description: "Sommes de Darboux, intégrabilité ; ∫x dx calculé À LA MAIN par sommes ; Dirichlet non intégrable ; continue ⇒ intégrable (via Heine) ; linéarité, Chasles, positivité ; conventions (constante, bornes renversées) posées ; THÉORÈME FONDAMENTAL DE L’ANALYSE démontré en ε-δ direct."
+description: "Sommes de Darboux, intégrabilité ; ∫x dx calculé À LA MAIN par sommes ; Dirichlet non intégrable ; continue ⇒ intégrable (via Heine) ; linéarité, Chasles, positivité ; intégrale d'une constante calculée, conventions (bornes égales, bornes renversées) posées ; THÉORÈME FONDAMENTAL DE L’ANALYSE démontré en ε-δ direct."
 ---
 
 import Encart from '../../../components/Encart.astro';
@@ -23,17 +23,17 @@ Imaginez que vous pavez la région sous la courbe avec de fins rectangles. Vous 
 
 ### 1. Sommes de Darboux et la définition de l'intégrale
 
-Fixons $f : [a,b] \to \mathbb{R}$ **bornée**. Une **subdivision** $\sigma$ de $[a,b]$ est une suite finie $a = x_0 < x_1 < \dots < x_n = b$. Sur chaque morceau $[x_{k-1}, x_k]$, comme $f$ est bornée, l'ensemble $\{f(x) : x \in [x_{k-1},x_k]\}$ est non vide, minoré et majoré : il admet donc une borne inférieure $m_k$ et une borne supérieure $M_k$. Cette existence n'est pas gratuite — c'est exactement la <Prereq href="/maths/partie-ii/reels-dedekind">propriété de la borne supérieure de $\mathbb{R}$</Prereq> (dont le chapitre 8, §4 déduit celle de la borne inférieure) qui la garantit.
+Fixons $a < b$ et $f : [a,b] \to \mathbb{R}$ **bornée** — c'est-à-dire d'image minorée et majorée — sur le **segment** $[a,b]$ posé au <Prereq href="/maths/partie-v/suites-limites">chapitre 18</Prereq>. Une **subdivision** $\sigma$ de $[a,b]$ est une partie **finie** de $[a,b]$ contenant $a$ et $b$ — qu'on énumère en croissant $a = x_0 < x_1 < \dots < x_n = b$, l'ordre total de $\mathbb{R}$ s'en chargeant. Sur chaque morceau $[x_{k-1}, x_k]$, comme $f$ est bornée, l'ensemble $\{f(x) : x \in [x_{k-1},x_k]\}$ — formé par séparation dans $\mathbb{R}$ — est non vide, minoré et majoré : il admet donc une borne inférieure $m_k$ et une borne supérieure $M_k$. Cette existence n'est pas gratuite — c'est exactement la <Prereq href="/maths/partie-ii/reels-dedekind">propriété de la borne supérieure de $\mathbb{R}$</Prereq> (dont le chapitre 8, §4 déduit celle de la borne inférieure) qui la garantit.
 
 On forme alors la **somme de Darboux inférieure** et la **somme supérieure** :
 
 $$s(f,\sigma) = \sum_{k=1}^{n} m_k\,(x_k - x_{k-1}), \qquad S(f,\sigma) = \sum_{k=1}^{n} M_k\,(x_k - x_{k-1}).$$
 
-Ce sont les aires des deux pavages de l'intuition. Comme $m_k \le M_k$, on a $s(f,\sigma) \le S(f,\sigma)$ pour toute subdivision. Mais le point crucial est plus fort : **toute** somme inférieure minore **toute** somme supérieure, même issue d'une autre subdivision.
+Ce sont les aires des deux pavages de l'intuition — les sommes finies étant, comme toujours, définies de proche en proche par le théorème de récursion (<Prereq href="/maths/partie-v/series">chapitre 19</Prereq>), et leurs lois (linéarité, comparaison terme à terme, télescopage $\sum_{k=1}^{n}(x_k - x_{k-1}) = x_n - x_0$) s'obtenant par la même récurrence. Comme $m_k \le M_k$, on a $s(f,\sigma) \le S(f,\sigma)$ pour toute subdivision. Mais le point crucial est plus fort : **toute** somme inférieure minore **toute** somme supérieure, même issue d'une autre subdivision.
 
 <Encart type="plusloin" titre="Lemme de la tenaille : raffiner resserre l'étau">
 
-**Affiner.** Une subdivision $\sigma'$ **raffine** $\sigma$ si elle contient tous ses points. Ajoutons un point $c$ dans un morceau $[x_{k-1}, x_k]$. Sur les deux sous-morceaux, l'inf de $f$ est $\ge m_k$ (l'inf sur une partie est plus grand que sur le tout), donc $s$ **augmente** ; symétriquement, le sup est $\le M_k$, donc $S$ **diminue**. En ajoutant les points un à un :
+**Affiner.** Une subdivision $\sigma'$ **raffine** $\sigma$ si elle contient tous ses points. Ajoutons un point $c$ dans un morceau $[x_{k-1}, x_k]$. Sur les deux sous-morceaux, l'inf de $f$ est $\ge m_k$ (l'inf sur une partie est au moins aussi grand que sur le tout), donc $s$ **augmente** ; symétriquement, le sup est $\le M_k$, donc $S$ **diminue**. En ajoutant les points un à un :
 
 $$s(f,\sigma) \ \le\ s(f,\sigma') \qquad\text{et}\qquad S(f,\sigma') \ \le\ S(f,\sigma).$$
 
@@ -46,7 +46,7 @@ Donc **toute** somme inférieure est $\le$ **toute** somme supérieure. $\quad\b
 
 <Badge niveau="demontre">Lemme démontré : l'ensemble des sommes inférieures est majoré (par n'importe quelle somme supérieure) et réciproquement.</Badge>
 
-Puisque les sommes inférieures forment un ensemble majoré, elles ont une borne supérieure ; les supérieures, minorées, ont une borne inférieure. On pose l'**intégrale inférieure** $\underline{I} = \sup_\sigma s(f,\sigma)$ et l'**intégrale supérieure** $\overline{I} = \inf_\sigma S(f,\sigma)$. Le lemme donne $\underline{I} \le \overline{I}$ : les mâchoires ne se croisent jamais. Reste à savoir si elles se **touchent**.
+Un scrupule de formation, d'abord : les subdivisions forment un ensemble — séparation dans $\mathcal{P}([a,b])$, « fini » au sens de la partie III — ; les graphes $\sigma \mapsto s(f,\sigma)$ et $\sigma \mapsto S(f,\sigma)$ se forment par séparation dans (subdivisions) $\times\, \mathbb{R}$, et l'ensemble des sommes inférieures est l'image du premier, une séparation dans $\mathbb{R}$. Puisque les sommes inférieures forment un ensemble **non vide** — la subdivision à deux points $\{a, b\}$ en témoigne — et majoré, elles ont une borne supérieure ; les supérieures, non vides et minorées, ont une borne inférieure. On pose l'**intégrale inférieure** $\underline{I} = \sup_\sigma s(f,\sigma)$ et l'**intégrale supérieure** $\overline{I} = \inf_\sigma S(f,\sigma)$. Le lemme donne $\underline{I} \le \overline{I}$ : les mâchoires ne se croisent jamais. Reste à savoir si elles se **touchent**.
 
 <Resultat label="Intégrale de Riemann–Darboux">
 
@@ -55,13 +55,15 @@ $$f \text{ est intégrable} \iff \underline{I} = \overline{I}, \quad\text{et alo
 <Badge niveau="admis" slot="badge">C'est une **définition** : nous décidons d'appeler « aire » cette valeur commune. Rien de faux n'est admis — mais « intégrable » désigne précisément les $f$ pour lesquelles la tenaille se referme. Ce n'est pas un décor : certaines $f$ échouent (§3).</Badge>
 </Resultat>
 
+Un mot sur le mot « aire » : lorsque $f \ge 0$, cette valeur est bien l'aire sous la courbe ; pour une $f$ de signe quelconque, c'est une aire **algébrique** — les régions sous l'axe comptent négativement.
+
 Manipulez la tenaille : choisissez une fonction, faites croître le nombre de rectangles et regardez l'écart $S - s$ fondre.
 
 <MathsSommesRiemann />
 
 ### 2. Le premier calcul, à la main : $\int_0^1 x\,\mathrm{d}x = \tfrac12$
 
-Calculons une intégrale **sans aucune formule toute faite**, directement depuis la définition. La droite $f(x) = x$ sur $[0,1]$ délimite un triangle rectangle de côtés $1$, d'aire attendue $\tfrac12$. Vérifions que les axiomes la produisent.
+Calculons une intégrale **sans aucune formule toute faite**, directement depuis la définition. La droite $f(x) = x$ sur $[0,1]$ délimite un triangle rectangle de côtés $1$, d'aire attendue $\tfrac12$. Vérifions que les axiomes la produisent. (L'écriture $\int_0^1 x\,\mathrm{d}x$, héritée de Leibniz, désigne $\int_0^1 f$ pour $f : x \mapsto x$ — le « $\mathrm{d}x$ » ne fait que nommer la variable d'intégration.)
 
 <Encart type="calcul" titre="Calcul complet : ∫₀¹ x dx = 1/2 par subdivisions régulières">
 
@@ -81,13 +83,13 @@ $$s(f,\sigma_n) = \frac{(n-1)n}{2n^2} = \frac{n-1}{2n}, \qquad S(f,\sigma_n) = \
 
 $$\frac{n-1}{2n} = s(f,\sigma_n) \ \le\ \underline{I} \ \le\ \overline{I} \ \le\ S(f,\sigma_n) = \frac{n+1}{2n}.$$
 
-**Étape 6 — passage à la limite.** Quand $n \to \infty$, $\dfrac{n-1}{2n} \to \dfrac12$ et $\dfrac{n+1}{2n} \to \dfrac12$. Le nombre **fixe** $\underline{I}$ est coincé entre les deux : le <Prereq href="/maths/partie-v/suites-limites">passage à la limite dans les inégalités</Prereq> (chapitre 18), appliqué de chaque côté, donne $\tfrac12 \le \underline{I} \le \tfrac12$ — de même pour $\overline{I}$. Tous deux valent $\tfrac12$. En particulier $\underline{I} = \overline{I}$ : $f$ est intégrable.
+**Étape 6 — passage à la limite.** Quand $n \to \infty$, $\dfrac{n-1}{2n} \to \dfrac12$ et $\dfrac{n+1}{2n} \to \dfrac12$ — car $\dfrac{n\pm1}{2n} = \dfrac12 \pm \dfrac{1}{2n}$, avec $\dfrac1n \to 0$ et les opérations sur les limites du chapitre 18. Le nombre **fixe** $\underline{I}$ est coincé entre les deux : le <Prereq href="/maths/partie-v/suites-limites">passage à la limite dans les inégalités</Prereq> (chapitre 18), appliqué de chaque côté, donne $\tfrac12 \le \underline{I} \le \tfrac12$ — de même pour $\overline{I}$. Tous deux valent $\tfrac12$. En particulier $\underline{I} = \overline{I}$ : $f$ est intégrable.
 
 <Resultat label="Aire sous y = x">
 
 $$\int_0^1 x\,\mathrm{d}x = \frac12.$$
 
-<Badge niveau="demontre" slot="badge">Démontré depuis la seule définition et $\sum k = \frac{n(n+1)}{2}$. L'aire du triangle n'est pas postulée : elle **sort des axiomes**.</Badge>
+<Badge niveau="demontre" slot="badge">Démontré depuis la définition, le lemme de la tenaille, la somme $\sum k = \frac{n(n+1)}{2}$ — récurrence déroulée à l'étape 4 — et le passage à la limite du chapitre 18. L'aire du triangle n'est pas postulée : elle **sort des axiomes**.</Badge>
 </Resultat>
 </Encart>
 
@@ -99,15 +101,15 @@ $$D(x) = \begin{cases} 1 & \text{si } x \in \mathbb{Q}, \\ 0 & \text{si } x \not
 
 <Encart type="calcul" titre="Démonstration : D n'est pas intégrable">
 
-Soit une subdivision $\sigma$ quelconque et un morceau $[x_{k-1}, x_k]$ de largeur **strictement positive**.
+Soit une subdivision $\sigma$ quelconque et un morceau $[x_{k-1}, x_k]$ — sa largeur est strictement positive, comme celle de tout morceau.
 
-**Étape 1 — le sup vaut 1.** Par <Prereq href="/maths/partie-ii/reels-dedekind">densité de $\mathbb{Q}$ dans $\mathbb{R}$</Prereq> (chapitre 8, §6), l'intervalle ouvert $\left]x_{k-1}, x_k\right[$ contient un rationnel $r$, où $D(r) = 1$. Comme $D \le 1$, on a $M_k = \sup D = 1$.
+**Étape 1 — le sup vaut 1.** Par <Prereq href="/maths/partie-ii/reels-dedekind">densité de $\mathbb{Q}$ dans $\mathbb{R}$</Prereq> (chapitre 8, §6), l'intervalle ouvert $\left]x_{k-1}, x_k\right[$ contient un rationnel $r$, où $D(r) = 1$. Comme $D \le 1$, la borne supérieure de $D$ **sur ce morceau** vaut $M_k = 1$.
 
-**Étape 2 — l'inf vaut 0.** L'intervalle ouvert contient aussi un **irrationnel** $t$ — c'est la densité des irrationnels, <Prereq href="/maths/partie-v/continuite">démontrée au chapitre 20</Prereq> par translation de $\sqrt2$ — où $D(t) = 0$. Comme $D \ge 0$, on a $m_k = \inf D = 0$.
+**Étape 2 — l'inf vaut 0.** L'intervalle ouvert contient aussi un **irrationnel** $t$ — c'est la densité des irrationnels, <Prereq href="/maths/partie-v/continuite">démontrée au chapitre 20</Prereq> par translation de $\sqrt2$ — où $D(t) = 0$. Comme $D \ge 0$, la borne inférieure sur le morceau vaut $m_k = 0$.
 
 **Étape 3 — les sommes ne bougent jamais.** Cela vaut pour *chaque* morceau, donc
 
-$$s(D,\sigma) = \sum_k 0\cdot(x_k - x_{k-1}) = 0, \qquad S(D,\sigma) = \sum_k 1\cdot(x_k - x_{k-1}) = b - a = 1.$$
+$$s(D,\sigma) = \sum_k 0\cdot(x_k - x_{k-1}) = 0, \qquad S(D,\sigma) = \sum_k 1\cdot(x_k - x_{k-1}) = x_n - x_0 = 1 - 0 = 1.$$
 
 **Étape 4 — les mâchoires ne se rejoignent pas.** Ainsi $\underline{I} = 0$ et $\overline{I} = 1$, quelle que soit la finesse. L'écart reste bloqué à $1$ : $\underline{I} \ne \overline{I}$.
 
@@ -126,8 +128,10 @@ Le $\delta$ vient **après** le $\forall x$ : il peut dépendre de $x$. La **con
 
 $$\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x \in I,\ \forall y \in I,\ |x - y| < \delta \implies |f(x) - f(y)| < \varepsilon.$$
 
+<Badge niveau="admis">Définition — un seul $\delta$ pour tout l'intervalle ; c'est l'ordre des quantificateurs qui change, rien d'autre.</Badge>
+
 <Encart type="intuition" titre="La différence en une image : 1/x sur ]0,1]">
-La fonction $x \mapsto \tfrac1x$ est continue sur $]0,1]$, mais **pas uniformément**. Près de $0$, elle plonge si vite que le $\delta$ qui garantit « $f$ varie de moins de $\varepsilon$ » doit rétrécir sans fin. Concrètement, pour $x_n = \tfrac1n$ et $y_n = \tfrac1{n+1}$ : $|x_n - y_n| = \tfrac{1}{n(n+1)} \to 0$, et pourtant $|f(x_n) - f(y_n)| = |n - (n+1)| = 1$ ne tend jamais vers $0$. Aucun $\delta$ unique ne dompte toute la courbe. L'ordre des quantificateurs, encore lui, change tout.
+La fonction $x \mapsto \tfrac1x$ est continue sur $]0,1]$, mais **pas uniformément**. Près de $0$, elle plonge si vite que le $\delta$ qui garantit « $f$ varie de moins de $\varepsilon$ » doit rétrécir sans fin. Concrètement, pour $x_n = \tfrac1n$ et $y_n = \tfrac1{n+1}$ : $|x_n - y_n| = \tfrac{1}{n(n+1)} \to 0$, et pourtant $|f(x_n) - f(y_n)| = |n - (n+1)| = 1$. Aucun $\delta$ unique ne dompte toute la courbe : quel que soit $\delta > 0$, l'archimédianité fournit un $n$ tel que $\tfrac{1}{n(n+1)} < \delta$, et ce couple met en défaut la condition pour $\varepsilon = 1$. L'ordre des quantificateurs, encore lui, change tout.
 </Encart>
 
 Sur un segment fermé $[a,b]$, cette pathologie disparaît : c'est le **théorème de Heine**.
@@ -138,12 +142,12 @@ Sur un segment fermé $[a,b]$, cette pathologie disparaît : c'est le **théorè
 
 $$|x_n - y_n| < \frac1n \qquad\text{et}\qquad |f(x_n) - f(y_n)| \ge \varepsilon.$$
 
-La suite $(x_n)$ vit dans le segment borné $[a,b]$ : par <Prereq href="/maths/partie-v/suites-limites">Bolzano–Weierstrass</Prereq>, elle admet une sous-suite $(x_{\varphi(n)})$ convergeant vers un $\ell \in [a,b]$. Comme $|x_{\varphi(n)} - y_{\varphi(n)}| < \tfrac{1}{\varphi(n)} \to 0$, la sous-suite $(y_{\varphi(n)})$ converge vers le **même** $\ell$. Par continuité de $f$ en $\ell$, $f(x_{\varphi(n)}) \to f(\ell)$ et $f(y_{\varphi(n)}) \to f(\ell)$, donc $|f(x_{\varphi(n)}) - f(y_{\varphi(n)})| \to 0$ — ce qui contredit $\ge \varepsilon$. $\quad\blacksquare$
+La suite $(x_n)$ vit dans le segment borné $[a,b]$ : par <Prereq href="/maths/partie-v/suites-limites">Bolzano–Weierstrass</Prereq>, elle admet une **sous-suite** $(x_{\varphi(n)})$ — notion et notation posées au chapitre 18 — convergeant vers un $\ell$, qui reste dans $[a,b]$ par passage à la limite dans les inégalités. Comme $|x_{\varphi(n)} - y_{\varphi(n)}| < \tfrac{1}{\varphi(n)} \to 0$ ($\varphi(n) \ge n$, comme toute extraction — chapitre 20 —, puis gendarmes), la sous-suite $(y_{\varphi(n)})$ converge vers le **même** $\ell$ — écrire $y = (y - x) + x$ et appliquer les opérations du chapitre 18. Par continuité de $f$ en $\ell$ (sens direct de la caractérisation séquentielle, chapitre 20 — celui qui est de ZF pur), $f(x_{\varphi(n)}) \to f(\ell)$ et $f(y_{\varphi(n)}) \to f(\ell)$, donc $|f(x_{\varphi(n)}) - f(y_{\varphi(n)})| \to 0$ — ce qui, par passage à la limite dans les inégalités, contredit $\ge \varepsilon$. $\quad\blacksquare$
 
-**Honnêteté.** Fabriquer la suite $(x_n, y_n)$ suppose de *choisir*, pour chaque $n$, un couple témoin : c'est un usage du choix dénombrable $\mathrm{AC}_\omega$. Précisons le statut, comme pour les bornes atteintes du <Prereq href="/maths/partie-v/continuite">chapitre 20</Prereq> : le théorème de Heine *lui-même* est un théorème de ZF — des preuves sans choix existent, qui désignent des témoins rationnels canoniques — ; c'est **cette preuve-ci**, la plus lisible, qui paie $\mathrm{AC}_\omega$. Dette de méthode, pas de théorème, soldée au chapitre 25.
+**Honnêteté.** Fabriquer la suite $(x_n, y_n)$ suppose de *choisir*, pour chaque $n$, un couple témoin dans l'ensemble $A_n = \{(x,y) \in [a,b]^2 : |x-y| < \tfrac1n,\ |f(x)-f(y)| \ge \varepsilon\}$ — chaque $A_n$ se forme par séparation, et le choix simultané d'un élément dans chacun est un usage du choix dénombrable $\mathrm{AC}_\omega$. Précisons le statut, comme pour les bornes atteintes du <Prereq href="/maths/partie-v/continuite">chapitre 20</Prereq> : le théorème de Heine *lui-même* est un théorème de ZF — des preuves sans choix existent, qui désignent des témoins rationnels canoniques — ; c'est **cette preuve-ci**, la plus lisible, qui paie $\mathrm{AC}_\omega$. Dette de méthode, pas de théorème, soldée au chapitre 25.
 </Encart>
 
-<Badge niveau="demontre">Heine démontré par l'absurde via Bolzano–Weierstrass.</Badge>
+<Badge niveau="demontre">Heine démontré par l'absurde via Bolzano–Weierstrass — dans $\text{ZF}+\mathrm{AC}_\omega$ pour cette preuve-ci (dette de méthode ci-dessus, soldée au chapitre 25).</Badge>
 
 La preuve du socle en découle presque immédiatement.
 
@@ -153,7 +157,7 @@ Soit $\varepsilon > 0$. Posons $\varepsilon' = \dfrac{\varepsilon}{b-a}$.
 
 **Étape 1 — uniformité.** Par Heine, $f$ est uniformément continue : il existe $\delta > 0$ tel que $|x-y| < \delta \Rightarrow |f(x)-f(y)| < \varepsilon'$.
 
-**Étape 2 — une subdivision fine.** Choisissons $\sigma$ dont tous les morceaux ont une largeur $< \delta$ (une subdivision régulière avec $n$ assez grand convient).
+**Étape 2 — une subdivision fine.** Choisissons $\sigma$ dont tous les morceaux ont une largeur $< \delta$ (une subdivision régulière convient : l'archimédianité — chapitre 18 — fournit $n > \tfrac{b-a}{\delta}$, donc un pas $\tfrac{b-a}{n} < \delta$).
 
 **Étape 3 — l'oscillation est petite.** Sur chaque $[x_{k-1}, x_k]$, $f$ continue sur un segment **atteint ses bornes** (<Prereq href="/maths/partie-v/continuite">théorème des bornes atteintes</Prereq>) : $M_k = f(\xi_k)$ et $m_k = f(\zeta_k)$ pour certains $\xi_k, \zeta_k$ du morceau. Comme ils sont distants de $< \delta$, l'étape 1 donne $M_k - m_k = f(\xi_k) - f(\zeta_k) < \varepsilon'$.
 
@@ -173,7 +177,7 @@ Pour toutes fonctions intégrables sur $[a,b]$, la définition livre sans peine 
 - **Linéarité** : $\displaystyle\int_a^b (\alpha f + \beta g) = \alpha\!\int_a^b f + \beta\!\int_a^b g$ ;
 - **Relation de Chasles** : pour $a \le c \le b$, $\displaystyle\int_a^b f = \int_a^c f + \int_c^b f$ (une subdivision de $[a,b]$ passant par $c$ scinde chaque somme).
 
-<Badge niveau="demontre">Vérifications par sommes de Darboux, un cran moins immédiates qu'on ne le dit : l'inf d'une somme *majore* la somme des infs (d'où un jeu d'ε sur les raffinements pour la linéarité), et un facteur $\alpha < 0$ **échange** inf et sup. Routinières au sens du contrat — le mécanisme est celui du lemme de la tenaille, aucune idée neuve — mais pas gratuites.</Badge>
+<Badge niveau="demontre">Vérifications par sommes de Darboux, un cran moins immédiates qu'on ne le dit : l'inf d'une somme *majore* la somme des infs (d'où un jeu d'ε sur les raffinements pour la linéarité), et un facteur $\alpha < 0$ **échange** inf et sup — déroulons ce dernier point une fois pour toutes : $m$ minore $-f$ sur un morceau si et seulement si $-m$ majore $f$, donc $\inf(-f) = -\sup f$, et $\alpha < 0$ échange bien $m_k$ et $M_k$. Pour Chasles, l'intégrabilité des restrictions se lit sur les mêmes sommes scindées. Routinières au sens du contrat — le jeu d'ε sur un sup est déroulé au chapitre 18 (convergence monotone), le mécanisme des raffinements est celui du lemme de la tenaille, l'échange vient de l'être — mais pas gratuites.</Badge>
 
 La propriété qui servira au sommet est la **positivité**, que nous détaillons.
 
@@ -183,11 +187,11 @@ La propriété qui servira au sommet est la **positivité**, que nous détaillon
 
 **Croissance.** Si $f \le g$, alors $g - f \ge 0$, donc par positivité et linéarité $\int_a^b g - \int_a^b f = \int_a^b (g-f) \ge 0$, soit $\int f \le \int g$.
 
-**Valeur absolue.** De $-|f| \le f \le |f|$, la croissance donne $-\int|f| \le \int f \le \int|f|$, c'est-à-dire
+**Valeur absolue.** Encore faut-il que $|f|$ soit intégrable — la croissance ne s'applique qu'à des fonctions intégrables, et ce fait n'est pas gratuit. Il se vérifie ainsi : sur chaque morceau, $\big||f(x)| - |f(y)|\big| \le |f(x) - f(y)|$ (examen des signes), donc l'oscillation de $|f|$ est majorée par celle de $f$, et l'écart $S - s$ de $|f|$ par celui de $f$ — vérification de même nature que le lemme de la tenaille, que nous déclarons sans la dérouler davantage. De $-|f| \le f \le |f|$, la croissance donne alors $-\int|f| \le \int f \le \int|f|$, c'est-à-dire
 
 $$\left| \int_a^b f \right| \ \le\ \int_a^b |f|.$$
 
-<Badge niveau="demontre">Démontré. La positivité est le pivot du théorème fondamental.</Badge>
+<Badge niveau="demontre">Démontré — la valeur absolue via le contrôle d'oscillation ci-dessus, qui fonde l'intégrabilité de $|f|$. La positivité est le pivot du théorème fondamental.</Badge>
 </Encart>
 
 ### 6. Le théorème fondamental de l'analyse
@@ -200,9 +204,9 @@ Notez $F(x)$ l'aire accumulée de $a$ jusqu'à $x$. Faites avancer $x$ d'un chev
 
 <Encart type="calcul" titre="Théorème fondamental : F(x) = ∫ₐˣ f est dérivable, F′ = f">
 
-Soit $f$ **continue** sur $[a,b]$ (donc intégrable, §4) et $F(x) = \displaystyle\int_a^x f$.
+Soit $f$ **continue** sur $[a,b]$ (donc intégrable, §4) et $F(x) = \displaystyle\int_a^x f$ — le graphe de $F$ se forme par séparation dans $[a,b] \times \mathbb{R}$, l'unicité de l'intégrale assurant qu'il s'agit bien d'une fonction.
 
-**Étape 0 — deux conventions à poser.** D'abord, l'intégrale d'une **constante** $c$ sur $[u,v]$ vaut $c\,(v-u)$ : toutes les sommes de Darboux valent exactement cela ($m_k = M_k = c$). Ensuite, pour $h < 0$, l'écriture $\int_x^{x+h} f$ n'a pas encore de sens — les bornes sont renversées ; **posons** $\int_x^{x+h} f := -\int_{x+h}^{x} f$. Avec cette convention, la relation de Chasles (appliquée sur $[a, x+h] \subseteq [a, x]$ quand $h < 0$) donne dans **tous** les cas $F(x+h) - F(x) = \int_x^{x+h} f$. <Badge niveau="admis">Convention d'orientation, posée à l'instant ; l'intégrale de la constante, elle, est un calcul.</Badge>
+**Étape 0 — un calcul et deux conventions.** D'abord, l'intégrale d'une **constante** $c$ sur $[u,v]$ vaut $c\,(v-u)$ : toutes les sommes de Darboux valent exactement cela ($m_k = M_k = c$). Ensuite, deux écritures n'ont pas encore de sens, et nous les **posons** : pour les bornes égales, $\int_u^u f := 0$ — la tranche de largeur nulle ne porte aucune aire, et $F(a) = 0$ en découlera — ; pour $h < 0$, les bornes de $\int_x^{x+h} f$ sont renversées, et nous posons $\int_x^{x+h} f := -\int_{x+h}^{x} f$. Avec ces conventions, la relation de Chasles (appliquée sur $[a, x]$, scindé au point $c = x+h$, quand $h < 0$ — et valable y compris aux cas limites $c = a$ ou $c = b$) donne dans **tous** les cas $F(x+h) - F(x) = \int_x^{x+h} f$. <Badge niveau="admis">Conventions — bornes égales, orientation — posées à l'instant ; l'intégrale de la constante, elle, est un calcul.</Badge>
 
 **Étape 1 — le taux d'accroissement.** Pour $h \ne 0$ tel que $x + h \in [a,b]$ :
 
@@ -220,17 +224,19 @@ $$F'(x) = \lim_{h \to 0} \frac{F(x+h) - F(x)}{h} = f(x).$$
 
 <Resultat label="Théorème fondamental de l'analyse">
 
-$$f \text{ continue} \ \Longrightarrow\ F(x) = \int_a^x f \ \text{ est dérivable, et } \ F'(x) = f(x).$$
+$$f \text{ continue sur } [a,b] \ \Longrightarrow\ F(x) = \int_a^x f \ \text{ est dérivable, et } \ F'(x) = f(x).$$
 
-<Badge niveau="demontre" slot="badge">Démontré : encadrement par bornes atteintes + gendarmes. Intégrer puis dériver **redonne** la fonction.</Badge>
+<Badge niveau="demontre" slot="badge">Démontré : Chasles, croissance, encadrement par bornes atteintes, puis ε-δ direct — pas de gendarmes pour les fonctions, le cours ne les a que pour les suites. Intégrer puis dériver **redonne** la fonction.</Badge>
 </Resultat>
 </Encart>
 
 Reste à en tirer l'outil de calcul. Appelons **primitive** de $f$ toute fonction $G$ dérivable telle que $G' = f$ (nous ne nous en étions jamais servis avant de la définir ici).
 
+<Badge niveau="admis">Définition — le théorème ci-dessus vient d'exhiber la première : $F$ elle-même.</Badge>
+
 <Encart type="calcul" titre="Corollaire : ∫ₐᵇ f = G(b) − G(a)">
 
-Soit $G$ une primitive **quelconque** de $f$ continue, et $F(x) = \int_a^x f$.
+Soit $f$ continue sur $[a,b]$, $G$ une primitive **quelconque** de $f$, et $F(x) = \int_a^x f$.
 
 **Étape 1.** $F' = f$ (théorème ci-dessus) et $G' = f$, donc $(F - G)' = f - f = 0$ sur $[a,b]$.
 
