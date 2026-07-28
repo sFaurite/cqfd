@@ -2,7 +2,7 @@
 layout: ../../../layouts/LessonLayout.astro
 title: "Suites et limites"
 chapter: suites-limites
-description: "Définition ε/N de la convergence ; valeur absolue sur ℝ définie ; unicité de la limite ; opérations sur les limites ; gendarmes et passage à la limite dans les inégalités ; THÉORÈME DE CONVERGENCE MONOTONE (via borne sup) ; suites adjacentes ; Bolzano–Weierstrass."
+description: "Définition ε–N de la convergence ; valeur absolue sur ℝ définie ; unicité de la limite ; opérations sur les limites ; gendarmes et passage à la limite dans les inégalités ; THÉORÈME DE CONVERGENCE MONOTONE (via borne sup) ; suites adjacentes ; Bolzano–Weierstrass."
 ---
 
 import Encart from '../../../components/Encart.astro';
@@ -18,7 +18,7 @@ import MathsEpsilonN from '../../../components/interactive/MathsEpsilonN.astro';
 Nous entrons dans la partie V : l'analyse, l'art de saisir l'infiniment proche. Là où le XVIIIᵉ siècle invoquait des « infinitésimaux » flous, nous poserons des définitions nettes. Et une bonne nouvelle, d'emblée.
 
 <Hypotheses titre="Le contrat de toute la partie V">
-**Aucune hypothèse nouvelle.** Limites, continuité, dérivées, intégrales : tout se déduira de ZF, via la seule construction de $\mathbb{R}$. Le carburant unique est la **propriété de la borne supérieure**, démontrée pour les <Prereq href="/maths/partie-ii/reels-dedekind">coupures de Dedekind</Prereq>. Pas de tournant, pas d'axiome caché : de la pure déduction.
+**Aucune hypothèse nouvelle.** Limites, continuité, dérivées, intégrales : tout se déduira de ZF, via la seule construction de $\mathbb{R}$. Le carburant unique est la **propriété de la borne supérieure**, démontrée pour les <Prereq href="/maths/partie-ii/reels-dedekind">coupures de Dedekind</Prereq>. Pas de tournant, pas d'axiome caché : de la pure déduction — aux **dettes de choix dénombrable** près, que quelques chapitres de cette partie contracteront : chacune sera déclarée sur place, au moment précis où elle se contracte, et toutes seront soldées au chapitre 25. Le présent chapitre, lui, n'en devra aucune.
 </Hypotheses>
 
 <Encart type="intuition" titre="Ce que « tendre vers » veut dire">
@@ -39,7 +39,7 @@ Traitons-la avec cérémonie : c'est l'une des définitions les plus importantes
 
 Resserrez $\varepsilon$ : le rang $N$ recule, parfois très loin — mais tant qu'il **existe toujours**, la suite converge.
 
-Un symbole avant les symboles : pour $x$ réel, posons $|x| := x$ si $x \geq 0$, $-x$ sinon — le même geste qu'au <Prereq href="/maths/partie-iv/arithmetique">chapitre 15</Prereq> pour $\mathbb{Z}$, licite car l'ordre de $\mathbb{R}$ est total. Quatre faits d'usage constant : $|x| \geq 0$ avec égalité seulement pour $x = 0$ ; $|-x| = |x|$ ; l'équivalence $|x| \leq c \iff -c \leq x \leq c$ (de même en strict), d'où en particulier $-|x| \leq x \leq |x|$ — chacun par examen des deux cas ; et la multiplicativité $|xy| = |x|\,|y|$ — quatre cas de signes, la règle des signes de $\mathbb{R}$ faisant chaque fois le calcul —, d'où $|1/x| = 1/|x|$ pour $x \neq 0$, les deux membres ayant même produit $|x \cdot 1/x| = |1| = 1$ avec $|x|$. <Badge niveau="demontre">Définition par totalité de l'ordre, propriétés par disjonction de cas.</Badge> Le défi, en symboles :
+Un symbole avant les symboles : pour $x$ réel, posons $|x| := x$ si $x \geq 0$, $-x$ sinon — le même geste qu'au <Prereq href="/maths/partie-iv/arithmetique">chapitre 15</Prereq> pour $\mathbb{Z}$, licite car l'ordre de $\mathbb{R}$ est total — et fonction en bonne et due forme : son graphe, $\{(x, y) \in \mathbb{R}^2 : (x \geq 0 \text{ et } y = x) \text{ ou } (x < 0 \text{ et } y = -x)\}$, se forme par séparation. Quatre faits d'usage constant : $|x| \geq 0$ avec égalité seulement pour $x = 0$ ; $|-x| = |x|$ ; l'équivalence $|x| \leq c \iff -c \leq x \leq c$ (de même en strict), d'où en particulier $-|x| \leq x \leq |x|$ — chacun par examen des deux cas ; et la multiplicativité $|xy| = |x|\,|y|$ — quatre cas de signes, la règle des signes de $\mathbb{R}$ faisant chaque fois le calcul —, d'où $|1/x| = 1/|x|$ pour $x \neq 0$, les deux membres ayant même produit $|x \cdot 1/x| = |1| = 1$ avec $|x|$. <Badge niveau="admis">Définition : les deux cas s'excluent et s'épuisent, l'ordre de $\mathbb{R}$ étant total.</Badge> <Badge niveau="demontre">Les quatre faits, par disjonction de cas.</Badge> Le défi, en symboles :
 
 <Resultat label="Convergence d'une suite (définition ε–N)">
 
@@ -51,7 +51,7 @@ $$ u_n \to \ell \quad\Longleftrightarrow\quad \forall\, \varepsilon > 0,\ \ \exi
 **L'ordre des quantificateurs est sacré.** $\forall \varepsilon\ \exists N\ \forall n$ : d'abord l'exigence, *ensuite* le délai — qui a le droit de dépendre de $\varepsilon$. Inversez en $\exists N\ \forall \varepsilon$ (un seul délai pour *toutes* les marges) et vous imposeriez $|u_n - \ell| < \varepsilon$ pour tout $\varepsilon > 0$, donc $u_n = \ell$ dès le rang $N$ : ce n'est plus « tendre vers », c'est « être égal ». Un quantificateur déplacé, et la notion s'effondre.
 
 <Encart type="rappel" titre="Rappel : ℝ est archimédien">
-Pour tout réel $x$, il existe un entier $n \in \mathbb{N}$ avec $n > x$. C'est acquis dans <Prereq href="/maths/partie-ii/rationnels">$\mathbb{Q}$</Prereq>, et $\mathbb{R}$ en hérite par complétude : si $\mathbb{N}$ était majoré dans $\mathbb{R}$, il aurait une borne supérieure $s$ ; alors $s-1$ ne majorerait plus $\mathbb{N}$, donc un entier $m$ vérifierait $m > s-1$, d'où $m+1 > s$ avec $m+1 \in \mathbb{N}$ — contradiction. En particulier, pour tout $\varepsilon > 0$ il existe $N$ tel que $N > 1/\varepsilon$, c'est-à-dire $1/N < \varepsilon$.
+Pour tout réel $x$, il existe un entier $n \in \mathbb{N}$ avec $n > x$. C'est acquis dans <Prereq href="/maths/partie-ii/rationnels">$\mathbb{Q}$</Prereq>, et $\mathbb{R}$ en hérite par complétude : si $\mathbb{N}$ était majoré dans $\mathbb{R}$ — c'est-à-dire si l'ensemble $S_1$ des multiples $n \cdot 1$, formé par séparation au chapitre 8, l'était — il aurait une borne supérieure $s$ ; alors $s-1$ ne majorerait plus $\mathbb{N}$, donc un entier $m$ vérifierait $m > s-1$, d'où $m+1 > s$ avec $m+1 \in \mathbb{N}$ — contradiction. En particulier, pour tout $\varepsilon > 0$ il existe $N$ tel que $N > 1/\varepsilon$, c'est-à-dire $1/N < \varepsilon$.
 
 <Badge niveau="demontre">Conséquence de la borne supérieure — encore elle.</Badge>
 </Encart>
@@ -64,7 +64,7 @@ Soit la suite $u_n = \dfrac{1}{n}$ pour $n \ge 1$. Montrons $u_n \to 0$.
 
 **Étape 2.** Par l'**archimédianité** rappelée ci-dessus, il existe $N \in \mathbb{N}$ avec $N > 1/\varepsilon$, donc $\dfrac{1}{N} < \varepsilon$. *C'est notre délai — et il dépend de $\varepsilon$, comme il se doit.*
 
-**Étape 3.** Soit $n \ge N$. Alors $\dfrac{1}{n} \le \dfrac{1}{N}$ — l'inverse d'un entier $\geq 1$ est un réel strictement positif (si $\tfrac1n \leq 0$, multiplier par $n$ donnerait $1 \leq 0$), et multiplier $N \leq n$ par le positif $\tfrac{1}{nN}$ renverse la comparaison.
+**Étape 3.** Soit $n \ge N$. Alors $\dfrac{1}{n} \le \dfrac{1}{N}$ — l'inverse d'un entier $\geq 1$ est un réel strictement positif (si $\tfrac1n \leq 0$, multiplier par $n$ donnerait $1 \leq 0$), et multiplier $N \leq n$ par le positif $\tfrac{1}{nN}$ — ce qui la conserve — donne $\tfrac{1}{n} \leq \tfrac{1}{N}$ : c'est le passage à l'inverse qui renverse.
 
 **Étape 4.** Donc
 
@@ -87,17 +87,17 @@ $$ \frac{1}{n} \xrightarrow[\,n \to \infty\,]{} 0. $$
 
 La suite $u_n = (-1)^n$ — celle qui vaut $1$ aux rangs pairs et $-1$ aux rangs impairs, la <Prereq href="/maths/partie-ii/reels-dedekind">parité</Prereq> tranchant chaque rang — alterne sans fin. Supposons, **par l'absurde**, qu'elle tende vers un certain $\ell$.
 
-**Étape 1.** Prenons l'exigence précise $\varepsilon = \tfrac{1}{2}$. Par définition, il existe $N$ tel que $|(-1)^n - \ell| < \tfrac12$ pour tout $n \ge N$.
+**Étape 1.** Prenons l'exigence précise $\varepsilon = \tfrac{1}{2}$. Par définition, il existe $N$ tel que $|(-1)^n - \ell| < \tfrac12$ pour tout $n \ge N$. Et parmi $N$ et $N+1$, l'un est pair et l'autre impair — si $N = 2k$, alors $N+1 = 2k+1$ ; si $N = 2k+1$, alors $N+1 = 2(k+1)$ : le lemme de parité du chapitre 8 — et tous deux sont $\geq N$ : les deux choix qui suivent ont leurs témoins.
 
 **Étape 2.** Choisissons un $n \ge N$ **pair** : alors $|1 - \ell| < \tfrac12$.
 
-**Étape 3.** Choisissons un $n \ge N$ **impair** (il en existe, $N$ n'étant pas le dernier entier) : alors $|-1 - \ell| < \tfrac12$.
+**Étape 3.** Choisissons un $n \ge N$ **impair** (l'autre des deux témoins ci-dessus) : alors $|-1 - \ell| < \tfrac12$.
 
 **Étape 4.** Par l'inégalité triangulaire (voir ci-dessous) :
 
 $$ 2 = |1 - (-1)| = |(1 - \ell) + (\ell + 1)| \le |1 - \ell| + |\ell + 1| < \tfrac12 + \tfrac12 = 1. $$
 
-**Étape 5.** On obtient $2 < 1$ : absurde. Donc aucun $\ell$ ne convient.
+**Étape 5.** On obtient $2 < 1$ : absurde. Donc aucun $\ell$ ne convient — la suite ne converge vers rien : on dit qu'elle **diverge**.
 
 $$ \boxed{\ (-1)^n \text{ diverge}\ } $$
 
@@ -137,13 +137,17 @@ $$ |\ell - \ell'| = |(\ell - u_n) + (u_n - \ell')| \le |\ell - u_n| + |u_n - \el
 
 </Encart>
 
-Autre conséquence : **toute suite convergente est bornée.** Si $u_n \to \ell$, prenons $\varepsilon = 1$ : il existe $N$ tel que, pour $n \ge N$, $|u_n| = |(u_n - \ell) + \ell| \le |u_n - \ell| + |\ell| < |\ell| + 1$ (inégalité triangulaire, ci-dessous). Les termes $u_0, \dots, u_{N-1}$ étant en nombre fini, $M = \max(|u_0|, \dots, |u_{N-1}|,\ |\ell| + 1)$ — un maximum de liste finie existe, par récurrence sur sa longueur — majore tous les $|u_n|$.
+Ce théorème délivre une notation : quand la suite converge, nous écrirons désormais $\lim u_n$ — *la* limite. Et un adjectif : une suite est **bornée** s'il existe $M$ avec $|u_n| \leq M$ pour tout $n$ ; *majorée* et *minorée* se disent comme pour les parties de $\mathbb{R}$, en regardant l'ensemble des termes. <Badge niveau="admis">Définition — les adjectifs du chapitre 8, hérités par les suites.</Badge>
+
+Autre conséquence : **toute suite convergente est bornée.** Si $u_n \to \ell$, prenons $\varepsilon = 1$ : il existe $N$ — quitte à le remplacer par $\max(N, 1)$, prenons-le $\geq 1$ : un délai plus long sert toujours — tel que, pour $n \ge N$, $|u_n| = |(u_n - \ell) + \ell| \le |u_n - \ell| + |\ell| < |\ell| + 1$ (inégalité triangulaire, ci-dessus). Les termes $u_0, \dots, u_{N-1}$ étant en nombre fini, et au nombre d'au moins un, $M = \max(|u_0|, \dots, |u_{N-1}|,\ |\ell| + 1)$ — un maximum de liste finie existe, par récurrence sur sa longueur : à chaque pas, le plus grand des deux candidats, l'ordre étant total — majore tous les $|u_n|$.
 
 <Badge niveau="demontre">Convergente ⟹ bornée. La réciproque est fausse : $(-1)^n$ est bornée sans converger.</Badge>
 
 ### 4. Les opérations : couper ε en deux
 
 Le geste fondateur de *toute* l'analyse tient en une image : pour maîtriser une somme de deux erreurs, on partage l'exigence — **on coupe $\varepsilon$ en deux**, $\tfrac{\varepsilon}{2}$ par morceau.
+
+Mot de charpente, une fois pour toutes : les suites que nous fabriquons — somme, produit, opposée terme à terme, suite constante, suite décalée $n \mapsto u_{n+1}$ — sont des fonctions en bonne et due forme : graphes par séparation dans $\mathbb{N} \times \mathbb{R}$, les opérations de $\mathbb{R}$ (<Prereq href="/maths/partie-ii/reels-dedekind">chapitre 8</Prereq>) et les suites de départ en paramètres. Deux conventions au passage : une suite définie à partir du rang $1$, comme $\tfrac1n$, est la fonction sur $\mathbb{N}$ qui l'accompagne une fois décalée ; et la convergence ignore le décalage — si $u_n \to \ell$, alors $u_{n+1} \to \ell$ (le même $N$ sert, $n \ge N$ donnant $n+1 \ge N$), et réciproquement (prendre $N+1$ comme délai). Nous ne le redirons pas.
 
 <Encart type="calcul" titre="Démonstration : lim(uₙ + vₙ) = lim uₙ + lim vₙ">
 
@@ -175,13 +179,15 @@ Le produit et le quotient suivent le même esprit, moyennant un lemme.
 
 $$ u_n v_n - \ell \ell' = u_n (v_n - \ell') + \ell'(u_n - \ell). $$
 
-Comme $u_n \to \ell$, la suite $(u_n)$ est bornée (§3) ; le premier terme est « bornée × tend vers 0 », donc $\to 0$ ; le second aussi. Par la règle de la somme, $u_n v_n \to \ell \ell'$.
+Comme $u_n \to \ell$, la suite $(u_n)$ est bornée (§3) ; le premier terme est « bornée × tend vers 0 » — noter que $v_n \to \ell'$ dit exactement $v_n - \ell' \to 0$, l'inégalité $\varepsilon$–$N$ étant la même — donc $\to 0$ ; le second aussi, la suite constante $\ell'$ étant bornée par $|\ell'|$. Par la règle de la somme, $u_n v_n \to \ell \ell'$.
 
-**Quotient.** Comme $\dfrac{u_n}{v_n} = u_n \cdot \dfrac{1}{v_n}$, il suffit de traiter $\dfrac{1}{v_n} \to \dfrac{1}{\ell'}$ pour $\ell' \neq 0$. Or $v_n \to \ell' \neq 0$ donne, à partir d'un rang, $|v_n| > \tfrac{|\ell'|}{2}$ — prendre $\varepsilon = \tfrac{|\ell'|}{2}$, puis $|\ell'| \leq |v_n| + |\ell' - v_n| < |v_n| + \tfrac{|\ell'|}{2}$ par l'inégalité triangulaire —, donc
+**Quotient.** Supposons $\ell' \neq 0$ et, pour que la suite $\left(\tfrac{1}{v_n}\right)$ existe en bonne et due forme, $v_n \neq 0$ pour tout $n$ — l'hypothèse est presque gratuite : $|v_n| > \tfrac{|\ell'|}{2} > 0$ à partir d'un rang, comme on va le voir. Comme $\dfrac{u_n}{v_n} = u_n \cdot \dfrac{1}{v_n}$, il suffit de traiter $\dfrac{1}{v_n} \to \dfrac{1}{\ell'}$. Or $v_n \to \ell' \neq 0$ donne, à partir d'un rang $N_0$, $|v_n| > \tfrac{|\ell'|}{2}$ — prendre $\varepsilon = \tfrac{|\ell'|}{2}$, puis $|\ell'| \leq |v_n| + |\ell' - v_n| < |v_n| + \tfrac{|\ell'|}{2}$ par l'inégalité triangulaire —, donc, pour $n \geq N_0$,
 
-$$ \left| \frac{1}{v_n} - \frac{1}{\ell'} \right| = \frac{|\ell' - v_n|}{|v_n|\,|\ell'|} \le \frac{2}{|\ell'|^2}\,|v_n - \ell'| \longrightarrow 0. $$
+$$ \left| \frac{1}{v_n} - \frac{1}{\ell'} \right| = \frac{|\ell' - v_n|}{|v_n|\,|\ell'|} \le \frac{2}{|\ell'|^2}\,|v_n - \ell'|. $$
 
-<Badge niveau="demontre">Démontré rigoureusement, quotient inclus (pour $\ell' \neq 0$).</Badge>
+Et pour $\varepsilon > 0$ : dès que $n$ dépasse à la fois $N_0$ et un rang où $|v_n - \ell'| < \tfrac{\varepsilon\,|\ell'|^2}{2}$, l'exigence est tenue — $\left|\tfrac{1}{v_n} - \tfrac{1}{\ell'}\right| < \varepsilon$.
+
+<Badge niveau="demontre">Démontré rigoureusement, quotient inclus (pour $\ell' \neq 0$ et $v_n \neq 0$).</Badge>
 
 </Encart>
 
@@ -209,7 +215,7 @@ d'où $|u_n - \ell| < \varepsilon$.
 
 *Application.* La suite $\dfrac{(-1)^n}{n}$ est encadrée par $-\dfrac{1}{n} \le \dfrac{(-1)^n}{n} \le \dfrac{1}{n}$ ; les deux bornes tendent vers $0$, donc $\dfrac{(-1)^n}{n} \to 0$ — sans avoir à distinguer termes pairs et impairs.
 
-Un cousin des gendarmes servira trois fois d'ici la fin du chapitre : le **passage à la limite dans les inégalités**. Si $u_n \geq c$ pour tout $n$ et $u_n \to \ell$, alors $\ell \geq c$ — sinon $\varepsilon := c - \ell > 0$ serait une exigence légitime, et un $u_n$ vérifierait $u_n < \ell + \varepsilon = c$, contredisant l'hypothèse. (Notez que le *strict* ne passe pas : $\tfrac1n > 0$ pour tout $n$, et pourtant la limite vaut $0$.) <Badge niveau="demontre">Deux lignes par l'absurde ; la version majorée, $u_n \leq c \Rightarrow \ell \leq c$, est symétrique.</Badge>
+Un cousin des gendarmes servira trois fois d'ici la fin du chapitre : le **passage à la limite dans les inégalités**. Si $u_n \geq c$ pour tout $n$ et $u_n \to \ell$, alors $\ell \geq c$ — sinon $\varepsilon := c - \ell > 0$ serait une exigence légitime, et un $u_n$ vérifierait $u_n < \ell + \varepsilon = c$, contredisant l'hypothèse. (Notez que le *strict* ne passe pas : $\tfrac1n > 0$ pour tout $n$, et pourtant la limite vaut $0$.) Et il suffit que l'hypothèse vaille *à partir d'un rang* $N$ : la même preuve par l'absurde choisit son $u_n$ au-delà de $N$ et du rang de convergence. <Badge niveau="demontre">Deux lignes par l'absurde ; la version majorée, $u_n \leq c \Rightarrow \ell \leq c$, est symétrique.</Badge>
 
 ### 6. Le théorème du chapitre : la convergence monotone
 
@@ -217,13 +223,15 @@ Voici le moment où la construction de $\mathbb{R}$ paie son dû. Une suite qui 
 
 <Encart type="calcul" titre="Démonstration : toute suite croissante majorée converge">
 
-Soit $(u_n)$ **croissante** ($u_{n+1} \ge u_n$) et **majorée** ($\exists M,\ \forall n,\ u_n \le M$).
+Soit $(u_n)$ **croissante** ($u_{n+1} \ge u_n$) et **majorée** ($\exists M \in \mathbb{R},\ \forall n,\ u_n \le M$).
 
-**Étape 1.** L'ensemble $S = \{u_n : n \in \mathbb{N}\} \subseteq \mathbb{R}$ est non vide et majoré par $M$. Par la <Prereq href="/maths/partie-ii/reels-dedekind">propriété de la borne supérieure</Prereq>, il admet une borne supérieure $\ell = \sup S \in \mathbb{R}$. *Sans la complétude de $\mathbb{R}$, ce $\ell$ n'existerait pas — tout repose ici.*
+**Étape 1.** L'ensemble $S = \{u_n : n \in \mathbb{N}\} \subseteq \mathbb{R}$ — l'image directe $u[\mathbb{N}]$, formée par séparation au <Prereq href="/maths/partie-i/relations-fonctions">chapitre 3</Prereq> — est non vide et majoré par $M$. Par la <Prereq href="/maths/partie-ii/reels-dedekind">propriété de la borne supérieure</Prereq>, il admet une borne supérieure $\ell = \sup S \in \mathbb{R}$. *Sans la complétude de $\mathbb{R}$, ce $\ell$ n'existerait pas — tout repose ici.*
 
 **Étape 2.** Fixons $\varepsilon > 0$. Comme $\ell$ est le **plus petit** des majorants, $\ell - \varepsilon$ n'en est pas un : il existe un indice $n_0$ tel que $u_{n_0} > \ell - \varepsilon$.
 
-**Étape 3.** Par **croissance**, pour tout $n \ge n_0$ : $u_n \ge u_{n_0} > \ell - \varepsilon$.
+*Micro-lemme, qui servira jusqu'à la fin du chapitre : si $(u_n)$ croît, alors $u_m \le u_n$ dès que $m \le n$ — récurrence sur le témoin $k$ de $m + k = n$ : pour $k = 0$ c'est la réflexivité, et $u_{m+k+1} \ge u_{m+k} \ge u_m$ par transitivité. Version décroissante symétrique.*
+
+**Étape 3.** Par **croissance** (le micro-lemme), pour tout $n \ge n_0$ : $u_n \ge u_{n_0} > \ell - \varepsilon$.
 
 **Étape 4.** Par ailleurs $\ell$ majore $S$, donc $u_n \le \ell < \ell + \varepsilon$ pour tout $n$.
 
@@ -238,7 +246,7 @@ $$ (u_n)\ \text{croissante et majorée} \quad\Longrightarrow\quad u_n \longright
 
 </Encart>
 
-Par symétrie — appliquez le théorème à $(-u_n)$ — **toute suite décroissante et minorée converge**, vers $\inf\{u_n\}$. C'est ce jumeau que le contre-exemple suivant met à l'épreuve, dans un $\mathbb{Q}$ privé de bornes supérieures.
+Par symétrie — appliquez le théorème à $(-u_n)$ — **toute suite décroissante et minorée converge**, vers $\inf\{u_n\}$ : la limite $s$ de $(-u_n)$ est $\sup\{-u_n\}$, et $-s$ est un minorant de $\{u_n\}$ ($s \ge -u_n$ donne $-s \le u_n$) que tout minorant $m$ minore ($-m$ majore $\{-u_n\}$, donc $s \le -m$, donc $m \le -s$) : $-s$ est le plus grand minorant — l'**infimum** — et les opérations du §4 donnent $u_n \to -s$. C'est ce jumeau que le contre-exemple suivant met à l'épreuve, dans un $\mathbb{Q}$ privé de complétude.
 
 <Encart type="calcul" titre="Contre-exemple obligatoire : la suite de Héron dans ℚ">
 
@@ -250,7 +258,7 @@ Chaque $x_n$ est un rationnel (somme, produit, quotient de rationnels). Premiers
 
 $$ x_0 = 1,\quad x_1 = \frac{3}{2},\quad x_2 = \frac{17}{12},\quad x_3 = \frac{577}{408}. $$
 
-**Étape 0 — la suite est bien définie, et strictement positive.** Le point que l'on oublie toujours : la récurrence divise par $x_n$, ce qui exige $x_n \neq 0$. Par récurrence : $x_0 = 1 > 0$ ; et si $x_n > 0$, alors $\tfrac{2}{x_n} > 0$, et $x_{n+1}$, moitié d'une somme de deux positifs, est $> 0$. Chaque division de la suite est donc licite.
+**Étape 0 — la récursion est légitime, et la suite strictement positive.** Le point que l'on oublie toujours : le pas divise par $x_n$, et n'est donc pas une fonction sur $\mathbb{Q}$ tout entier. Appliquons le <Prereq href="/maths/partie-ii/arithmetique-de-n">théorème de récursion</Prereq> sur l'ambiant $X := \{x \in \mathbb{Q} : x > 0\}$ — séparation dans $\mathbb{Q}$ — avec le germe $1$ et le pas $h : x \mapsto \tfrac12\left(x + \tfrac2x\right)$, dont le graphe $\{(x, y) \in X \times X : y = \tfrac12(x + 2/x)\}$ se forme par séparation, l'inverse étant défini sur les <Prereq href="/maths/partie-ii/rationnels">rationnels non nuls</Prereq>. Et $h$ envoie bien $X$ dans $X$ : si $x > 0$, alors $\tfrac2x > 0$, et la moitié d'une somme de deux positifs est $> 0$. La suite vit donc dans $X$ tout entière — chaque terme est rationnel, chaque division licite.
 
 **Étape 1 — identité-clé.** Un calcul direct (licite : $x_n > 0$) donne, pour tout $n$ :
 
@@ -264,9 +272,9 @@ $$ x_n - x_{n+1} = x_n - \frac{1}{2}\left(x_n + \frac{2}{x_n}\right) = \frac{x_n
 
 Ainsi $(x_n)_{n \ge 1}$ est **strictement décroissante** et **minorée** (par $0$). Un candidat parfait pour le théorème... version décroissante-minorée.
 
-**Étape 3 — dans $\mathbb{R}$, elle converge.** Décroissante et minorée, elle tend vers une limite $\ell$. Avant de diviser par $\ell$, assurons-nous qu'il n'est pas nul : pour $n \geq 1$, $x_n \geq 1$ — car $x_n > 0$, et $x_n < 1$ donnerait $x_n^2 < 1 < 2$, contredisant l'étape 1 — donc $\ell \geq 1 > 0$ par **passage à la limite dans les inégalités** (§5). La suite décalée $(x_{n+1})$ tend vers le même $\ell$ (même définition, rang décalé d'un cran) ; les opérations du §4, quotient compris puisque $\ell \neq 0$, transforment alors la récurrence en $\ell = \tfrac12(\ell + 2/\ell)$, soit $\ell^2 = 2$. Comme $\ell > 0$, c'est **la** racine du <Prereq href="/maths/partie-ii/reels-dedekind">chapitre 8</Prereq> : deux positifs de même carré sont égaux (chapitre 9), donc $\ell = \sqrt 2$.
+**Étape 3 — dans $\mathbb{R}$, elle converge.** Décroissante et minorée, elle tend vers une limite $\ell$. Avant de diviser par $\ell$, assurons-nous qu'il n'est pas nul : pour $n \geq 1$, $x_n \geq 1$ — car $x_n > 0$, et $x_n < 1$ donnerait $x_n^2 < 1 < 2$, contredisant l'étape 1 — donc $\ell \geq 1 > 0$ par **passage à la limite dans les inégalités** (§5). La suite décalée $(x_{n+1})$ tend vers le même $\ell$ (même définition, rang décalé d'un cran) ; les opérations du §4 — quotient compris, puisque $x_n \neq 0$ pour tout $n$ (étape 0) et $\ell \neq 0$ — transforment alors la récurrence en $\ell = \tfrac12(\ell + 2/\ell)$, soit $\ell^2 = 2$. Comme $\ell > 0$, c'est **la** racine du <Prereq href="/maths/partie-ii/reels-dedekind">chapitre 8</Prereq> : deux positifs de même carré sont égaux (<Prereq href="/maths/partie-ii/complexes">chapitre 9</Prereq>), donc $\ell = \sqrt 2$.
 
-**Étape 4 — dans $\mathbb{Q}$, elle ne converge PAS.** Une limite rationnelle $\ell$ vérifierait de même $\ell^2 = 2$ ; or <Prereq href="/maths/partie-ii/reels-dedekind">$\sqrt{2} \notin \mathbb{Q}$</Prereq>. Et l'ensemble $\{x_n : n \ge 1\}$, minoré, n'a **aucun plus grand minorant dans $\mathbb{Q}$** : chaque $x_n$ dépasse $\sqrt2$ (de $x_n^2 > 2$ et $x_n > 0$ : $x_n \leq \sqrt2$ donnerait $x_n^2 \leq 2$), donc tout minorant rationnel $m$ vérifie $m \leq \sqrt2$, donc $m < \sqrt2$ ($\sqrt2$ est irrationnel) — et la <Prereq href="/maths/partie-ii/reels-dedekind">densité de $\mathbb{Q}$ dans $\mathbb{R}$</Prereq> intercale un rationnel $m < m' < \sqrt2$, minorant encore et plus grand. Pas de plus grand minorant : l'infimum manque à l'appel.
+**Étape 4 — dans $\mathbb{Q}$, elle ne converge PAS.** Précisons d'abord le sens des mots : converger *dans* $\mathbb{Q}$, c'est la même définition $\varepsilon$–$N$, avec la limite $\ell$ et les exigences $\varepsilon$ rationnelles. Le pont est immédiat : toute exigence réelle se raffine en une exigence rationnelle (densité, chapitre 8), donc une limite au sens de $\mathbb{Q}$ serait aussi une limite au sens de $\mathbb{R}$ — et l'unicité du §3, jointe à l'étape 3, imposerait $\ell = \sqrt2$ ; or <Prereq href="/maths/partie-ii/reels-dedekind">$\sqrt{2} \notin \mathbb{Q}$</Prereq>. Et l'ensemble $\{x_n : n \ge 1\}$ — image directe encore —, minoré, n'a **aucun plus grand minorant dans $\mathbb{Q}$** : chaque $x_n$ dépasse $\sqrt2$ (de $x_n^2 > 2$ et $x_n > 0$ : $x_n \leq \sqrt2$ donnerait $x_n^2 \leq 2$) — voilà qui fait de tout rationnel sous $\sqrt2$ un minorant ; et tout minorant rationnel $m$ vérifie $m \leq \sqrt2$, car $\sqrt2$, limite de la suite dans $\mathbb{R}$, en est l'infimum (le jumeau du §6) — le plus grand des minorants —, donc $m < \sqrt2$ ($\sqrt2$ est irrationnel) — et la <Prereq href="/maths/partie-ii/reels-dedekind">densité de $\mathbb{Q}$ dans $\mathbb{R}$</Prereq> intercale un rationnel $m < m' < \sqrt2$, minorant encore et plus grand. Pas de plus grand minorant : l'infimum manque à l'appel.
 
 $$ \boxed{\ \ell = \sqrt{2} \notin \mathbb{Q}\ } $$
 
@@ -278,30 +286,34 @@ Dans $\mathbb{Q}$, le théorème de convergence monotone est donc **FAUX** : voi
 
 ### 7. Suites adjacentes et Bolzano–Weierstrass
 
-Deux suites $(u_n)$, $(v_n)$ sont **adjacentes** si $(u_n)$ croît, $(v_n)$ décroît, et $v_n - u_n \to 0$. Elles convergent alors vers une **même** limite : $(v_n - u_n)$ décroît, et si un terme $v_N - u_N$ était $< 0$, tous les suivants le resteraient et le passage à la limite (§5) donnerait une limite $\leq v_N - u_N < 0$, pas $0$ — donc $v_n - u_n \ge 0$, d'où $u_n \le v_n \le v_0$ ; $(u_n)$ croissante majorée tend vers $\ell$, $(v_n)$ décroissante minorée vers $\ell'$, et $v_n - u_n \to \ell' - \ell$ (opérations du §4) $= 0$ force $\ell = \ell'$.
+Deux suites $(u_n)$, $(v_n)$ sont **adjacentes** si $(u_n)$ croît, $(v_n)$ décroît, et $v_n - u_n \to 0$. <Badge niveau="admis">Définition — un nom pour une paire de suites en tenaille.</Badge> Elles convergent alors vers une **même** limite : $(v_n - u_n)$ décroît — $v_{n+1} - u_{n+1} \leq v_n - u_n$, puisque $v_{n+1} \leq v_n$ et $u_{n+1} \geq u_n$ — et si un terme $v_N - u_N$ était $< 0$, tous les suivants le resteraient (micro-lemme du §6) et le passage à la limite (§5, version « à partir d'un rang ») donnerait une limite $\leq v_N - u_N < 0$, pas $0$ — donc $v_n - u_n \ge 0$, d'où $u_n \le v_n \le v_0$ et $v_n \ge u_n \ge u_0$ ; $(u_n)$ croissante majorée tend vers $\ell$, $(v_n)$ décroissante minorée vers $\ell'$, et $v_n - u_n \to \ell' - \ell$ (opérations du §4), que l'unicité du §3 identifie à $0$ : $\ell = \ell'$.
 
 <Badge niveau="demontre">Démontré via la convergence monotone. Deux mâchoires qui se referment sur un unique réel.</Badge>
 
 Vient enfin un théorème qui tire de l'ordre d'une suite simplement **bornée**.
 
+Un mot d'abord : une **sous-suite** de $(u_n)$ est une suite $k \mapsto u_{\varphi(k)}$, où $\varphi : \mathbb{N} \to \mathbb{N}$ est strictement croissante — on ne garde que certains termes, dans l'ordre. C'est la composée $u \circ \varphi$, fonction en bonne et due forme (<Prereq href="/maths/partie-i/relations-fonctions">chapitre 3</Prereq>). <Badge niveau="admis">Définition : une suite extraite d'une autre, dans l'ordre et sans répétition.</Badge>
+
 <Resultat label="Théorème de Bolzano–Weierstrass">
 
 $$ (u_n)\ \text{bornée} \quad\Longrightarrow\quad (u_n)\ \text{admet une sous-suite convergente}. $$
 
-<Badge niveau="demontre" slot="badge">Démontré par dichotomie (esquisse détaillée ci-dessous), sans axiome du choix.</Badge>
+<Badge niveau="demontre" slot="badge">Démontré par dichotomie (preuve ci-dessous), sans axiome du choix.</Badge>
 </Resultat>
 
 <Encart type="plusloin" titre="Démonstration par dichotomie — et pourquoi le choix n'est pas requis">
 
-Soit $u_n \in [a, b]$ pour tout $n$.
+Une notation d'abord — posée ici, le geste du <Prereq href="/maths/partie-iii/diagonale-cantor">chapitre 12</Prereq> : pour $a \leq b$, le **segment** $[a, b] := \{x \in \mathbb{R} : a \leq x \leq b\}$, séparation dans $\mathbb{R}$ ; sa **longueur** est $b - a$. <Badge niveau="admis">Définition : le segment et sa longueur.</Badge>
 
-**Dichotomie.** L'intervalle $I_0 = [a,b]$ contient $u_n$ pour une **infinité** d'indices (tous). Coupons-le en deux moitiés. L'une au moins contient encore $u_n$ pour une infinité d'indices — si les deux n'en portaient qu'un nombre fini, leur réunion $I_k$ aussi, par l'<Prereq href="/maths/partie-iv/groupes">additivité des cardinaux finis</Prereq> du chapitre 14 : exclu. **Règle explicite et déterministe :** on prend la **moitié gauche si elle contient une infinité d'indices, sinon la moitié droite.** On obtient $I_1 \subseteq I_0$, de longueur $\tfrac{b-a}{2}$, contenant une infinité de termes. On itère : $I_k$ de longueur $\tfrac{b-a}{2^k}$, chacun contenant une infinité d'indices.
+Soit alors $(u_n)$ bornée : $|u_n| \leq M$ pour tout $n$, c'est-à-dire $u_n \in [-M, M]$ — l'équivalence du troisième fait de la valeur absolue. Posons $a := -M$ et $b := M$ : ainsi $u_n \in [a, b]$ pour tout $n$.
+
+**Dichotomie.** Les indices qu'un intervalle $J$ capture forment l'ensemble $E_J := \{n \in \mathbb{N} : u_n \in J\}$ — séparation dans $\mathbb{N}$ — et « $J$ contient une <Prereq href="/maths/partie-iii/equipotence">infinité</Prereq> de termes » signifie : $E_J$ est infini. L'intervalle $I_0 = [a,b]$ contient $u_n$ pour une infinité d'indices (tous — $\mathbb{N}$ est infini, chapitre 10). Coupons-le en deux moitiés. L'une au moins contient encore $u_n$ pour une infinité d'indices — si les ensembles d'indices $E_g$ et $E_d$ des deux moitiés étaient finis, leur réunion $E_g \cup E_d = E_{I_0}$ le serait aussi : les deux moitiés se partagent leur milieu, mais une réunion de deux finis reste finie, car $E_d \setminus E_g \subseteq E_d$ est fini (lemme 0 du chapitre 14) et $E_g \cup (E_d \setminus E_g)$, réunion disjointe cette fois, retombe sur l'<Prereq href="/maths/partie-iv/groupes">additivité des cardinaux finis</Prereq> du même chapitre : exclu. **Règle explicite et déterministe :** on prend la **moitié gauche si elle contient une infinité d'indices, sinon la moitié droite.** On obtient $I_1 \subseteq I_0$, de longueur $\tfrac{b-a}{2}$, contenant une infinité de termes. On itère : $I_k$ de longueur $\tfrac{b-a}{2^k}$, chacun contenant une infinité d'indices. Et formons ce que « on itère » promet : la suite des extrémités $k \mapsto (a_k, b_k)$ naît du théorème de récursion sur $X := \{(x, y) \in \mathbb{R}^2 : x \le y\}$, de germe $(a, b)$ et de pas $(x, y) \mapsto (x, m)$ si $E_{[x, m]}$ est infini, $(m, y)$ sinon — $m := \tfrac{x+y}{2}$ —, le graphe se formant par séparation dans $X \times X$, la suite $u$ en paramètre ; et $I_k := [a_k, b_k]$.
 
 **Point d'honnêteté.** Le choix de la moitié est *dicté par une règle unique*, pas cueilli au hasard : nul besoin de l'axiome du choix. Cette finesse — nous l'annonçons pour le chapitre à venir sur ce fameux axiome — distingue une sélection *réglée* d'une sélection *arbitraire*.
 
-**Extraction.** Prenons $n_0$ avec $u_{n_0} \in I_0$, puis $n_1 > n_0$ avec $u_{n_1} \in I_1$ (possible : $I_1$ contient une infinité d'indices), et de proche en proche $n_{k+1} > n_k$ avec $u_{n_{k+1}} \in I_{k+1}$ — en prenant à chaque fois le **plus petit** indice convenable (bon ordre de $\mathbb{N}$), donc sans arbitraire ; et c'est le <Prereq href="/maths/partie-ii/arithmetique-de-n">théorème de récursion</Prereq>, une fois encore, qui légitime la construction de proche en proche.
+**Extraction.** Prenons $n_0$ avec $u_{n_0} \in I_0$, puis $n_1 > n_0$ avec $u_{n_1} \in I_1$, et de proche en proche $n_{k+1} > n_k$ avec $u_{n_{k+1}} \in I_{k+1}$ — possible : un ensemble d'indices majoré par $n_k$ serait inclus dans l'entier $n_k + 1$, donc fini (lemme 0 du chapitre 14), alors que $E_{I_{k+1}}$ est infini. À chaque pas, on prend le **plus petit** élément de $C_k := \{j \in \mathbb{N} : j > n_k \text{ et } u_j \in I_{k+1}\}$ — séparation dans $\mathbb{N}$, puis bon ordre de $\mathbb{N}$ ; et $0$ par convention si $C_k$ était vide, ce qui ne se produit jamais, on vient de le voir — donc sans arbitraire ; et c'est le <Prereq href="/maths/partie-ii/arithmetique-de-n">théorème de récursion</Prereq> — dans sa version « à rang », celle que les chapitres 11 et 12 ont formée, le couple $(k, n_k)$ évoluant — qui légitime la construction de proche en proche.
 
-**Convergence.** Les extrémités gauches $(a_k)$ croissent, les droites $(b_k)$ décroissent, et $b_k - a_k = \tfrac{b-a}{2^k} \to 0$ — car $2^k \geq k+1$ (récurrence immédiate, déjà servie au chapitre 12), donc $0 \leq \tfrac{b-a}{2^k} \leq \tfrac{b-a}{k+1}$, et les gendarmes concluent. Suites **adjacentes**, donc, de limite commune $\ell$ ; et $\ell \in I_k$ pour chaque $k$, par passage à la limite dans les inégalités ($a_j \geq a_k$ et $b_j \leq b_k$ pour $j \geq k$). Comme $u_{n_k} \in I_k$ aussi, $|u_{n_k} - \ell| \le \tfrac{b-a}{2^k} \to 0$. La sous-suite $(u_{n_k})$ converge vers $\ell$. $\quad\blacksquare$
+**Convergence.** Les extrémités gauches $(a_k)$ croissent, les droites $(b_k)$ décroissent, et $b_k - a_k = \tfrac{b-a}{2^k} \to 0$ — car $2^k \geq k+1$ ($2^0 = 1$, et $2^k \geq k+1$ donne $2^{k+1} \geq 2(k+1) \geq k+2$ : la récurrence déjà servie au chapitre 12), donc $0 \leq \tfrac{b-a}{2^k} \leq \tfrac{b-a}{k+1}$ ; or $\tfrac{1}{k+1} \to 0$ — la suite du §2, décalée : convention du §4 — son produit par la constante $b-a$ tend vers $0$ (§4), et les gendarmes concluent. Suites **adjacentes**, donc, de limite commune $\ell$ ; et $\ell \in I_k$ pour chaque $k$, par passage à la limite dans les inégalités ($a_j \geq a_k$ et $b_j \leq b_k$ pour $j \geq k$). Comme $u_{n_k} \in I_k$ aussi, $|u_{n_k} - \ell| \le \tfrac{b-a}{2^k} \to 0$. La sous-suite $(u_{n_k})$ converge vers $\ell$. $\quad\blacksquare$
 
 <Badge niveau="demontre">Preuve complète, déterministe. Bolzano–Weierstrass sans choix.</Badge>
 
