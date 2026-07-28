@@ -8,22 +8,50 @@ Le pilote (ch. 2, 9, 10, 11, 12) est intégré et publié : 5 rapports dans
 est validé tel quel — quasi aucun faux positif, les rustines ★ ont attrapé
 l'angle mort produit-coupure (facture du ch. 8).
 
-**ÉTAT (17 juillet 2026) : phase 1 du lot 2 TERMINÉE.** Les 26 rapports
-(13 Fable + 13 Codex, ch. 15-27) sont commités dans notes/relectures/
-(a28c2fe), tous relus au SHA 2330a69. **PHASE 2 À FAIRE — ordre d'attaque :**
+**ÉTAT (28 juillet 2026, ~7h40) : phase 2 du lot 2 aux 3/4.** Session Fable
+interrompue faute de crédits, remise en sommeil propre. Tout est commité
+en local (rien de poussé n'a été perdu). Bilan de la nuit :
 
-1. Instruire les 5 arrêts-passe-0 de Codex (un constat bloquant chacun,
-   proposition incluse) : ch. 19 (circularité), 22 (renvoi l. 76),
-   24 et 25 (renvois), 27 (glissement de quantificateur dans la promesse
-   fondatrice — constat de fond). Puis RELANCER Codex sur ces 5 chapitres
-   pour obtenir leurs passes A-E complètes.
-2. Intégration chapitre par chapitre, en commençant par le ch. 15 et par
-   les lacunes amont partagées (produits finis / récursion à rang,
-   |xy| = |x||y|, puissances entières). Méthode : rapport Fable instruit
-   point par point, PUIS rapport Codex dont on ne retient que le neuf
-   (convergences = confirmations). Un commit par chapitre, build +
-   contrôle KaTeX. Vigilance ch. 25/27 : c'est la comptabilité elle-même.
-   Les lourds : 22, 24, 25.
+INTÉGRÉS ET COMMITÉS (10 chapitres, un commit chacun, build vert + 0 katex-error
+à chaque étape) : ch. 15 (e2e8414), 16 (a5d3cc2), 17 (7635351), 18 (3d6421a),
+20 (ae6af18), 21 (f0a5f35), 22 (5a9330a), 23 (ec96edb), 25 (661da0f),
+26 (f2d3439). Plus deux commits de socle : les 5 arrêts-passe-0 Codex
+(cdfe899) et les retouches amont partagées + passe-0 bis godel/synthese
+(b03cc68). Journaux de décisions par chapitre : notes/relectures/decisions/.
+
+RESTE À FAIRE à la reprise (3 chapitres + finitions) :
+1. **ch. 19 (series)** : passe-0 (circularité |xy|) déjà soldée. Intégrer les
+   rapports complets Fable (series.md) + Codex (series-codex.md, régénéré,
+   206 l.) point par point. Pas encore fait.
+2. **ch. 24 (godel)** : passe-0 bis déjà soldée (Con(ZF) conditionnel, dette
+   CH). Intégrer Fable (godel.md) + Codex complet (godel-codex.md, 174 l.).
+   Le godel-codex régénéré liste 3 constats passe-0 déjà instruits — vérifier
+   qu'il ne reste que du neuf en A-E.
+3. **ch. 27 (synthese) — EN DERNIER (chapitre-miroir)** : passe-0 soldée, mais
+   synthese-codex régénéré s'arrête ENCORE en passe 0 sur un constat ligne 78
+   (hypothèse de cohérence sur CH manquante dans une puce) — l'instruire, puis
+   relancer Codex, puis intégrer. Répercuter les badges/dettes qui ont bougé
+   cette nuit (voir répercussions ci-dessous).
+4. **Finitions / répercussions croisées** (détail : le commit dc1c64a et les
+   journaux) :
+   - ch. 22 l. ~137 : « δ = 1/n » indéfini en n=0 → « pour chaque n≥1 »
+     (le ch. 20 l'a déjà corrigé chez lui ; vérifier le ch. 22).
+   - ch. 27 l. 84-85 : alignements lexicaux (« Trichotomie (comparabilité
+     des tailles) », glose « copie de ℕ » → image).
+   - Badges ajoutés cette nuit sans changement de couleur (ch. 15/16/22/25/26)
+     — si le ch. 27 tient des totaux de badges, les recompter.
+   - Glossaire : harmonisation « Identité/Théorème de Bézout » (non bloquant).
+   - Promesse « forme irréductible » du ch. 7 : le lemme de Gauss du ch. 15
+     rend le solde facile (passe future, hors périmètre).
+
+MÉTHODE (validée cette nuit) : rapport Fable instruit point par point, PUIS
+Codex dont on ne retient que le neuf (convergences = confirmations) ; un agent
+d'intégration par chapitre (prompt : scratchpad prompt-integration.md — à
+recréer, il était dans /tmp) écrivant un journal, périmètre STRICT au seul
+fichier du chapitre ; l'orchestrateur relit le diff, build + katex, commit.
+LEÇON worktree : relancer Codex dans un worktree git FIGÉ (jamais éditer le
+dépôt pendant qu'un Codex lit — sinon il avorte en passe 0 sur « dépôt modifié »).
+Vigilance ch. 27 : c'est la comptabilité (badges, dettes de choix) elle-même.
 
 Leçons du pilote pour l'orchestrateur du prochain lot :
 
