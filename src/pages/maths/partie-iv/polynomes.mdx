@@ -22,13 +22,15 @@ Imaginez une colonne de casiers numérotés $0, 1, 2, \dots$ ; le casier $i$ con
 
 ## La définition : une suite de coefficients
 
-Fixons un <Prereq href="/maths/partie-iv/anneaux-corps">anneau commutatif</Prereq> $A$. Un **polynôme à coefficients dans $A$** est une suite $(a_0, a_1, a_2, \dots)$ d'éléments de $A$ **presque nulle** : tous ses termes sont nuls sauf un nombre fini. On note $A[X]$ leur ensemble, muni de deux opérations — pour $a = (a_i)$ et $b = (b_i)$ :
+Fixons un <Prereq href="/maths/partie-iv/anneaux-corps">anneau commutatif</Prereq> $A$. Un **polynôme à coefficients dans $A$** est une suite $(a_0, a_1, a_2, \dots)$ d'éléments de $A$ **presque nulle** : tous ses termes sont nuls sauf un nombre fini — autrement dit, nuls à partir d'un certain rang. On note $A[X]$ leur ensemble, muni de deux opérations — pour $a = (a_i)$ et $b = (b_i)$ :
 
 $$ (a + b)_n := a_n + b_n \qquad \text{et} \qquad (a \cdot b)_n := \sum_{i+j=n} a_i b_j = \sum_{k=0}^{n} a_k\, b_{n-k} $$
 
 <Badge niveau="admis">Définitions : nous posons ces formules. La seconde — le *produit de convolution* — encode exactement la règle des casiers.</Badge>
 
-Posons $X := (0, 1, 0, 0, \dots)$. La machinerie tourne toute seule :
+Mot de charpente, comme au chapitre 9 : une suite d'éléments de $A$ est une <Prereq href="/maths/partie-i/relations-fonctions">fonction</Prereq> $\mathbb{N} \to A$, et $A[X]$ se forme par séparation parmi elles ; les graphes de $+$, de $\times$ — et, plus bas, de chaque évaluation — se découpent de même dans les produits cartésiens appropriés. Les sommes finies $\sum_{k=0}^{n}$, comme les puissances et les produits itérés, se définissent de proche en proche par le <Prereq href="/maths/partie-ii/arithmetique-de-n">théorème de récursion</Prereq> du chapitre 5, et leurs manipulations — scinder, regrouper, ignorer des termes nuls — sont des récurrences immédiates sur la longueur, par associativité et commutativité de $+$ dans $A$ : déclarées une fois ici, utilisées sans bruit ensuite. Enfin les deux lois sont bien *internes* : au-delà du plus grand des deux supports pour la somme, au-delà de leur somme pour le produit, tous les casiers du résultat sont vides.
+
+Posons $X := (0, 1, 0, 0, \dots)$ — et $X^0 := 1 := (1, 0, 0, \dots)$, neutre du produit : dans $(1 \cdot b)_n = \sum_k 1_k\, b_{n-k}$, seul $k = 0$ contribue, qui donne $b_n$. La machinerie tourne toute seule :
 
 <Encart type="calcul" titre="X² = (0,0,1,0,…), ligne à ligne">
 Les termes de $X$ sont $X_1 = 1$ et $X_k = 0$ pour $k \neq 1$. Calculons $(X\cdot X)_n = \sum_{k=0}^n X_k X_{n-k}$ :
@@ -45,15 +47,27 @@ $$ \boxed{\,X^2 = (0, 0, 1, 0, \dots)\,} $$
 
 </Encart>
 
-Identifions enfin chaque $a \in A$ à la suite $(a, 0, 0, \dots)$, et remarquons que $X^i$ est la suite valant $1$ au casier $i$, $0$ ailleurs. Alors, pour une suite presque nulle s'arrêtant après le rang $n$ :
+<Encart type="calcul" titre="Vérification-type : A[X] est un anneau commutatif">
+Comme au <Prereq href="/maths/partie-ii/complexes">chapitre 9</Prereq> pour $\mathbb{C}$, nous déroulons **une** loi comme modèle et signalons que les autres sont de la même encre. La distributivité, casier par casier :
+
+$$ \big((a+b)\cdot c\big)_n = \sum_{k=0}^{n} (a_k + b_k)\, c_{n-k} = \sum_{k=0}^{n} a_k\, c_{n-k} + \sum_{k=0}^{n} b_k\, c_{n-k} = (a\cdot c)_n + (b\cdot c)_n $$
+
+— distributivité dans $A$, puis scission de la somme. Chaque loi se vérifie sur ce modèle exact : celles du groupe additif tombent casier par casier de celles de $(A, +)$ ; la commutativité du produit se lit sur la symétrie de $\sum_{i+j=n} a_i b_j$ ; la plus longue, l'associativité du produit, réarrange la somme triple $\sum_{i+j+k=n} a_i b_j c_k$ des deux côtés.
+</Encart>
+
+<Badge niveau="demontre">Ces deux formules font de $A[X]$ un anneau commutatif — chaque loi héritée de celles de $A$ sur le modèle déroulé ci-dessus, comme au chapitre 9 pour $\mathbb{C}$.</Badge>
+
+Un micro-théorème d'anneau, au passage, qui servira sans cesse — dans $A$ comme dans $A[X]$ : $a \cdot 0 = 0$, car $a \cdot 0 = a\,(0 + 0) = a \cdot 0 + a \cdot 0$, et la simplification dans le groupe additif (<Prereq href="/maths/partie-iv/groupes">chapitre 14</Prereq>) conclut. <Badge niveau="demontre">Deux lignes depuis les axiomes d'anneau.</Badge>
+
+Identifions enfin chaque $a \in A$ à la suite $(a, 0, 0, \dots)$ — un plongement, non une licence : la somme se lit casier par casier ; dans le produit $\big((a, 0, \dots)\cdot(b, 0, \dots)\big)_n$, seul le casier $n = 0$ garde un terme, qui vaut $ab$ ; et l'injectivité se lit au casier $0$. <Badge niveau="admis">Convention d'identification, adossée à ce calcul — cinquième du genre après $\mathbb{N} \subseteq \mathbb{Z}$, $\mathbb{Z} \subseteq \mathbb{Q}$, $\mathbb{Q} \subseteq \mathbb{R}$ et $\mathbb{R} \subseteq \mathbb{C}$.</Badge> Remarquons aussi que $X^i$ — les puissances se définissant par récursion, $X^{i+1} := X^i \cdot X$ — est la suite valant $1$ au casier $i$, $0$ ailleurs : une récurrence sur $i$, dont le calcul de $X^2$ ci-dessus est le pas modèle. Alors, pour une suite presque nulle s'arrêtant après le rang $n$ :
 
 $$ \sum_{i=0}^{n} a_i X^i = (a_0, a_1, \dots, a_n, 0, 0, \dots) $$
 
-<Badge niveau="demontre">L'écriture familière $a_0 + a_1 X + \dots + a_n X^n$ *est* la suite de ses coefficients — une simple traduction, vérifiée depuis les définitions.</Badge> Nous écrirons désormais les polynômes ainsi, en sachant ce qu'ils sont.
+<Badge niveau="demontre">L'écriture familière $a_0 + a_1 X + \dots + a_n X^n$ *est* la suite de ses coefficients — une simple traduction, vérifiée par récurrence sur $n$ : le produit $a_i X^i$ est une convolution à un seul terme survivant (le mécanisme même du calcul de $X^2$), et la somme remplit les casiers un à un.</Badge> Nous écrirons désormais les polynômes ainsi, en sachant ce qu'ils sont.
 
 ## Le choc : polynôme ≠ fonction
 
-À tout $P = \sum a_i X^i$ on associe sa **fonction** $\widetilde{P} : A \to A$, $x \mapsto \sum a_i x^i$. Sur $\mathbb{R}$ ou $\mathbb{C}$, deux polynômes égaux en tant que fonctions sont égaux tout court — rassurant, mais c'est un *théorème*, et il tombe en défaut sur un corps fini.
+À tout $P = \sum a_i X^i$ on associe sa **fonction** $\widetilde{P} : A \to A$, $x \mapsto \sum a_i x^i$ — la somme s'arrêtant à n'importe quel rang au-delà duquel les coefficients sont nuls : les termes qu'on ajouterait valent $0 \cdot x^i = 0$, micro-théorème. <Badge niveau="admis">Définition de la fonction polynomiale associée à $P$.</Badge> Sur $\mathbb{R}$ ou $\mathbb{C}$, deux polynômes égaux en tant que fonctions sont égaux tout court — rassurant, mais c'est un *théorème*, et il tombe en défaut sur un corps fini.
 
 Prenons $A = \mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ (avec $p$ premier) et $P = X^p - X$. Ses coefficients sont $-1$ au casier $1$, $1$ au casier $p$ : tous deux **non nuls** dans $\mathbb{F}_p$ (car $p \ge 2$), donc $P \neq 0$ *comme polynôme*. Pourtant sa fonction est **identiquement nulle** :
 
@@ -67,14 +81,14 @@ $$ \widetilde{P}(a) = a^p - a = 0 \quad \text{pour tout } a \in \mathbb{F}_p $$
 <Badge niveau="demontre">Sur $\mathbb{F}_p$, le polynôme $X^p - X$ n'est pas nul mais sa fonction l'est : identifier polynôme et fonction serait ici une faute. Preuve complète via Fermat.</Badge>
 
 <Encart type="plusloin" titre="Pourquoi la confusion est sans danger sur ℝ et ℂ">
-Sur un corps **infini**, l'application $P \mapsto \widetilde{P}$ est injective. En effet, si $\widetilde{P} = \widetilde{Q}$, le polynôme $P - Q$ s'annule en une infinité de points ; or (corollaire démontré plus bas) un polynôme non nul de degré $n$ a *au plus $n$ racines*. Un polynôme à une infinité de racines est donc nul : $P = Q$. C'est parce que $\mathbb{F}_p$ est *fini* que $X^p - X$ peut mentir.
+Sur un corps **infini**, l'application $P \mapsto \widetilde{P}$ est injective. En effet, si $\widetilde{P} = \widetilde{Q}$, le polynôme $P - Q$ s'annule en une infinité de points — l'évaluation respecte aussi la différence, une ligne du même calcul que pour $+$ — ; or (corollaire démontré plus bas, applicable parce que tout corps est intègre — démontré plus bas lui aussi) un polynôme non nul de degré $n$ a *au plus $n$ racines*, et un ensemble infini fournit toujours $n+1$ points distincts (chapitre 10). Un polynôme à une infinité de racines est donc nul : $P = Q$. C'est parce que $\mathbb{F}_p$ est *fini* que $X^p - X$ peut mentir.
 </Encart>
 
 ## Le degré, et pourquoi l'intégrité compte
 
-Pour $P \neq 0$, le **degré** $\deg P$ est le plus grand $n$ tel que $a_n \neq 0$ ; ce $a_n$ est le **coefficient dominant**. On pose $\deg 0 = -\infty$.
+Pour $P \neq 0$, le **degré** $\deg P$ est le plus grand $n$ tel que $a_n \neq 0$ — il existe : l'ensemble de ces $n$ est non vide et majoré, la suite étant presque nulle, et le <Prereq href="/maths/partie-ii/reels-dedekind">bon ordre étendu</Prereq> du chapitre 8 fournit son plus grand élément — ; ce $a_n$ est le **coefficient dominant**. On pose $\deg 0 = -\infty$, avec les deux conventions qui font tourner les énoncés : $-\infty < n$ pour tout entier, et $-\infty + d = -\infty$. Ainsi la condition « $\deg R < \deg B$ » de la division, plus bas, acceptera $R = 0$, et le théorème du degré ci-dessous couvre aussi un facteur nul : les deux membres valent $-\infty$, puisque $0 \cdot Q = 0$ — micro-théorème. <Badge niveau="admis">Définitions : degré, coefficient dominant, et les conventions d'usage sur $-\infty$.</Badge>
 
-**Théorème.** Si $A$ est <Prereq href="/maths/partie-iv/anneaux-corps">intègre</Prereq> (sans diviseur de zéro), alors $\deg(PQ) = \deg P + \deg Q$. Soit $a_m$ le dominant de $P$ (degré $m$), $b_n$ celui de $Q$ (degré $n$). Le coefficient de $X^{m+n}$ dans $PQ$ est $\sum_{i+j=m+n} a_i b_j$ : tout terme avec $i > m$ a $a_i = 0$, et tout terme avec $i < m$ force $j > n$ donc $b_j = 0$ — seul survit $a_m b_n$. Par intégrité $a_m b_n \neq 0$ ; et les casiers au-delà de $m+n$ sont vides. Donc le dominant de $PQ$ est $a_m b_n$, au degré $m+n$. <Badge niveau="demontre">Le dominant du produit est le produit des dominants — non nul par intégrité.</Badge>
+**Théorème.** Si $A$ est <Prereq href="/maths/partie-iv/anneaux-corps">intègre</Prereq> (sans diviseur de zéro), alors $\deg(PQ) = \deg P + \deg Q$. Soit $a_m$ le dominant de $P$ (degré $m$), $b_n$ celui de $Q$ (degré $n$). Le coefficient de $X^{m+n}$ dans $PQ$ est $\sum_{i+j=m+n} a_i b_j$ : tout terme avec $i > m$ a $a_i = 0$, et tout terme avec $i < m$ force $j > n$ donc $b_j = 0$ — seul survit $a_m b_n$. Par intégrité $a_m b_n \neq 0$ ; et les casiers au-delà de $m+n$ sont vides. Donc le dominant de $PQ$ est $a_m b_n$, au degré $m+n$. Si $P$ ou $Q$ est nul, les deux membres valent $-\infty$, par la convention et le micro-théorème. <Badge niveau="demontre">Le dominant du produit est le produit des dominants — non nul par intégrité.</Badge>
 
 L'hypothèse n'est pas décorative. Dans $\mathbb{Z}/4\mathbb{Z}$, qui possède le diviseur de zéro $2$ :
 
@@ -82,7 +96,7 @@ $$ (2X)(2X) = 4X^2 = 0, \qquad \text{alors que } \deg(2X) + \deg(2X) = 2 $$
 
 Le degré s'effondre dès que les <Prereq href="/maths/partie-iv/anneaux-corps">diviseurs de zéro</Prereq> entrent en scène — écho direct du chapitre précédent.
 
-Un mot avant d'exploiter tout cela sur un corps : **tout corps est intègre**. Si $ab = 0$ avec $a \neq 0$, multiplier par $a^{-1}$ donne $b = 0$ — une ligne, qui autorise à appliquer le théorème du degré à $K[X]$ chaque fois que $K$ est un corps, et qui servira deux fois ci-dessous. <Badge niveau="demontre">Une ligne depuis la définition d'un corps.</Badge>
+Un mot avant d'exploiter tout cela sur un corps : **tout corps est intègre**. Si $ab = 0$ avec $a \neq 0$, multiplier par $a^{-1}$ donne $b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$ — une ligne, sur le micro-théorème, qui autorise à appliquer le théorème du degré à $K[X]$ chaque fois que $K$ est un corps : elle servira deux fois ci-dessous, et l'encart des corps infinis, plus haut, l'escomptait déjà. <Badge niveau="demontre">Une ligne depuis la définition d'un corps, et le micro-théorème $a \cdot 0 = 0$.</Badge>
 
 ## La division euclidienne des polynômes
 
@@ -90,21 +104,21 @@ Sur un **corps** $K$, l'algorithme de la potence du collège fonctionne mot pour
 
 <Resultat label="Division euclidienne dans K[X]">
 
-$$ \forall A, \ \forall B \neq 0, \ \exists!\,(Q, R) : \ A = BQ + R \ \text{ avec } \ \deg R < \deg B $$
+$$ \forall A \in K[X], \ \forall B \in K[X] \setminus \{0\}, \ \exists!\,(Q, R) \in K[X]^2 : \ A = BQ + R \ \text{ avec } \ \deg R < \deg B $$
 
 <Badge niveau="demontre" slot="badge">Existence par récurrence sur le degré, unicité par comparaison des degrés — ci-dessous.</Badge>
 </Resultat>
 
 <Encart type="calcul" titre="Existence et unicité, ligne à ligne">
-**Existence**, par <Prereq href="/maths/partie-ii/arithmetique-de-n">récurrence **forte**</Prereq> sur $\deg A$ — forte, car le degré peut chuter de plus d'un cran à chaque étape. Si $\deg A < \deg B$, on prend $Q = 0$, $R = A$. Sinon $\deg A = n \ge m = \deg B$ ; soient $a_n$ le dominant de $A$, $b_m$ celui de $B$. Comme $K$ est un corps, $b_m$ est inversible ; posons
+**Existence**, par <Prereq href="/maths/partie-ii/arithmetique-de-n">récurrence **forte**</Prereq> sur $\deg A$ — forte, car le degré peut chuter de plus d'un cran à chaque étape ; elle porte sur $\deg A \in \mathbb{N}$, le cas $A = 0$ entrant dans le premier cas ci-dessous grâce à la convention $-\infty < \deg B$. Si $\deg A < \deg B$, on prend $Q = 0$, $R = A$. Sinon $\deg A = n \ge m = \deg B$ ; soient $a_n$ le dominant de $A$, $b_m$ celui de $B$. Comme $K$ est un corps, $b_m$ est inversible ; posons
 
 $$ A_1 := A - a_n\, b_m^{-1}\, X^{\,n-m}\, B $$
 
-Le coefficient de $X^n$ y vaut $a_n - a_n b_m^{-1} b_m = 0$ : donc $\deg A_1 < n$. Par hypothèse de récurrence, $A_1 = B Q_1 + R$ avec $\deg R < \deg B$. En reportant :
+Le coefficient de $X^n$ y vaut $a_n - a_n b_m^{-1} b_m = 0$ : donc $\deg A_1 < n$. Par hypothèse de récurrence — ou par le premier cas, directement, si $\deg A_1 < \deg B$, polynôme nul compris —, $A_1 = B Q_1 + R$ avec $\deg R < \deg B$. En reportant :
 
 $$ A = B\,(a_n b_m^{-1} X^{\,n-m} + Q_1) + R $$
 
-**Unicité.** Si $BQ + R = BQ' + R'$ avec $\deg R, \deg R' < \deg B$, alors $B(Q - Q') = R' - R$. Si $Q \neq Q'$, le membre de gauche a un degré $\ge \deg B$ (les degrés s'ajoutent, $K$ étant intègre), le membre de droite un degré $< \deg B$ : impossible. Donc $Q = Q'$, puis $R = R'$.
+**Unicité.** Si $BQ + R = BQ' + R'$ avec $\deg R, \deg R' < \deg B$, alors $B(Q - Q') = R' - R$. Si $Q \neq Q'$, le membre de gauche a un degré $\ge \deg B$ (les degrés s'ajoutent, $K$ étant intègre), le membre de droite un degré $< \deg B$ — le degré d'une somme ne dépasse pas le plus grand des deux : au-delà, les casiers des deux termes sont vides, donc ceux de la somme aussi — : impossible. Donc $Q = Q'$, puis $R = R'$.
 </Encart>
 
 <Encart type="plusloin" titre="ℤ et K[X] : le même théorème deux fois">
@@ -118,12 +132,14 @@ $$ A = B\,(a_n b_m^{-1} X^{\,n-m} + Q_1) + R $$
 | nombres premiers | polynômes irréductibles |
 | factorisation unique | factorisation unique |
 
-Les deux sont des *anneaux euclidiens* : une seule et même démonstration les régit. L'algèbre tient ses promesses.
+Les deux sont des *anneaux euclidiens* — un anneau intègre muni d'une taille qui permet une division à reste plus petit — : une seule et même démonstration les régit. Lisons pourtant ce tableau pour ce qu'il est : une carte, non une preuve. Seule la ligne « division euclidienne » est démontrée sur cette page ; le reste de la colonne de droite s'obtient en recopiant mot pour mot les preuves du <Prereq href="/maths/partie-iv/arithmetique">chapitre 15</Prereq> — « irréductible » s'y lisant comme « premier » : sans facteur non trivial —, ce que nous ne referons pas. <Badge niveau="demontre">Pgcd, Bézout, factorisation unique dans $K[X]$ : théorèmes classiques, cités sans preuve — la même mécanique que $\mathbb{Z}$, division euclidienne en tête. <a href="https://fr.wikipedia.org/wiki/Anneau_euclidien" target="_blank" rel="noopener">réf. ↗</a></Badge> L'algèbre tient ses promesses.
 </Encart>
 
 ## Racines : le pont entre polynôme et fonction
 
-L'évaluation $P \mapsto \widetilde{P}(a)$ respecte $+$ et $\times$. Pour $+$, c'est immédiat (les coefficients s'ajoutent casier par casier). Pour $\times$, c'est un réarrangement de sommes finies — développer $\big(\sum_i a_i x^i\big)\big(\sum_j b_j x^j\big)$ par distributivité et regrouper les termes selon $i + j = n$ redonne exactement le produit de convolution — routinier au sens du contrat des badges, mais pas « immédiat » : de l'encre, aucune idée. <Badge niveau="demontre">Vérification par distributivité et commutativité de $A$, calquée sur la définition du produit.</Badge> Elle relie divisibilité et annulation :
+Deux mots, une fois pour toutes : $a \in A$ est **racine** de $P$ lorsque $\widetilde{P}(a) = 0$ ; et $D$ **divise** $P$ dans $A[X]$ comme au <Prereq href="/maths/partie-iv/arithmetique">chapitre 15</Prereq> dans $\mathbb{Z}$ : lorsqu'il existe $S \in A[X]$ tel que $P = DS$. <Badge niveau="admis">Deux définitions — rien à démontrer.</Badge>
+
+L'évaluation $P \mapsto \widetilde{P}(a)$ respecte $+$ et $\times$. Pour $+$, c'est immédiat (les coefficients s'ajoutent casier par casier). Pour $\times$, c'est un réarrangement de sommes finies — développer $\big(\sum_i a_i x^i\big)\big(\sum_j b_j x^j\big)$ par distributivité et regrouper les termes selon $i + j = n$ redonne exactement le produit de convolution. Modèle sur deux binômes : $(a_0 + a_1 x)(b_0 + b_1 x) = a_0 b_0 + (a_0 b_1 + a_1 b_0)\,x + a_1 b_1 x^2$ — exactement les casiers $0$, $1$, $2$ de la convolution ; le cas général répète ce geste, par récurrence sur les degrés. Routinier au sens du contrat des badges, mais pas « immédiat » : de l'encre, aucune idée. <Badge niveau="demontre">Routinier sur le modèle des deux binômes, déroulé ci-contre — distributivité et commutativité de $A$, calquées sur la définition du produit.</Badge> Elle relie divisibilité et annulation :
 
 <Encart type="calcul" titre="a est racine de P ⟺ (X − a) divise P">
 Divisons $P$ par $X - a$. Ce geste est licite dans **tout anneau commutatif**, pas seulement sur un corps — relisez la preuve de la division euclidienne : l'existence n'a utilisé qu'une chose, l'inversibilité du coefficient dominant de $B$ ; or celui de $X - a$ vaut $1$, inversible partout. Et l'unicité n'exigeait que la non-nullité du produit des dominants — acquise dès que l'un des deux vaut $1$, sans hypothèse d'intégrité. Comme $\deg(X-a) = 1$, le reste est une constante $r$ :
@@ -134,7 +150,7 @@ $$ P = (X - a)\,Q + r $$
 
 $$ \widetilde{P}(a) = (a - a)\,\widetilde{Q}(a) + r = 0 + r = r $$
 
-Donc $r = \widetilde{P}(a)$, et $(X - a) \mid P$ (c'est-à-dire $r = 0$) équivaut à $\widetilde{P}(a) = 0$. $\boxed{\,r = \widetilde{P}(a)\,}$
+Donc $r = \widetilde{P}(a)$ ; et $(X - a) \mid P$ équivaut à $r = 0$ — sens direct en lisant $P = (X - a)\,Q + 0$, sens retour par l'*unicité* de la division, qui vaut ici aussi comme on vient de le voir —, donc à $\widetilde{P}(a) = 0$. $\boxed{\,r = \widetilde{P}(a)\,}$
 </Encart>
 
 <Resultat label="Au plus deg P racines">
@@ -148,7 +164,7 @@ $$ \text{Sur un anneau intègre, un polynôme } P \neq 0 \text{ de degré } n \t
 
 **Initialisation ($n = 0$).** $P$ est une constante $c \neq 0$ : sa fonction vaut $c$ partout, aucune racine — au plus $0$, comme annoncé.
 
-**Hérédité.** Soit $P$ de degré $n + 1$. Si $P$ n'a aucune racine, c'est fini. Sinon, soit $a$ une racine : par le théorème précédent, $P = (X - a)\,Q$, et le théorème du degré (l'anneau est intègre) donne $n + 1 = 1 + \deg Q$, soit $\deg Q = n$. Soit maintenant $b$ une racine de $P$ **autre** que $a$ : en évaluant — l'évaluation respecte $\times$ —, $0 = \widetilde{P}(b) = (b - a)\,\widetilde{Q}(b)$, avec $b - a \neq 0$ ; l'**intégrité** force $\widetilde{Q}(b) = 0$ : $b$ est racine de $Q$. Ainsi toute racine de $P$ est $a$ ou une racine de $Q$ ; or $Q$, de degré $n$ et non nul, en a au plus $n$ par hypothèse de récurrence. Total : au plus $n + 1$. $\blacksquare$
+**Hérédité.** Soit $P$ de degré $n + 1$. Si $P$ n'a aucune racine, c'est fini. Sinon, soit $a$ une racine : par le théorème précédent, $P = (X - a)\,Q$, et le théorème du degré (l'anneau est intègre) donne $n + 1 = 1 + \deg Q$, soit $\deg Q = n$. Soit maintenant $b$ une racine de $P$ **autre** que $a$ : en évaluant — l'évaluation respecte $\times$ —, $0 = \widetilde{P}(b) = (b - a)\,\widetilde{Q}(b)$, avec $b - a \neq 0$ ; l'**intégrité** force $\widetilde{Q}(b) = 0$ : $b$ est racine de $Q$. Ainsi toute racine de $P$ est $a$ ou une racine de $Q$ ; or $Q$, de degré $n$ et non nul, en a au plus $n$ par hypothèse de récurrence. Total : au plus $n + 1$ — « au plus $k$ racines » se lisant au sens du fini du <Prereq href="/maths/partie-iii/equipotence">chapitre 10</Prereq>, et l'adjonction du seul $a$ ajoutant au plus un au cardinal, par le lemme d'additivité des <Prereq href="/maths/partie-iv/groupes">lemmes de comptage du chapitre 14</Prereq>. $\blacksquare$
 
 </Encart>
 
@@ -158,7 +174,7 @@ $$ 1^2 = 1, \quad 3^2 = 9 \equiv 1, \quad 5^2 = 25 \equiv 1, \quad 7^2 = 49 \equ
 
 soit $1, 3, 5, 7$ — car $\mathbb{Z}/8\mathbb{Z}$ n'est pas intègre ($2 \cdot 4 = 0$), et la preuve casse là : $(b-a)\widetilde{Q}(b) = 0$ n'y force plus $\widetilde{Q}(b) = 0$.
 
-Et voici une dette d'honneur soldée : au chapitre 11, pour prouver que les nombres algébriques sont dénombrables, nous avions **cité par anticipation** ce « au plus $n$ racines ». Il est maintenant démontré : l'anticipation est honorée.
+Et voici une dette d'honneur soldée : au chapitre 11, pour prouver que les nombres algébriques sont dénombrables, nous avions **cité par anticipation** ce « au plus $n$ racines » — et le chapitre 12 s'y adossait à son tour, pour établir l'existence des nombres transcendants. Il est maintenant démontré : l'anticipation est honorée, pour les deux chapitres.
 
 ## Le théorème fondamental de l'algèbre
 
@@ -168,27 +184,27 @@ Sur $\mathbb{C}$, la chasse aux racines s'achève triomphalement.
 
 $$ \text{Tout } P \in \mathbb{C}[X] \text{ de degré } n \ge 1 \text{ s'écrit } P = c\,(X - z_1)(X - z_2)\cdots(X - z_n) $$
 
-<Badge niveau="demontre" slot="badge">Démontré **modulo un ingrédient différé** : la *factorisation* à partir d'une racine est établie ici (racine ⟺ facteur, degré, récurrence — $\mathbb{C}$ est intègre, comme tout corps) ; l'*existence* de la première racine, le cœur <Prereq href="/maths/partie-ii/complexes">énoncé au chapitre 9</Prereq>, est esquissée ci-dessous et sa pièce manquante (bornes atteintes) sera soldée en partie V.</Badge>
+<Badge niveau="demontre" slot="badge">Démontré **modulo un ingrédient cité** : la *factorisation* à partir d'une racine est déroulée ci-dessous (racine ⟺ facteur, degré, récurrence — $\mathbb{C}$ est intègre, comme tout corps) ; l'*existence* de la première racine, le cœur <Prereq href="/maths/partie-ii/complexes">énoncé au chapitre 9</Prereq>, garde le statut d'une citation, dont l'esquisse ci-dessous donne l'idée — la partie V n'en établira que l'ingrédient en une variable, et la synthèse le recense parmi les théorèmes cités.</Badge>
 </Resultat>
 
-Une racine suffit donc à tout : $\mathbb{C}$ est **algébriquement clos**. Reste à justifier l'existence de cette première racine — le cœur du théorème, <Prereq href="/maths/partie-ii/complexes">énoncé au chapitre 9</Prereq>.
+La factorisation, d'abord — c'est la récurrence même d'« au plus $\deg P$ racines », relue en machine à factoriser : pour $\deg P = n \ge 1$, le théorème cité fournit une racine $z_1$ ; alors $P = (X - z_1)\,Q$ (racine ⟺ facteur), et le théorème du degré — $\mathbb{C}$ est intègre — donne $\deg Q = n - 1$ ; l'hypothèse de récurrence factorise $Q$, et le cas de base est une constante $c$. Une racine à chaque étage suffit donc à tout : $\mathbb{C}$ est **algébriquement clos** (tout polynôme non constant y possède une racine). Reste à justifier l'existence de cette première racine — le cœur du théorème, <Prereq href="/maths/partie-ii/complexes">énoncé au chapitre 9</Prereq>.
 
 <Encart type="plusloin" titre="L'idée d'Argand (esquisse honnête)">
-Soit $P$ non constant. Quand $\lvert z\rvert \to \infty$, le terme dominant l'emporte et $\lvert P(z)\rvert \to \infty$ ; donc $\lvert P\rvert$ atteint son **minimum global** en un point $z_0$ (une fonction continue atteint ses bornes sur un disque fermé — fait que nous **renvoyons prospectivement à la partie V**, où les bornes atteintes d'une fonction continue seront établies). Affirmons $P(z_0) = 0$. Sinon, écrivons $P(z_0 + h) = P(z_0) + c_k h^k + \cdots$ où $c_k h^k$ est le premier terme non constant. Comme $\mathbb{C}$ possède toutes les racines $k$-ièmes, on choisit la *direction* de $h$ pour que $c_k h^k$ pointe à l'opposé de $P(z_0)$ ; pour $\lvert h\rvert$ petit, $\lvert P(z_0 + h)\rvert < \lvert P(z_0)\rvert$ — ce qui contredit la minimalité. Donc $P(z_0) = 0$. **C'est une esquisse** : les deux points délicats (bornes atteintes en deux variables réelles, contrôle du reste) relèvent de l'analyse et dépassent ce chapitre.
+Soit $P$ non constant. Quand $\lvert z\rvert \to \infty$, le terme dominant l'emporte et $\lvert P(z)\rvert \to \infty$ ; donc $\lvert P\rvert$ atteint son **minimum global** en un point $z_0$ (une fonction continue atteint ses bornes sur un disque fermé — fait dont la partie V n'établira que la version en une variable, sur un segment ; la version en deux variables, celle qu'il faut ici, dépasse ce cours). Affirmons $P(z_0) = 0$. Sinon, écrivons $P(z_0 + h) = P(z_0) + c_k h^k + \cdots$ où $c_k h^k$ est le premier terme non constant. Comme $\mathbb{C}$ possède toutes les racines $k$-ièmes, on choisit la *direction* de $h$ pour que $c_k h^k$ pointe à l'opposé de $P(z_0)$ ; pour $\lvert h\rvert$ petit, $\lvert P(z_0 + h)\rvert < \lvert P(z_0)\rvert$ — ce qui contredit la minimalité. Donc $P(z_0) = 0$. **C'est une esquisse** : les points délicats — bornes atteintes en deux variables réelles, contrôle du reste, et jusqu'aux racines $k$-ièmes de tout complexe, invoquées ici sans avoir été construites — relèvent de l'analyse et dépassent ce chapitre.
 </Encart>
 
 ## Abel–Ruffini : la fin des formules
 
-Résoudre par radicaux, c'est exprimer les racines à partir des coefficients avec $+, -, \times, \div$ et des $\sqrt[k]{\ }$. Jusqu'au degré $4$, on sait faire : la formule du second degré, celle de Cardan (degré 3), celle de Ferrari (degré 4). <Badge niveau="demontre">Formules classiques, valables sur tout corps de caractéristique nulle — citées ici sans démonstration, hors du parcours. <a href="https://fr.wikipedia.org/wiki/Méthode_de_Cardan" target="_blank" rel="noopener">réf. ↗</a></Badge>
+Résoudre par radicaux, c'est exprimer les racines à partir des coefficients avec $+, -, \times, \div$ et des $\sqrt[k]{\ }$. Jusqu'au degré $4$, on sait faire : la formule du second degré, celle de Cardan (degré 3), celle de Ferrari (degré 4). <Badge niveau="demontre">Formules classiques, valables sur tout corps de caractéristique nulle — les radicaux vivant, au besoin, dans une extension du corps —, citées ici sans démonstration, hors du parcours. <a href="https://fr.wikipedia.org/wiki/Méthode_de_Cardan" target="_blank" rel="noopener">réf. Cardan ↗</a> <a href="https://fr.wikipedia.org/wiki/Méthode_de_Ferrari" target="_blank" rel="noopener">réf. Ferrari ↗</a></Badge>
 
 Au degré $5$, coup de tonnerre : **il n'existe aucune formule générale par radicaux** (Ruffini, puis Abel, 1824).
 
 <Encart type="plusloin" titre="Galois : quand la symétrie décide">
-À un polynôme, Galois attache le **groupe** de ses racines — les permutations qui préservent toutes leurs relations algébriques (boucle avec le <Prereq href="/maths/partie-iv/groupes">chapitre 14</Prereq> !). Être résoluble par radicaux correspond *exactement* à ce que ce groupe soit *résoluble* (dévissable en une tour de groupes commutatifs). Or le groupe générique du degré $5$ est $S_5$, qui contient $A_5$ : un groupe simple non commutatif — « trop gros » pour être résoluble. La preuve dépasse le cours.
+À un polynôme, Galois attache le **groupe** de ses racines — les permutations qui préservent toutes leurs relations algébriques (boucle avec le <Prereq href="/maths/partie-iv/groupes">chapitre 14</Prereq> !). Être résoluble par radicaux correspond *exactement* à ce que ce groupe soit *résoluble* (dévissable en une tour de groupes commutatifs). Or le groupe générique du degré $5$ est $S_5$, qui contient $A_5$ : un groupe simple non commutatif — « trop gros » pour être résoluble. La preuve — et jusqu'à ce vocabulaire, $S_5$ (toutes les permutations de cinq objets), $A_5$ (les permutations paires), « simple », que ce cours ne construit pas — dépasse le cours.
 </Encart>
 
 <Badge niveau="demontre">Théorème d'Abel–Ruffini, démontré (théorie de Galois) — preuve au-delà de ce cours, signalée comme telle. <a href="https://fr.wikipedia.org/wiki/Théorème_d'Abel_(algèbre)" target="_blank" rel="noopener">réf. ↗</a></Badge>
 
-Un contresens à tuer : « pas de formule *générale* » ne signifie **pas** « aucune quintique ne se résout ». L'équation $x^5 = 2$ a pour solution $\sqrt[5]{2}$, tranquillement ; $x^5 - 1 = 0$ aussi. C'est la quintique *générique*, aux coefficients libres, qu'aucune formule par radicaux n'atteint ; certaines équations précises, comme $x^5 - x - 1 = 0$, n'admettent d'ailleurs *aucune* résolution par radicaux.
+Un contresens à tuer : « pas de formule *générale* » ne signifie **pas** « aucune quintique ne se résout ». L'équation $x^5 = 2$ a pour solution $\sqrt[5]{2}$ — la racine cinquième réelle, que la partie V construira —, tranquillement ; $x^5 - 1 = 0$ aussi. C'est la quintique *générique*, aux coefficients libres, qu'aucune formule par radicaux n'atteint ; certaines équations précises, comme $x^5 - x - 1 = 0$, n'admettent d'ailleurs *aucune* résolution par radicaux — son groupe de Galois est $S_5$ tout entier, même référence que ci-dessus.
 
 La partie IV s'achève : nous avons posé les grandes **structures** — groupes, anneaux, corps, polynômes — et vu l'algèbre répéter ses théorèmes de $\mathbb{Z}$ à $K[X]$. Mais toutes nos racines, tout notre théorème fondamental, ont réclamé un mot encore non tenu : *continuité*, *bornes atteintes*, *limite*. Place au **continu** — la partie V ouvre l'analyse.
