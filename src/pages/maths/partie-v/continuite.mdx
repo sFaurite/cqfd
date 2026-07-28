@@ -14,7 +14,7 @@ import Tournant from '../../../components/Tournant.astro';
 
 ## Une fonction n'est pas un dessin
 
-Depuis le chapitre sur <Prereq href="/maths/partie-i/relations-fonctions">les relations et fonctions</Prereq>, nous savons qu'une fonction n'est *pas* une courbe tracée d'un trait : c'est un ensemble de couples, rien de plus. L'intuition du « dessin sans lever le crayon » est puissante, mais elle n'est *pas* une définition — et nous verrons une fonction qui la pulvérise. Il nous faut donc dire, en langage d'inégalités, ce que signifie « $f$ ne fait pas de saut en $a$ ». Puis nous en tirerons le joyau de ce chapitre : le théorème des valeurs intermédiaires, et la raison profonde pour laquelle il vit dans $\mathbb{R}$ et nulle part ailleurs.
+Depuis le chapitre sur <Prereq href="/maths/partie-i/relations-fonctions">les relations et fonctions</Prereq>, nous savons qu'une fonction n'est *pas* une courbe tracée d'un trait : c'est un ensemble de couples, rien de plus. L'intuition du « dessin sans lever le crayon » est puissante, mais elle n'est *pas* une définition — et nous verrons une fonction qui la pulvérise. Il nous faut donc dire, en langage d'inégalités, ce que signifie « $f$ ne fait pas de saut en $a$ ». Puis nous en tirerons le joyau de ce chapitre : le théorème des valeurs intermédiaires, et la raison profonde pour laquelle il vit dans $\mathbb{R}$ — et meurt déjà dans $\mathbb{Q}$.
 
 <Encart type="intuition" titre="Le pari du sceptique">
 Vous annoncez : « $f(x)$ est aussi proche que je veux de $f(a)$ pourvu que $x$ soit assez proche de $a$. » Un sceptique vous défie : « Rends $f(x)$ à moins de $\varepsilon$ de $f(a)$. » Vous devez produire un rayon $\delta$ tel que *tout* $x$ à distance moindre que $\delta$ de $a$ réussisse. S'il existe toujours une riposte $\delta$ à chaque défi $\varepsilon$, $f$ est continue en $a$ ; s'il existe un $\varepsilon$ imbattable, elle saute. C'est exactement le dialogue de la convergence des suites — revoyez le composant interactif du <Prereq href="/maths/partie-v/suites-limites">chapitre 18</Prereq>, il anime la même chorégraphie.
@@ -28,7 +28,7 @@ Vous annoncez : « $f(x)$ est aussi proche que je veux de $f(a)$ pourvu que $x$ 
 
 <Encart type="calcul" titre="x ↦ x² est continue en tout point a">
 
-**Étape 1 — factoriser.** Pour tous $x, a$ : $x^2 - a^2 = (x-a)(x+a)$, donc $|x^2 - a^2| = |x-a|\,|x+a|$.
+**Étape 1 — factoriser.** Pour tous $x, a$ : $x^2 - a^2 = (x-a)(x+a)$, donc $|x^2 - a^2| = |x-a|\,|x+a|$ — la multiplicativité $|uv| = |u|\,|v|$ est l'un des quatre faits de la valeur absolue établis au <Prereq href="/maths/partie-v/suites-limites">chapitre 18</Prereq>.
 
 **Étape 2 — borner $|x+a|$ localement.** Imposons $|x-a| \le 1$. Alors $|x| = |(x-a)+a| \le |x-a| + |a| \le 1 + |a|$, d'où $|x+a| \le |x| + |a| \le 2|a| + 1$.
 
@@ -42,11 +42,13 @@ $$ \boxed{\ \forall a \in \mathbb{R},\ x \mapsto x^2 \text{ est continue en } a.
 
 </Encart>
 
-Le $\delta$ dépend de $\varepsilon$ *et* de $a$ (le facteur $2|a|+1$) : c'est normal, et parfaitement rigoureux. À l'opposé, un saut se repère à un $\varepsilon$ que nul $\delta$ ne bat. La **partie entière** $x \mapsto \lfloor x \rfloor$ en fournit l'exemple type — construisons-la d'abord, car elle n'existe pas gratuitement : $\lfloor x \rfloor$ est le *plus grand* entier $\leq x$, et ce plus grand élément existe parce que l'ensemble des entiers $\leq x$ est non vide (l'<Prereq href="/maths/partie-v/suites-limites">archimédien</Prereq>, appliqué à $-x$, fournit un entier $n > -x$, donc $-n \leq x$) et majoré par $x$, donc admet un plus grand élément par le <Prereq href="/maths/partie-ii/reels-dedekind">bon ordre étendu à $\mathbb{Z}$</Prereq>. Cela posé : en un entier $n$, $\lfloor n \rfloor = n$, mais pour $x$ un peu inférieur à $n$, $\lfloor x \rfloor = n-1$. Prenez $\varepsilon = \tfrac12$ : quel que soit $\delta$, le point $x = n - \tfrac12\min(\delta,1)$ vérifie $|x-n| \lt \delta$ et pourtant $|\lfloor x\rfloor - n| = 1 \gt \tfrac12$. Discontinue en chaque entier. <Badge niveau="demontre">Discontinuité prouvée par un $\varepsilon$ imbattable.</Badge>
+Le $\delta$ dépend de $\varepsilon$ *et* de $a$ (le facteur $2|a|+1$) : c'est normal, et parfaitement rigoureux. À l'opposé, un saut se repère à un $\varepsilon$ que nul $\delta$ ne bat. La **partie entière** $x \mapsto \lfloor x \rfloor$ en fournit l'exemple type — construisons-la d'abord, car elle n'existe pas gratuitement : $\lfloor x \rfloor$ est le *plus grand* entier $\leq x$, et ce plus grand élément existe parce que l'ensemble des entiers $\leq x$ est non vide (l'<Prereq href="/maths/partie-v/suites-limites">archimédien</Prereq>, appliqué à $-x$, fournit un entier $n > -x$, donc $-n \leq x$) et majoré *dans $\mathbb{Z}$* — Archimède, appliqué cette fois à $x$ lui-même, fournit un entier $N \gt x$, le majorant *entier* qu'exige le lemme du chapitre 8 —, donc admet un plus grand élément par le <Prereq href="/maths/partie-ii/reels-dedekind">bon ordre étendu à $\mathbb{Z}$</Prereq>. Mot de charpente : la partie entière est une fonction en bonne et due forme — graphe par séparation dans $\mathbb{R} \times \mathbb{Z}$, total par l'existence que nous venons d'établir, univoque par unicité du plus grand élément.
+
+Cela posé : en un entier $n$, $\lfloor n \rfloor = n$, mais pour $x$ un peu inférieur à $n$, $\lfloor x \rfloor = n-1$ (aucun entier ne loge dans $\left]n-1,\, n\right[$ : $m \lt n$ force $m+1 \leq n$ dans $\mathbb{Z}$ — par translation vers $\mathbb{N}$, le geste même du bon ordre étendu du chapitre 8). Prenez $\varepsilon = \tfrac12$ : quel que soit $\delta$, le point $x = n - \tfrac12\min(\delta,1)$ vérifie $|x-n| \lt \delta$ et pourtant $|\lfloor x\rfloor - n| = 1 \gt \tfrac12$. Discontinue en chaque entier. <Badge niveau="demontre">Discontinuité prouvée par un $\varepsilon$ imbattable.</Badge>
 
 ### La fonction qui tue l'image du crayon
 
-Soit $\mathbf{1}_{\mathbb{Q}}$, la **fonction de Dirichlet** : $\mathbf{1}_{\mathbb{Q}}(x) = 1$ si $x \in \mathbb{Q}$, et $0$ sinon. Aucun crayon ne la trace, et pourtant c'est un ensemble de couples aussi légitime que $x \mapsto x^2$. Elle est discontinue **partout**.
+Soit $\mathbf{1}_{\mathbb{Q}}$, la **fonction de Dirichlet** : $\mathbf{1}_{\mathbb{Q}}(x) = 1$ si $x \in \mathbb{Q}$, et $0$ sinon. Aucun crayon ne la trace, et pourtant c'est un ensemble de couples aussi légitime que $x \mapsto x^2$ — séparation dans $\mathbb{R} \times \mathbb{R}$, la disjonction « $x \in \mathbb{Q}$ ou non » garantissant qu'à chaque $x$ répond une valeur et une seule. Elle est discontinue **partout**.
 
 <Encart type="plusloin" titre="Densité des irrationnels, puis discontinuité partout">
 
@@ -68,9 +70,9 @@ Le langage $\varepsilon$-$\delta$ se traduit dans celui des suites — un pont v
 
 <Resultat label="Continuité et suites">
 
-$$ f \text{ continue en } a \iff \text{pour toute suite } x_n \to a,\ f(x_n) \to f(a). $$
+$$ f \text{ continue en } a \implies \big(\text{pour toute suite } x_n \to a \text{ à valeurs dans } D,\ f(x_n) \to f(a)\big). $$
 
-<Badge niveau="demontre" slot="badge">Le sens direct est un théorème de ZF pur ; le sens réciproque exige le choix dénombrable — les deux preuves suivent, et le badge du réciproque porte, comme aux chapitres 10 et 11, le rouge de son vrai statut.</Badge>
+<Badge niveau="demontre" slot="badge">Théorème de ZF pur — preuve déroulée ci-dessous. La réciproque, elle, vaut exactement un choix dénombrable : l'encart qui suit la démontre sous $AC_\omega$, et son badge porte, comme aux chapitres 10 et 11, le rouge de son vrai statut.</Badge>
 
 </Resultat>
 
@@ -88,7 +90,7 @@ $$ f \text{ continue en } a \iff \text{pour toute suite } x_n \to a,\ f(x_n) \to
 
 <Encart type="plusloin" titre="Sens réciproque (⇐) — et un choix dénombrable en coulisse">
 
-Par contraposée : si $f$ n'est pas continue en $a$, construisons une suite $x_n \to a$ avec $f(x_n) \not\to f(a)$. La négation de la continuité fournit un $\varepsilon \gt 0$ tel que, **pour tout** $\delta \gt 0$, il existe un $x$ avec $|x-a| \lt \delta$ et $|f(x)-f(a)| \ge \varepsilon$. Pour chaque $n$, appliquons-le à $\delta = \tfrac1n$ : l'ensemble $A_n = \{x : |x-a| \lt \tfrac1n \text{ et } |f(x)-f(a)| \ge \varepsilon\}$ est non vide. Il faut alors **choisir** un $x_n \in A_n$, *pour chaque $n$ à la fois* — une infinité de choix simultanés. Ce geste est précisément l'**axiome du choix dénombrable ($AC_\omega$)**, invisible mais bien présent. On obtient $x_n \to a$ (car $|x_n - a| \lt \tfrac1n$) tandis que $|f(x_n)-f(a)| \ge \varepsilon$, donc $f(x_n) \not\to f(a)$.
+Par contraposée : si $f$ n'est pas continue en $a$, construisons une suite $x_n \to a$ avec $f(x_n) \not\to f(a)$. La négation de la continuité fournit un $\varepsilon \gt 0$ tel que, **pour tout** $\delta \gt 0$, il existe un $x \in D$ avec $|x-a| \lt \delta$ et $|f(x)-f(a)| \ge \varepsilon$. Pour chaque $n \geq 1$, appliquons-le à $\delta = \tfrac1n$ : l'ensemble $A_n = \{x \in D : |x-a| \lt \tfrac1n \text{ et } |f(x)-f(a)| \ge \varepsilon\}$ est non vide — chaque $A_n$ par séparation dans $D$, et la famille $n \mapsto A_n$ est elle-même une fonction en bonne et due forme, graphe par séparation dans $\mathbb{N} \times \mathcal{P}(D)$ : c'est à elle que l'axiome va s'appliquer. Il faut alors **choisir** un $x_n \in A_n$, *pour chaque $n$ à la fois* — une infinité de choix simultanés. Ce geste est précisément l'**axiome du choix dénombrable ($AC_\omega$)**, invisible mais bien présent. On obtient $x_n \to a$ (car $|x_n - a| \lt \tfrac1n$) tandis que $|f(x_n)-f(a)| \ge \varepsilon$, donc $f(x_n) \not\to f(a)$.
 
 C'est la **troisième dette de choix dénombrable** du cours, après l'infini de Dedekind (<Prereq href="/maths/partie-iii/equipotence">chapitre 10</Prereq>) et la réunion dénombrable du <Prereq href="/maths/partie-iii/denombrables">chapitre 11</Prereq> ; toutes seront soldées au <Prereq href="/maths/partie-vi/axiome-du-choix">chapitre 25</Prereq>. Le site tient sa promesse : rien n'entre en scène sans être annoncé. <Badge niveau="indecidable">Comme aux chapitres 10 et 11 : ce sens n'est ni prouvable ni réfutable dans notre cadre ZF seul (des modèles sans choix exhibent des fonctions séquentiellement continues mais discontinues) ; AC$_\omega$ le démontre. Rien n'est adopté — dette signalée, soldée au chapitre 25 ; et la suite du cours ne s'appuiera que sur le sens direct, celui de ZF pur.</Badge>
 
@@ -98,15 +100,15 @@ C'est la **troisième dette de choix dénombrable** du cours, après l'infini de
 
 <Encart type="calcul" titre="Somme et composée, en ε-δ direct (sans choix)">
 
-**Somme.** Soient $f, g$ continues en $a$ et $\varepsilon \gt 0$. Il existe $\delta_1$ avec $|x-a| \lt \delta_1 \implies |f(x)-f(a)| \lt \tfrac{\varepsilon}{2}$, et $\delta_2$ avec $|x-a| \lt \delta_2 \implies |g(x)-g(a)| \lt \tfrac{\varepsilon}{2}$. Pour $\delta = \min(\delta_1,\delta_2)$ et $|x-a| \lt \delta$, l'inégalité triangulaire donne $|(f+g)(x) - (f+g)(a)| \le |f(x)-f(a)| + |g(x)-g(a)| \lt \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon$.
+**Somme.** Soient $f, g$ — définies sur un même domaine $D$ — continues en $a$, et $\varepsilon \gt 0$. Il existe $\delta_1$ avec $|x-a| \lt \delta_1 \implies |f(x)-f(a)| \lt \tfrac{\varepsilon}{2}$, et $\delta_2$ avec $|x-a| \lt \delta_2 \implies |g(x)-g(a)| \lt \tfrac{\varepsilon}{2}$. Pour $\delta = \min(\delta_1,\delta_2)$ et $|x-a| \lt \delta$, l'inégalité triangulaire donne $|(f+g)(x) - (f+g)(a)| \le |f(x)-f(a)| + |g(x)-g(a)| \lt \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon$.
 
-**Composée.** Soient $g$ continue en $a$ et $f$ continue en $b := g(a)$. Soit $\varepsilon \gt 0$. La continuité de $f$ en $b$ fournit $\eta \gt 0$ avec $|y-b| \lt \eta \implies |f(y)-f(b)| \lt \varepsilon$. La continuité de $g$ en $a$ fournit $\delta \gt 0$ avec $|x-a| \lt \delta \implies |g(x)-g(a)| \lt \eta$, c'est-à-dire $|g(x)-b| \lt \eta$. Donc $|x-a| \lt \delta \implies |f(g(x)) - f(g(a))| \lt \varepsilon$.
+**Composée.** Soient $g$ continue en $a$ et $f$ continue en $b := g(a)$ — $g$ prenant ses valeurs dans le domaine de $f$, pour que $f \circ g$ ait un sens. Soit $\varepsilon \gt 0$. La continuité de $f$ en $b$ fournit $\eta \gt 0$ avec $|y-b| \lt \eta \implies |f(y)-f(b)| \lt \varepsilon$. La continuité de $g$ en $a$ fournit $\delta \gt 0$ avec $|x-a| \lt \delta \implies |g(x)-g(a)| \lt \eta$, c'est-à-dire $|g(x)-b| \lt \eta$. Donc $|x-a| \lt \delta \implies |f(g(x)) - f(g(a))| \lt \varepsilon$.
 
 $$ \boxed{\ f+g \ \text{ et }\ f\circ g \ \text{ sont continues en } a.\ } $$
 
 </Encart>
 
-Le **produit** suit le même schéma via $|fg(x) - fg(a)| \le |f(x)|\,|g(x)-g(a)| + |g(a)|\,|f(x)-f(a)|$, en bornant $|f(x)| \le |f(a)|+1$ au voisinage de $a$ (continuité avec $\varepsilon = 1$). <Badge niveau="demontre">Preuve $\varepsilon$-$\delta$ directe, calquée sur la somme.</Badge> Les fonctions constantes ($\delta$ quelconque) et l'identité ($\delta = \varepsilon$) sont continues ; par sommes et produits répétés, **tout polynôme est continu sur $\mathbb{R}$** — récurrence immédiate sur le nombre de monômes. <Badge niveau="demontre">Conséquence des opérations, à partir de $x\mapsto x$ et des constantes.</Badge>
+Le **produit** suit le même schéma via $|fg(x) - fg(a)| \le |f(x)|\,|g(x)-g(a)| + |g(a)|\,|f(x)-f(a)|$, en bornant $|f(x)| \le |f(a)|+1$ au voisinage de $a$ (continuité avec $\varepsilon = 1$) — c'est la décomposition même du produit de suites, intégralement déroulée au <Prereq href="/maths/partie-v/suites-limites">chapitre 18</Prereq>, §4. <Badge niveau="demontre">Preuve $\varepsilon$-$\delta$ directe — le modèle déroulé de même nature est le produit de suites du chapitre 18, §4.</Badge> Mot de charpente : $f+g$ et $fg$ sont bien des fonctions — graphes par séparation dans $D \times \mathbb{R}$, l'addition et la multiplication de $\mathbb{R}$ assurant totalité et univocité. Les fonctions constantes ($\delta$ quelconque) et l'identité ($\delta = \varepsilon$) sont continues ; par sommes et produits répétés, **toute fonction polynomiale $x \mapsto a_0 + a_1 x + \dots + a_d x^d$ est continue sur $\mathbb{R}$** — récurrence immédiate sur le nombre de monômes ; l'objet *formel* « polynôme », lui, vit au <Prereq href="/maths/partie-iv/polynomes">chapitre 17</Prereq>, qui distingue soigneusement le polynôme de sa fonction. <Badge niveau="demontre">Conséquence des opérations, à partir de $x\mapsto x$ et des constantes.</Badge>
 
 ## La limite d'une fonction en un point
 
@@ -120,7 +122,7 @@ $$
 
 La seule différence avec la continuité tient dans le $0 \lt |x-a|$, qui **exclut** $x = a$, et dans $\ell$ qui remplace $f(a)$. <Badge niveau="admis">Définition — nous nommons un concept.</Badge>
 
-Lien immédiat : lorsque $a \in D$ vérifie la condition ci-dessus — être adhérent à $D \setminus \{a\}$, ce qu'on appelle aussi être un **point d'accumulation** de $D$ ; c'est le cas de tout point d'un intervalle non réduit à un point —, $f$ est continue en $a$ si et seulement si $\displaystyle\lim_{x\to a} f(x) = f(a)$ : les deux définitions ne diffèrent que par le cas $x = a$, où $|f(a) - f(a)| \lt \varepsilon$ est automatique. Dans le cas contraire, $a$ est dit **isolé** dans $D$ : un certain intervalle $\left]a-\eta,\, a+\eta\right[$ ne rencontre $D$ qu'en $a$. En un tel point, $f$ est continue d'office (prendre $\delta = \eta$ : seul $x = a$ vérifie l'antécédent, et $|f(a) - f(a)| = 0 \lt \varepsilon$) et la question de la limite ne se pose pas.
+Lien immédiat : lorsque $a \in D$ vérifie la condition ci-dessus — être adhérent à $D \setminus \{a\}$, ce qu'on appelle aussi être un **point d'accumulation** de $D$ ; c'est le cas de tout point $a$ d'un intervalle $I$ non réduit à un point : si $b \in I$ diffère de $a$ — disons $b \gt a$, l'autre cas est symétrique —, tout intervalle $\left]a-\eta,\, a+\eta\right[$ contient le point $a + \tfrac12\min(\eta,\, b-a)$, qui est dans $I$ (compris entre $a$ et $b$) et distinct de $a$ —, $f$ est continue en $a$ si et seulement si $\displaystyle\lim_{x\to a} f(x) = f(a)$ : les deux définitions ne diffèrent que par le cas $x = a$, où $|f(a) - f(a)| \lt \varepsilon$ est automatique. Dans le cas contraire, $a$ est dit **isolé** dans $D$ : un certain intervalle $\left]a-\eta,\, a+\eta\right[$ ne rencontre $D$ qu'en $a$. En un tel point, $f$ est continue d'office (prendre $\delta = \eta$ : seul $x = a$ vérifie l'antécédent, et $|f(a) - f(a)| = 0 \lt \varepsilon$) et la question de la limite ne se pose pas. <Badge niveau="demontre">Continuité $\iff$ limite en tout point d'accumulation : les deux définitions ne diffèrent que par le cas $x = a$, automatique.</Badge>
 
 <Encart type="calcul" titre="La limite, quand elle existe, est unique">
 
@@ -130,7 +132,7 @@ $$
 |\ell - \ell'| \le |f(x)-\ell| + |f(x)-\ell'| \lt 2\varepsilon = |\ell-\ell'|,
 $$
 
-ce qui est absurde. La limite $\ell$ est donc unique — la notation est légitime. $\quad\blacksquare$
+ce qui est absurde. La limite $\ell$ est donc unique — la notation est légitime. $\quad\blacksquare$ <Badge niveau="demontre">La limite mérite l'article défini : c'est cette unicité qui légitime d'écrire $\lim$.</Badge>
 
 </Encart>
 
@@ -149,7 +151,7 @@ $$
 
 <Encart type="plusloin" titre="Le quotient : il suffit de traiter 1/g">
 
-Puisque $\dfrac{f}{g} = f \cdot \dfrac1g$, le produit règle tout dès qu'on sait que $\displaystyle\lim_{x\to a}\dfrac1g = \dfrac1{\ell'}$ (pour $\ell' \neq 0$). Prenons $\varepsilon_0 = \tfrac12|\ell'| \gt 0$ dans la définition de $\lim g = \ell'$ : au voisinage épointé de $a$, $|g(x)-\ell'| \lt \tfrac12|\ell'|$, donc $|g(x)| \gt \tfrac12|\ell'| \gt 0$ ($g$ ne s'annule pas et $|g|$ reste minorée). Alors
+Puisque $\dfrac{f}{g} = f \cdot \dfrac1g$, le produit règle tout dès qu'on sait que $\displaystyle\lim_{x\to a}\dfrac1g = \dfrac1{\ell'}$ (pour $\ell' \neq 0$). Prenons $\varepsilon_0 = \tfrac12|\ell'| \gt 0$ dans la définition de $\lim g = \ell'$ : au **voisinage épointé** de $a$ — c'est-à-dire pour tous les $x$ du domaine vérifiant $0 \lt |x-a| \lt \delta_0$, pour un certain $\delta_0 \gt 0$ ; la locution resservira —, $|g(x)-\ell'| \lt \tfrac12|\ell'|$, donc $|g(x)| \gt \tfrac12|\ell'| \gt 0$ : l'inégalité triangulaire donne $|\ell'| \leq |g(x)| + |\ell' - g(x)|$, d'où $|g(x)| \geq |\ell'| - |g(x)-\ell'|$ ($g$ ne s'annule pas et $|g|$ reste minorée). Alors
 
 $$
 \left|\frac1{g(x)} - \frac1{\ell'}\right| = \frac{|g(x)-\ell'|}{|g(x)|\,|\ell'|} \le \frac{2}{|\ell'|^2}\,|g(x)-\ell'|.
@@ -161,7 +163,7 @@ Comme $|g(x)-\ell'| \to 0$, le majorant tend vers $0$ : pour $\varepsilon \gt 0$
 
 ## Le théorème des valeurs intermédiaires
 
-Voici le climax. Il dit qu'une fonction continue ne peut passer du négatif au positif sans s'annuler — l'énoncé formalise l'idée qu'« on ne franchit pas une rivière sans mouiller ses pieds ».
+Voici le sommet. Il dit qu'une fonction continue ne peut passer du négatif au positif sans s'annuler — l'énoncé formalise l'idée qu'« on ne franchit pas une rivière sans mouiller ses pieds ».
 
 <Resultat label="Théorème des valeurs intermédiaires (TVI)">
 
@@ -185,13 +187,13 @@ $$ \boxed{\ \exists\, c \in \left]a,b\right[,\ f(c) = 0.\ } $$
 
 </Encart>
 
-La forme générale (si $\gamma$ est entre $f(a)$ et $f(b)$, alors $\gamma$ est atteint) s'obtient en appliquant ce résultat à $f - \gamma$. Mais la vraie question est : *où* le TVI puise-t-il sa force ?
+La forme générale (si $\gamma$ est entre $f(a)$ et $f(b)$, alors $\gamma$ est atteint) s'en déduit : si $\gamma$ vaut $f(a)$ ou $f(b)$, il est atteint d'office ; sinon on applique le théorème à $f - \gamma$ — ou à $\gamma - f$ si les signes sont renversés —, continues par les opérations ci-dessus. <Badge niveau="demontre">Conséquence directe du théorème, via $f-\gamma$ ou $\gamma-f$.</Badge> Mais la vraie question est : *où* le TVI puise-t-il sa force ?
 
 <Encart type="calcul" titre="Encart vedette — le TVI est FAUX sur ℚ">
 
 Sur $\mathbb{Q} \cap [0,2]$, considérons $g(x) = x^2 - 2$.
 
-**Étape 1 — hypothèses vérifiées.** $g$ est continue (restriction d'un polynôme), $g(0) = -2 \lt 0$ et $g(2) = 2 \gt 0$.
+**Étape 1 — hypothèses vérifiées.** $g$ est continue — restriction d'une fonction polynomiale, et restreindre le domaine préserve la continuité : le même $\delta$ répond au même défi, le « pour tout $x$ » portant sur moins de points ; le fait resservira —, $g(0) = -2 \lt 0$ et $g(2) = 2 \gt 0$.
 
 **Étape 2 — aucun zéro.** Un zéro serait un rationnel $c$ avec $c^2 = 2$. Or le <Prereq href="/maths/partie-ii/reels-dedekind">chapitre 8</Prereq> a démontré $\nexists\, c \in \mathbb{Q},\ c^2 = 2$.
 
@@ -207,19 +209,21 @@ La boucle se boucle : l'irrationalité de $\sqrt2$, prouvée pour *construire* $
 
 ## Deux récoltes : les racines et les bornes
 
-**Toute racine $n$-ième existe.** Soient $y \ge 0$ et $n \ge 1$. Si $y = 0$, alors $0^n = 0 = y$ : la racine est $0$. Supposons donc $y \gt 0$. Posons $f(x) = x^n - y$ sur $[0, b]$ avec $b = \max(1, y)$. Alors $f$ est continue, $f(0) = -y \lt 0$ et $f(b) = b^n - y \ge b - y \ge 0$ — car $b \ge y$, et $b^n \ge b$ par récurrence : $b^{k+1} = b^k \cdot b \geq b \cdot 1 = b$, chaque facteur étant $\geq 1$. Si $f(b) = 0$, alors $b^n = y$ ; sinon $f(b) \gt 0$ et le TVI donne $c \in \left]0,b\right[$ avec $c^n = y$. L'**unicité** vient de la stricte croissance de $x \mapsto x^n$ sur $\left[0,\infty\right[$, elle-même par récurrence sur $n$ : pour $0 \le x \lt x'$, le cas $n = 1$ est l'hypothèse, et si $x^n \lt x'^n$, alors $x^{n+1} = x \cdot x^n \leq x \cdot x'^n \lt x' \cdot x'^n = x'^{n+1}$ — la première comparaison par $x^n \le x'^n$ et $x \geq 0$, la seconde stricte par $x'^n \gt 0$. <Badge niveau="demontre">Existence par TVI, unicité par stricte croissance — les deux récurrences déroulées.</Badge> La « racine » du module $|z| = \sqrt{a^2+b^2}$, employée au <Prereq href="/maths/partie-ii/complexes">chapitre 9</Prereq>, est ainsi **enfin fondée** en toute généralité.
+**Toute racine $n$-ième existe.** Soient $y \ge 0$ et $n \ge 1$. Si $y = 0$, alors $0^n = 0 = y$ : la racine est $0$. Supposons donc $y \gt 0$. Posons $f(x) = x^n - y$ sur $[0, b]$ avec $b = \max(1, y)$ — où $x^n$ est défini par récurrence, $x^0 := 1$ et $x^{k+1} := x^k \cdot x$, le pas « $\cdot\, x$ » étant une fonction de $\mathbb{R}$ dans $\mathbb{R}$ (graphe par séparation : le scrupule du chapitre 8 pour $n \cdot x$). Alors $f$ est continue, $f(0) = -y \lt 0$ et $f(b) = b^n - y \ge b - y \ge 0$ — car $b \ge y$, et $b^n \ge b$ par récurrence : $b^{k+1} = b^k \cdot b \geq b \cdot 1 = b$, chaque facteur étant $\geq 1$. Si $f(b) = 0$, alors $b^n = y$ ; sinon $f(b) \gt 0$ et le TVI donne $c \in \left]0,b\right[$ avec $c^n = y$.
+
+L'**unicité** vient de la **stricte croissance** de $x \mapsto x^n$ sur $\left[0,\infty\right[$ — le mot se pose ici une fois pour toutes : une fonction $f$ est **strictement croissante** sur $D$ si $x \lt x'$, dans $D$, entraîne $f(x) \lt f(x')$ ; **strictement décroissante** si la conclusion se renverse ; croissante ou décroissante *au sens large* avec des inégalités larges. <Badge niveau="admis">Définition — le pendant, pour les fonctions, de la croissance des suites du chapitre 18.</Badge> Cette stricte croissance s'établit par récurrence sur $n$ : pour $0 \le x \lt x'$, le cas $n = 1$ est l'hypothèse, et si $x^n \lt x'^n$, alors $x^{n+1} = x \cdot x^n \leq x \cdot x'^n \lt x' \cdot x'^n = x'^{n+1}$ — la première comparaison par $x^n \le x'^n$ et $x \geq 0$, la seconde stricte par $x'^n \gt 0$ — produit de facteurs $\gt 0$, récurrence du même pas que $b^n \geq b$. <Badge niveau="demontre">Existence par TVI, unicité par stricte croissance — les trois récurrences tracées.</Badge> La « racine » du module $|z| = \sqrt{a^2+b^2}$, employée au <Prereq href="/maths/partie-ii/complexes">chapitre 9</Prereq>, est ainsi **enfin fondée** en toute généralité — et c'est bien la borne supérieure du chapitre 9 qui l'est : par stricte croissance, $t^2 \leq y \iff t \leq c$ pour $t \geq 0$, donc $\{t \geq 0 : t^2 \leq y\} = [0, c]$, dont le sup est $c$ — le nombre dont le carré vaut $y$.
 
 <Encart type="plusloin" titre="Bornes atteintes — via Bolzano–Weierstrass">
 
 **Énoncé.** Une fonction continue sur $[a,b]$ y est bornée et atteint ses bornes.
 
-**Bornée.** Si $f$ n'était pas majorée, pour chaque $n$ il existerait $x_n \in [a,b]$ avec $f(x_n) \gt n$ ($AC_\omega$, une fois de plus). Par <Prereq href="/maths/partie-v/suites-limites">Bolzano–Weierstrass</Prereq>, une sous-suite $x_{n_k} \to \ell \in [a,b]$ ; par le sens direct de la caractérisation séquentielle, $f(x_{n_k}) \to f(\ell)$, donc $(f(x_{n_k}))$, convergente, est bornée par un certain $M$ (<Prereq href="/maths/partie-v/suites-limites">chapitre 18</Prereq>) — mais $f(x_{n_k}) \gt n_k \ge k$ pour tout $k$ (une extraction croît au moins comme son indice : $n_0 \ge 0$ et $n_{k+1} \gt n_k$ donnent $n_k \ge k$ par récurrence), et Archimède fournit un $k \gt M$. Contradiction.
+**Bornée.** Si $f$ n'était pas majorée (le cas « minorée » est le symétrique exact, via $-f$, continue par les opérations), pour chaque $n$ il existerait $x_n \in [a,b]$ avec $f(x_n) \gt n$ ($AC_\omega$, une fois de plus). Par <Prereq href="/maths/partie-v/suites-limites">Bolzano–Weierstrass</Prereq>, une sous-suite $x_{n_k} \to \ell$ — et $\ell \in [a,b]$, par passage à la limite dans les inégalités (chapitre 18, §5) appliqué aux deux bornes de $a \leq x_{n_k} \leq b$ ; par le sens direct de la caractérisation séquentielle, $f(x_{n_k}) \to f(\ell)$, donc $(f(x_{n_k}))$, convergente, est bornée par un certain $M$ (<Prereq href="/maths/partie-v/suites-limites">chapitre 18</Prereq>) — mais $f(x_{n_k}) \gt n_k \ge k$ pour tout $k$ (une extraction croît au moins comme son indice : $n_0 \ge 0$ et $n_{k+1} \gt n_k$ donnent $n_k \ge k$ par récurrence), et Archimède fournit un $k \gt M$. Contradiction.
 
-**Atteinte.** Soit $M = \sup f([a,b])$ (existe, $f$ bornée). Pour chaque $n$, choisissons $x_n$ avec $f(x_n) \gt M - \tfrac1n$ ($AC_\omega$). Une sous-suite $x_{n_k} \to \ell \in [a,b]$ donne $f(x_{n_k}) \to f(\ell)$ ; comme $M - \tfrac{1}{n_k} \lt f(x_{n_k}) \le M$ avec $M - \tfrac{1}{n_k} \to M$ ($n_k \geq k$), les <Prereq href="/maths/partie-v/suites-limites">gendarmes</Prereq> donnent $f(x_{n_k}) \to M$, et l'unicité de la limite identifie $f(\ell) = M$. Le maximum est atteint ; de même pour le minimum.
+**Atteinte.** Soit $M = \sup f[[a,b]]$ (l'image directe du chapitre 3 — non vide, et majorée puisque $f$ est bornée). Pour chaque $n \geq 1$, choisissons $x_n$ avec $f(x_n) \gt M - \tfrac1n$ ($AC_\omega$). Une sous-suite $x_{n_k} \to \ell \in [a,b]$ (localisée comme ci-dessus) donne $f(x_{n_k}) \to f(\ell)$ ; comme $M - \tfrac{1}{n_k} \lt f(x_{n_k}) \le M$ avec $M - \tfrac{1}{n_k} \to M$ ($n_k \geq k$), les <Prereq href="/maths/partie-v/suites-limites">gendarmes</Prereq> donnent $f(x_{n_k}) \to M$, et l'unicité de la limite identifie $f(\ell) = M$. Le maximum est atteint ; de même pour le minimum.
 
 $$ \boxed{\ f \text{ continue sur } [a,b] \text{ atteint son max et son min.}\ } $$
 
-Honnêteté : la version « suite maximisante » utilise $AC_\omega$ ; une variante purement par borne supérieure l'évite, mais nous adoptons celle-ci, dette signalée et renvoyée au <Prereq href="/maths/partie-vi/axiome-du-choix">chapitre 25</Prereq>. <Badge niveau="demontre">Démontré dans $\text{ZF}+AC_\omega$.</Badge>
+Honnêteté : la version « suite maximisante » utilise $AC_\omega$ ; une variante purement par borne supérieure l'évite, mais nous adoptons celle-ci, dette signalée et renvoyée au <Prereq href="/maths/partie-vi/axiome-du-choix">chapitre 25</Prereq>. <Badge niveau="demontre">Preuve déroulée dans $\text{ZF}+AC_\omega$ ; l'énoncé, lui, est un théorème de ZF pur — la comptabilité du chapitre 25 le confirme.</Badge>
 
 </Encart>
 
@@ -229,13 +233,13 @@ Ce théorème des bornes est la clé de voûte du **théorème de Rolle**, qui o
 
 Une dernière conséquence, dont l'exponentielle et le logarithme (chapitre 23) feront un usage constant : une fonction continue et **strictement monotone** sur un intervalle est réversible, et sa réciproque est *elle aussi* continue.
 
-Précisons d'abord un mot employé jusqu'ici au cas par cas ($[a,b]$, $\left]a,b\right[$…) : appelons **intervalle** toute partie $I \subseteq \mathbb{R}$ qui contient tout réel compris entre deux de ses éléments — si $u \lt w \lt v$ avec $u, v \in I$, alors $w \in I$. Segments, intervalles ouverts ou semi-ouverts, demi-droites et $\mathbb{R}$ lui-même en relèvent. <Badge niveau="admis">Définition — nous nommons un concept.</Badge>
+Précisons d'abord un mot employé jusqu'ici au cas par cas ($[a,b]$, $\left]a,b\right[$… — les notations, elles, sont posées au <Prereq href="/maths/partie-v/suites-limites">chapitre 18</Prereq>) : appelons **intervalle** toute partie $I \subseteq \mathbb{R}$ qui contient tout réel compris entre deux de ses éléments — si $u \lt w \lt v$ avec $u, v \in I$, alors $w \in I$. Segments, intervalles ouverts ou semi-ouverts, demi-droites et $\mathbb{R}$ lui-même en relèvent. <Badge niveau="admis">Définition — nous nommons un concept.</Badge>
 
 <Resultat label="Théorème de la bijection">
 
-Soit $f$ **continue** et **strictement croissante** (resp. décroissante) sur un intervalle $I$. Alors $J := f(I)$ est un intervalle, $f : I \to J$ est une **bijection**, et sa réciproque $f^{-1} : J \to I$ est continue et strictement croissante (resp. décroissante).
+Soit $f$ **continue** et **strictement croissante** (resp. décroissante) sur un intervalle $I$. Alors $J := f[I]$ (l'image directe du <Prereq href="/maths/partie-i/relations-fonctions">chapitre 3</Prereq>) est un intervalle, $f : I \to J$ est une **bijection**, et sa réciproque $f^{-1} : J \to I$ est continue et strictement croissante (resp. décroissante).
 
-<Badge niveau="demontre" slot="badge">Injectivité par monotonie ; surjectivité par définition de $J = f(I)$, dont le TVI montre que c'est un intervalle ; continuité de la réciproque par l'encart ci-dessous.</Badge>
+<Badge niveau="demontre" slot="badge">Injectivité par monotonie ; surjectivité par définition de $J = f[I]$, dont le TVI montre que c'est un intervalle ; continuité de la réciproque par l'encart ci-dessous.</Badge>
 </Resultat>
 
 <Encart type="calcul" titre="Preuve : bijection, puis continuité de la réciproque">
@@ -244,15 +248,15 @@ Traitons le cas strictement croissant (l'autre est identique en renversant les i
 
 **Injective.** Si $x \neq x'$, disons $x \lt x'$, alors $f(x) \lt f(x')$ : $f$ ne prend jamais deux fois la même valeur.
 
-**Image = intervalle.** Soient $y_1 \lt y \lt y_2$ avec $y_1, y_2 \in J$, disons $y_1 = f(x_1)$, $y_2 = f(x_2)$ (donc $x_1 \lt x_2$ par croissance). La fonction $x \mapsto f(x) - y$ est continue sur $[x_1, x_2]$, négative en $x_1$, positive en $x_2$ : le **TVI** fournit $x \in \left]x_1, x_2\right[$ avec $f(x) = y$. Donc $y \in J$ : $J$ contient tout réel compris entre deux de ses éléments — c'est un intervalle. Quant à la surjectivité de $f : I \to J$, elle est acquise *par définition* de $J = f(I)$ ; jointe à l'injectivité, elle fait de $f$ une **bijection**. (Le rôle du TVI n'est donc pas la surjectivité, mais la forme d'intervalle de $J$.)
+**Image = intervalle.** Soient $y_1 \lt y \lt y_2$ avec $y_1, y_2 \in J$, disons $y_1 = f(x_1)$, $y_2 = f(x_2)$ (donc $x_1 \lt x_2$ par croissance). La fonction $x \mapsto f(x) - y$ est continue sur $[x_1, x_2]$ — inclus dans $I$, puisque $I$ est un intervalle —, négative en $x_1$, positive en $x_2$ : le **TVI** fournit $x \in \left]x_1, x_2\right[$ avec $f(x) = y$. Donc $y \in J$ : $J$ contient tout réel compris entre deux de ses éléments — c'est un intervalle. Quant à la surjectivité de $f : I \to J$, elle est acquise *par définition* de $J = f[I]$ ; jointe à l'injectivité, elle fait de $f$ une **bijection**. (Le rôle du TVI n'est donc pas la surjectivité, mais la forme d'intervalle de $J$.)
 
 **Réciproque croissante.** Notons $g = f^{-1}$. Si $y \lt y'$ dans $J$ mais $g(y) \ge g(y')$, la croissance de $f$ donnerait $y = f(g(y)) \ge f(g(y')) = y'$, contradiction. Donc $g$ est strictement croissante.
 
-**Réciproque continue.** C'est le cœur. Soit $g$ croissante sur l'intervalle $J$, d'image $g(J) = I$ (un intervalle), et soit $d \in J$. Si $d$ n'est pas l'extrémité droite de $J$, l'ensemble $\{\, g(y) : y \in J,\ y \gt d \,\}$ est non vide et minoré par $g(d)$ : il possède une **borne inférieure** (<Prereq href="/maths/partie-ii/reels-dedekind">chapitre 8, §4</Prereq>), notée $g(d^+) \ge g(d)$. Symétriquement, $g(d^-) := \sup_{\,y \lt d} g(y) \le g(d)$ si $d$ n'est pas l'extrémité gauche.
+**Réciproque continue.** C'est le cœur. Soit $g$ croissante sur l'intervalle $J$, d'image $g[J] = I$ (un intervalle), et soit $d \in J$. Si $d$ n'est pas l'**extrémité droite** de $J$ — entendez : s'il existe dans $J$ un $y \gt d$ —, l'ensemble $\{\, g(y) : y \in J,\ y \gt d \,\}$ — image directe, chapitre 3, de la séparation $\{y \in J : y \gt d\}$ — est non vide et minoré par $g(d)$ : il possède une **borne inférieure** (<Prereq href="/maths/partie-ii/reels-dedekind">chapitre 8, §4</Prereq>), notée $g(d^+) \ge g(d)$. Symétriquement, $g(d^-) := \sup_{\,y \lt d} g(y) \le g(d)$ si $d$ n'est pas l'extrémité gauche.
 
 *Lemme : si ces quantités, quand elles sont définies, valent toutes $g(d)$, alors $g$ est continue en $d$.* Soit $\varepsilon \gt 0$. Si $g(d^+) = g(d)$, alors $g(d) + \varepsilon$ ne minore pas $\{g(y) : y \gt d\}$ : il existe $y_1 \gt d$ avec $g(y_1) \lt g(d) + \varepsilon$, et la croissance donne $g(d) \le g(y) \lt g(d) + \varepsilon$ pour tout $y \in [d, y_1]$. Symétriquement à gauche, avec un $y_0 \lt d$. Prendre $\delta = \min(y_1 - d,\ d - y_0)$ — ou le seul côté pertinent si $d$ est une extrémité, tout $\delta$ convenant si $J = \{d\}$ — donne $|g(y) - g(d)| \lt \varepsilon$ dès que $y \in J$ et $|y - d| \lt \delta$.
 
-*Par contraposée*, si $g$ est discontinue en $d$, l'une des deux quantités existe et diffère de $g(d)$ — disons $g(d^+) \gt g(d)$, le cas $g(d^-) \lt g(d)$ étant symétrique. Choisissons $u$ avec $g(d) \lt u \lt g(d^+)$. Pour $y \le d$ : $g(y) \le g(d) \lt u$ ; pour $y \gt d$ : $g(y) \ge g(d^+) \gt u$. Aucun $y \in J$ ne vérifie donc $g(y) = u$. Pourtant, pour n'importe quel $y_0 \gt d$ dans $J$ (il en existe : $d$ n'est pas l'extrémité droite), $u$ est **strictement compris** entre $g(d) \in I$ et $g(y_0) \in I$, donc $u$ appartient à $I = g(J)$ — c'est la définition même d'un intervalle : contradiction. Donc $g = f^{-1}$ est continue. $\quad\blacksquare$
+*Par contraposée*, si $g$ est discontinue en $d$, l'une des deux quantités existe et diffère de $g(d)$ — disons $g(d^+) \gt g(d)$, le cas $g(d^-) \lt g(d)$ étant symétrique. Posons $u := \tfrac12\big(g(d) + g(d^+)\big)$ — strictement compris entre $g(d)$ et $g(d^+)$. Pour $y \le d$ : $g(y) \le g(d) \lt u$ ; pour $y \gt d$ : $g(y) \ge g(d^+) \gt u$. Aucun $y \in J$ ne vérifie donc $g(y) = u$. Pourtant, pour n'importe quel $y_0 \gt d$ dans $J$ (il en existe : $d$ n'est pas l'extrémité droite), $u$ est **strictement compris** entre $g(d) \in I$ et $g(y_0) \in I$, donc $u$ appartient à $I = g[J]$ — c'est la définition même d'un intervalle : contradiction. Donc $g = f^{-1}$ est continue. $\quad\blacksquare$
 
 </Encart>
 
