@@ -14,13 +14,13 @@ import Tournant from '../../../components/Tournant.astro';
 
 ## Sommer une infinité de termes sans rien inventer
 
-Additionner deux nombres, puis dix, puis un million : la <Prereq href="/maths/partie-ii/arithmetique-de-n">récurrence</Prereq> légitime toute somme finie. Mais additionner une *infinité* de termes — $u_0 + u_1 + u_2 + \cdots$ — semble hors de portée : on ne peut pas effectuer une infinité d'opérations. La beauté de ce chapitre tient en une phrase : **il n'y a rien de nouveau à construire**. Une série n'est pas un objet inédit ; c'est une suite que nous connaissons déjà — et pas un axiome de plus.
+Additionner deux nombres, puis dix, puis un million : le <Prereq href="/maths/partie-ii/arithmetique-de-n">théorème de récursion</Prereq> légitime toute somme finie. Mais additionner une *infinité* de termes — $u_0 + u_1 + u_2 + \cdots$ — semble hors de portée : on ne peut pas effectuer une infinité d'opérations. La beauté de ce chapitre tient en une phrase : **il n'y a rien de nouveau à construire**. Une série n'est pas un objet inédit ; c'est une suite que nous connaissons déjà — et pas un axiome de plus.
 
 <Encart type="intuition" titre="On ne somme jamais l'infini d'un coup">
 On ne somme jamais « tout ». On regarde grandir les **totaux provisoires** : $1$, puis $1+\tfrac12$, puis $1+\tfrac12+\tfrac14$, ... Chacun est une somme *finie*, parfaitement légitime. La question « combien vaut la somme infinie ? » devient : « vers quoi tend cette suite de totaux ? ». Sommer l'infini, c'est prendre une limite — et les limites, nous savons faire.
 </Encart>
 
-À la suite $(u_n)$ on associe ses **sommes partielles** $S_n = \sum_{k=0}^{n} u_k$ — la somme finie étant, comme toujours, définie de proche en proche par le <Prereq href="/maths/partie-ii/arithmetique-de-n">théorème de récursion</Prereq> ($S_0 = u_0$, $S_{n+1} = S_n + u_{n+1}$). La série $\sum u_n$ **converge** vers $S$ lorsque la suite $(S_n)$ converge vers $S$ ; on note alors $\sum_{n=0}^{\infty} u_n = S$. Sinon, elle **diverge**.
+À la suite $(u_n)$ on associe ses **sommes partielles** $S_n = \sum_{k=0}^{n} u_k$ — la somme finie étant, comme toujours, définie de proche en proche par le <Prereq href="/maths/partie-ii/arithmetique-de-n">théorème de récursion</Prereq> ($S_0 = u_0$, $S_{n+1} = S_n + u_{n+1}$) — dans sa version « à rang », celle des chapitres 11 et 12 : le couple $(n, S_n)$ évolue, le pas $(n, s) \mapsto (n+1,\ s + u_{n+1})$ étant une fonction $\mathbb{N} \times \mathbb{R} \to \mathbb{N} \times \mathbb{R}$, graphe formé par séparation à partir de ceux de $u$ et de $+$. La série $\sum u_n$ **converge** vers $S$ lorsque la suite $(S_n)$ converge vers $S$ ; on note alors $\sum_{n=0}^{\infty} u_n = S$. Sinon, elle **diverge**.
 
 <Badge niveau="admis">C'est une définition : « la série converge » ne veut rien dire d'autre que « la suite $(S_n)$ converge ». Tout ce chapitre est un cas particulier du précédent — une pure économie conceptuelle.</Badge>
 
@@ -28,11 +28,11 @@ On ne somme jamais « tout ». On regarde grandir les **totaux provisoires** : $
 
 <Encart type="calcul" titre="Somme partielle d'une suite géométrique (télescopage)">
 
-Soit $q \neq 1$ et $S_n = 1 + q + q^2 + \cdots + q^n = \sum_{k=0}^{n} q^k$. Multiplions par $(1-q)$ :
+Soit $q \neq 1$ et $S_n = 1 + q + q^2 + \cdots + q^n = \sum_{k=0}^{n} q^k$ — les puissances s'entendant comme au chapitre 12, transportées à $\mathbb{R}$ : $q^0 := 1$, $q^{k+1} := q^k \cdot q$, le pas « $\cdot\,q$ » étant une fonction $\mathbb{R} \to \mathbb{R}$, graphe par séparation. Multiplions par $(1-q)$ :
 
 $$(1-q)\,S_n = S_n - q\,S_n = (1 + q + \cdots + q^n) - (q + q^2 + \cdots + q^{n+1}).$$
 
-Tous les termes intermédiaires s'annulent deux à deux (c'est le **télescopage**) ; il reste
+Tous les termes intermédiaires s'annulent deux à deux (c'est le **télescopage** — une récurrence sur $n$ le redémontre terme à terme, comme au chapitre 12) ; il reste
 
 $$(1-q)\,S_n = 1 - q^{n+1}.$$
 
@@ -59,9 +59,11 @@ $$(1+h)^{n+1} = (1+h)^n(1+h) \geq (1+nh)(1+h) = 1 + (n+1)h + nh^2 \geq 1 + (n+1)
 
 car $nh^2 \geq 0$. La <Prereq href="/maths/partie-ii/arithmetique-de-n">récurrence</Prereq> conclut.
 
+<Badge niveau="demontre">Démontré par récurrence, l'hypothèse $h \geq -1$ assurant que la multiplication par $1+h \geq 0$ conserve le sens des inégalités.</Badge>
+
 </Encart>
 
-Rappelons enfin, parmi les quatre faits établis au chapitre précédent sur la <Prereq href="/maths/partie-v/suites-limites">valeur absolue</Prereq>, sa **multiplicativité** : $|xy| = |x|\,|y|$ — d'où $|q^n| = |q|^n$ par récurrence. Pour $|q| < 1$ avec $q \neq 0$, posons alors $a = \tfrac{1}{|q|} > 1$, soit $a = 1 + h$ avec $h > 0$. Bernoulli donne $a^n \geq 1 + nh > nh$, d'où
+Rappelons enfin, parmi les quatre faits établis au chapitre précédent sur la <Prereq href="/maths/partie-v/suites-limites">valeur absolue</Prereq>, sa **multiplicativité** : $|xy| = |x|\,|y|$ — d'où $|q^n| = |q|^n$ par récurrence. Pour $|q| < 1$ avec $q \neq 0$, posons alors $a = \tfrac{1}{|q|} > 1$, soit $a = 1 + h$ avec $h > 0$. Bernoulli donne $a^n \geq 1 + nh > nh$, d'où, pour $n \geq 1$,
 
 $$0 \leq |q|^n = \frac{1}{a^n} < \frac{1}{nh}.$$
 
@@ -71,16 +73,18 @@ Le majorant $\tfrac{1}{nh}$ tend vers $0$ (c'est $\tfrac1n$ à un facteur près,
 
 $$\sum_{n=0}^{\infty} q^n = \frac{1}{1-q} \quad (|q| < 1), \qquad \text{et } \sum q^n \text{ diverge si } |q| \geq 1.$$
 
-<Badge niveau="demontre" slot="badge">Démontré via Bernoulli et Archimède, sans log ni exp. Pour $|q|\ge 1$ : $|q^n| = |q|^n \geq 1$ par récurrence (produit de facteurs $\geq 1$), donc $q^n$ ne tend pas vers $0$, et la condition nécessaire du §3 fait diverger la série.</Badge>
+<Badge niveau="demontre" slot="badge">Démontré via Bernoulli et Archimède, sans log ni exp. Pour $|q|\ge 1$ : $|q^n| = |q|^n \geq 1$ par récurrence (produit de facteurs $\geq 1$), donc $q^n$ ne tend pas vers $0$, et la condition nécessaire du §3 — démontrée plus bas, indépendamment — fait diverger la série.</Badge>
 </Resultat>
 
 ### 2. Le mystère de $0{,}999\ldots$
 
 <Encart type="calcul" titre="0,999… = 1 : une définition honorée, pas un tour de magie">
 
-Qu'*est* $0{,}999\ldots$ ? Le cours n'a encore jamais dit ce que signifie une écriture décimale infinie — **posons-le ici** : un développement décimal *est* la série de ses chiffres. <Badge niveau="admis">Définition, posée à l'instant : sans elle, l'écriture $0{,}999\ldots$ ne désigne rien.</Badge> Donc :
+Qu'*est* $0{,}999\ldots$ ? Le cours n'a encore jamais dit ce que signifie une écriture décimale infinie — **posons-le ici** : un développement décimal $0{,}c_1 c_2 c_3\ldots$ — la donnée d'une suite de chiffres $(c_n)$ — *est* la série $\sum_{n\ge1} c_n/10^{n}$ de ses chiffres. <Badge niveau="admis">Définition, posée à l'instant : sans elle, l'écriture $0{,}999\ldots$ ne désigne rien.</Badge> Donc :
 
 $$0{,}999\ldots = \sum_{n=1}^{\infty} \frac{9}{10^{n}} = 9 \sum_{n=1}^{\infty} \left(\frac{1}{10}\right)^{n}.$$
+
+Deux libertés, à justifier une fois pour toutes : les sommes partielles de $\sum c\,a_n$ valent $c$ fois celles de $\sum a_n$ (distributivité finie, récurrence immédiate) ; et celles de la série amputée de ses premiers termes en diffèrent d'une constante. Les opérations sur les limites du chapitre 18 transportent alors les deux égalités aux sommes.
 
 La série géométrique de raison $\tfrac{1}{10}$, **privée de son terme $n=0$**, vaut $\tfrac{1}{1-1/10} - 1 = \tfrac{10}{9} - 1 = \tfrac{1}{9}$. Donc
 
@@ -103,7 +107,7 @@ Une condition s'impose d'abord, presque gratuite.
 
 <Encart type="calcul" titre="Condition nécessaire : le terme général doit tendre vers 0">
 
-Si $\sum u_n$ converge vers $S$, alors $S_n \to S$ et aussi $S_{n-1} \to S$. Or
+Si $\sum u_n$ converge vers $S$, alors $S_n \to S$ et aussi, pour $n \geq 1$, $S_{n-1} \to S$ (rang décalé d'un cran, chapitre 18). Or, pour $n \geq 1$,
 
 $$u_n = S_n - S_{n-1} \xrightarrow[\;n\to\infty\;]{} S - S = 0.$$
 
@@ -112,20 +116,20 @@ $$u_n = S_n - S_{n-1} \xrightarrow[\;n\to\infty\;]{} S - S = 0.$$
 
 <Encart type="calcul" titre="Oresme (~1350) : la série harmonique diverge">
 
-Considérons $\sum \tfrac{1}{n}$, dont le terme $\tfrac1n \to 0$. Regroupons les termes en **paquets dyadiques**. Le paquet $j$ (avec $j \geq 1$) va de l'indice $2^{j-1}+1$ à $2^{j}$ : il compte $2^{j-1}$ termes, chacun $\geq \tfrac{1}{2^{j}}$, donc
+Considérons $\sum_{n\ge1} \tfrac{1}{n}$, dont le terme $\tfrac1n \to 0$. Regroupons les termes en **paquets dyadiques** (découpage par puissances de $2$). Le paquet $j$ (avec $j \geq 1$) va de l'indice $2^{j-1}+1$ à $2^{j}$ : il compte $2^{j-1}$ termes, chacun $\geq \tfrac{1}{2^{j}}$, donc
 
 $$\frac{1}{2^{j-1}+1} + \cdots + \frac{1}{2^{j}} \;\geq\; 2^{j-1}\cdot\frac{1}{2^{j}} = \frac{1}{2}.$$
 
-Concrètement $\tfrac13+\tfrac14 \geq \tfrac14+\tfrac14 = \tfrac12$, puis $\tfrac15+\tfrac16+\tfrac17+\tfrac18 \geq 4\cdot\tfrac18 = \tfrac12$, etc. En empilant $k$ paquets :
+Concrètement $\tfrac13+\tfrac14 \geq \tfrac14+\tfrac14 = \tfrac12$, puis $\tfrac15+\tfrac16+\tfrac17+\tfrac18 \geq 4\cdot\tfrac18 = \tfrac12$, etc. En empilant $k$ paquets — l'empilement est une récurrence sur $k$ : $S_{2^{k+1}} = S_{2^{k}} + (\text{paquet } k{+}1)$, chaque paquet pesant au moins $\tfrac12$ — :
 
 $$S_{2^{k}} = 1 + \sum_{j=1}^{k}\Big(\tfrac{1}{2^{j-1}+1} + \cdots + \tfrac{1}{2^{j}}\Big) \;\geq\; 1 + k\cdot\frac12 = 1 + \frac{k}{2}.$$
 
 La suite croissante $(S_n)$ n'est donc **pas majorée** : pour tout $M$, l'<Prereq href="/maths/partie-v/suites-limites">archimédien</Prereq> fournit un $k$ avec $1 + \tfrac{k}{2} > M$. Or toute suite convergente est bornée (chapitre 18) : $(S_n)$ ne converge pas. On dit qu'elle *diverge vers $+\infty$* — locution imagée que nous n'aurons pas besoin de formaliser ici.
 
-<Badge niveau="demontre" slot="badge">Démontré par paquets dyadiques (Oresme, ~1350) — six siècles avant les $\varepsilon$.</Badge>
+<Badge niveau="demontre" slot="badge">Démontré par paquets dyadiques (Oresme, ~1350) — près de cinq siècles avant les $\varepsilon$.</Badge>
 </Encart>
 
-Voilà le **choc** pédagogique : les termes $\tfrac1n$ tendent vers $0$, et pourtant la somme explose. La condition « $u_n \to 0$ » est donc **nécessaire mais pas suffisante**, et la série harmonique en est le contre-exemple canonique. Sa divergence est d'une lenteur vertigineuse : il faudrait de l'ordre de $10^{43}$ termes pour que la somme dépasse seulement $100$ — un fait qui réclame le logarithme (pas encore construit), que nous ne prouverons donc pas ici. Retenons l'image : la somme grimpe sans fin, mais si lentement qu'aucune intuition finie ne l'atteint.
+Voilà le **choc** pédagogique : les termes $\tfrac1n$ tendent vers $0$, et pourtant la somme explose. La condition « $u_n \to 0$ » est donc **nécessaire mais pas suffisante**, et la série harmonique en est le contre-exemple canonique. Sa divergence est d'une lenteur vertigineuse : pour que la somme dépasse seulement $100$, il faudrait un nombre de termes qui s'écrit avec plus de quarante chiffres — ordre de grandeur que seul le logarithme (pas encore construit) permettrait d'établir, et que nous donnons donc comme une simple image, non comme un fait démontré. Retenons-la : la somme grimpe sans fin, mais si lentement qu'aucune intuition finie ne l'atteint.
 
 ### 4. Comparer pour conclure
 
@@ -137,9 +141,9 @@ Posons $S_n = \sum_{k=0}^{n} u_k$ et $T_n = \sum_{k=0}^{n} v_k$.
 
 - $u_k \geq 0$ rend $(S_n)$ **croissante** ;
 - $u_k \leq v_k$ donne $S_n \leq T_n$ ;
-- $(T_n)$ croît vers $T := \sum v_n$, et le théorème de convergence monotone dit précisément que $T$ est le **sup** des $T_n$ : donc $T_n \leq T$.
+- $(T_n)$ croît vers $T := \sum v_n$ — et, comme toute suite convergente, elle est bornée (chapitre 18) : la convergence monotone la fait donc tendre vers le **sup** de ses termes, que l'unicité de la limite identifie à $T$. Ainsi $T_n \leq T$.
 
-Ainsi $S_n \leq T_n \leq T$ : la suite $(S_n)$ est **croissante et majorée** par $T$. Le <Prereq href="/maths/partie-v/suites-limites">théorème de convergence monotone</Prereq> conclut qu'elle converge.
+Ainsi $S_n \leq T_n \leq T$ : la suite $(S_n)$ est **croissante et majorée** par $T$. Le <Prereq href="/maths/partie-v/suites-limites">théorème de convergence monotone</Prereq> conclut qu'elle converge. Et, en passant à la limite dans $S_n \leq T$ (chapitre 18), la somme elle-même vérifie $\sum u_n \leq T$ : ce bonus servira deux fois.
 
 <Badge niveau="demontre" slot="badge">Démontré par convergence monotone des sommes partielles positives.</Badge>
 </Encart>
@@ -150,31 +154,31 @@ Pour $n \geq 2$, on a $n^2 \geq n(n-1)$, donc
 
 $$0 \leq \frac{1}{n^{2}} \leq \frac{1}{n(n-1)} = \frac{1}{n-1} - \frac{1}{n}.$$
 
-La série majorante **télescope** : $\sum_{n=2}^{N}\big(\tfrac{1}{n-1}-\tfrac1n\big) = 1 - \tfrac{1}{N} \to 1$, elle converge. Par comparaison — appliquée aux séries démarrées au rang $2$ : ôter un nombre fini de termes de tête ne fait que translater les sommes partielles d'une constante, sans changer la nature —, $\sum \tfrac{1}{n^{2}}$ converge, et sa somme est $\leq 1 + 1 = 2$.
+La série majorante **télescope** : $\sum_{n=2}^{N}\big(\tfrac{1}{n-1}-\tfrac1n\big) = 1 - \tfrac{1}{N} \to 1$, elle converge. Par comparaison — appliquée aux séries démarrées au rang $2$ : ôter un nombre fini de termes de tête ne fait que translater les sommes partielles d'une constante, sans changer la nature —, $\sum_{n\ge1} \tfrac{1}{n^{2}}$ converge, et sa somme est $\leq 1 + 1 = 2$.
 
 <Badge niveau="demontre" slot="badge">Convergence démontrée par comparaison télescopique.</Badge>
 </Encart>
 
-Combien vaut-elle exactement ? Euler, en 1735, stupéfia l'Europe : la somme est $\tfrac{\pi^{2}}{6}$. Nous savons *qu'*elle converge ; sa valeur est un trésor pour plus tard.
+Combien vaut-elle exactement ? Euler, en 1735, stupéfia l'Europe : la somme est $\tfrac{\pi^{2}}{6}$. Nous savons *qu'*elle converge ; sa valeur est un trésor pour plus tard — le chapitre 26 le cueillera, au détour de la fonction $\zeta$.
 
-<Badge niveau="demontre">$\sum_{n\ge1} 1/n^{2} = \pi^{2}/6$ (Euler, 1735) : théorème avéré, cité ici hors de portée — nous n'avons encore ni $\pi$ ni les séries trigonométriques pour le prouver. <a href="https://fr.wikipedia.org/wiki/Problème_de_Bâle" target="_blank" rel="noopener">réf. ↗</a></Badge>
+<Badge niveau="demontre">$\sum_{n\ge1} 1/n^{2} = \pi^{2}/6$ (Euler, 1735) : théorème avéré, cité ici hors de portée — nous n'avons encore ni $\pi$ (il naîtra au chapitre 23) ni les séries trigonométriques pour le prouver. <a href="https://fr.wikipedia.org/wiki/Problème_de_Bâle" target="_blank" rel="noopener">réf. ↗</a></Badge>
 
 ### 5. L'ordre des termes compte : la convergence absolue
 
 <Encart type="plusloin" titre="Convergence absolue ⇒ convergence, et le vertige de Riemann">
 
-$\sum u_n$ est **absolument convergente** si $\sum |u_n|$ converge. Alors $\sum u_n$ converge.
+$\sum u_n$ est **absolument convergente** si $\sum |u_n|$ converge. <Badge niveau="admis">Définition : « absolument convergente ».</Badge> Alors $\sum u_n$ converge.
 
-*Preuve (séries réelles).* Posons $u_n^{+} = \max(u_n, 0)$ et $u_n^{-} = \max(-u_n, 0)$. Alors $0 \leq u_n^{+} \leq |u_n|$ et $0 \leq u_n^{-} \leq |u_n|$ ; par comparaison, $\sum u_n^{+}$ et $\sum u_n^{-}$ convergent. Comme $u_n = u_n^{+} - u_n^{-}$, la somme partielle $\sum u_k = \sum u_k^{+} - \sum u_k^{-}$ converge (différence de deux suites convergentes).
+*Preuve (séries réelles).* Posons $u_n^{+} = \max(u_n, 0)$ et $u_n^{-} = \max(-u_n, 0)$. Alors $0 \leq u_n^{+} \leq |u_n|$ et $0 \leq u_n^{-} \leq |u_n|$ ; par comparaison, $\sum u_n^{+}$ et $\sum u_n^{-}$ convergent. Comme $u_n = u_n^{+} - u_n^{-}$, la somme partielle $\sum_{k=0}^{n} u_k = \sum_{k=0}^{n} u_k^{+} - \sum_{k=0}^{n} u_k^{-}$ converge (différence de deux suites convergentes).
 
-*Le vertige (Riemann, 1854).* Si $\sum u_n$ converge **sans** converger absolument — dite *semi-convergente*, comme $\sum \tfrac{(-1)^{n+1}}{n}$ — alors en **réordonnant** ses termes on peut la faire converger vers **n'importe quel réel**, ou diverger. Sommer l'infini n'est donc **pas commutatif** en général.
+*Le vertige (Riemann, 1854).* Si $\sum u_n$ converge **sans** converger absolument — dite *semi-convergente*, comme $\sum_{n\ge1} \tfrac{(-1)^{n+1}}{n}$, dont la convergence, elle aussi citée sans preuve, se démontre par suites adjacentes des sommes partielles paires et impaires (chapitre 18) — alors en **réordonnant** ses termes on peut la faire converger vers **n'importe quel réel**, ou diverger. Sommer l'infini n'est donc **pas commutatif** en général.
 
-<Badge niveau="demontre" slot="badge">Le premier énoncé est démontré ci-dessus ; le théorème de réarrangement de Riemann, lui, est **cité sans preuve**, hors du parcours. <a href="https://fr.wikipedia.org/wiki/Théorème_de_réarrangement_de_Riemann" target="_blank" rel="noopener">réf. ↗</a> Leçon d'humilité : l'ordre des termes, invisible pour une somme finie, gouverne une somme infinie non absolument convergente.</Badge>
+<Badge niveau="demontre" slot="badge">L'implication « absolument convergente $\Rightarrow$ convergente » est démontrée ci-dessus ; le théorème de réarrangement de Riemann, lui, est **cité sans preuve**, hors du parcours. <a href="https://fr.wikipedia.org/wiki/Théorème_de_réarrangement_de_Riemann" target="_blank" rel="noopener">réf. ↗</a> Leçon d'humilité : l'ordre des termes, invisible pour une somme finie, gouverne une somme infinie non absolument convergente.</Badge>
 </Encart>
 
 ### 6. Le nombre $e$
 
-Voici un nombre neuf, défini **directement** par une série :
+Voici un nombre neuf, défini **directement** par une série — la **factorielle** qui la porte se définissant de proche en proche, $0! := 1$, $(n+1)! := (n+1) \cdot n!$, par la version « à rang » du théorème de récursion (chapitres 5 et 11) :
 
 $$e := \sum_{n=0}^{\infty} \frac{1}{n!} = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \cdots$$
 
@@ -193,14 +197,14 @@ Donc $\sum_{n\ge1}\tfrac{1}{n!} \leq \sum_{n\ge1}\tfrac{1}{2^{\,n-1}} = \sum_{m\
 
 $$e := \sum_{n=0}^{\infty}\frac{1}{n!}, \qquad 2 < e < 3.$$
 
-<Badge niveau="demontre" slot="badge">Convergence démontrée par comparaison géométrique ; nommer cette somme $e$ est une définition.</Badge>
+<Badge niveau="admis" slot="badge">Nommer cette somme $e$ est une définition.</Badge> <Badge niveau="demontre" slot="badge">La série converge, et $2 < e < 3$ : démontré par comparaison géométrique.</Badge>
 </Resultat>
 
 </Encart>
 
 <Encart type="calcul" titre="Contrôle du reste : e ≈ 2,71828">
 
-Le reste après le rang $n$ est $R_n = \sum_{k=n+1}^{\infty}\tfrac{1}{k!}$. Pour $k \geq n+1$,
+Le reste après le rang $n \geq 1$ est $R_n = \sum_{k=n+1}^{\infty}\tfrac{1}{k!}$ — série amputée de ses termes de tête, donc $R_n = e - \sum_{k=0}^{n}\tfrac{1}{k!}$, la liberté justifiée au §2. Pour $k \geq n+1$,
 
 $$k! = (n+1)!\,(n+2)(n+3)\cdots k \geq (n+1)!\,(n+1)^{\,k-n-1},$$
 
@@ -210,16 +214,16 @@ $$R_n \leq \frac{1}{(n+1)!}\cdot\frac{1}{1 - \frac{1}{n+1}} = \frac{1}{(n+1)!}\c
 
 et l'inégalité est **stricte** — non parce que les termes $k \geq n+2$ sont strictement plus petits (le strict ne passe pas à la limite, chapitre 18), mais parce que le terme $k = n+2$ accuse un **déficit fixe**, qui manque à toutes les sommes partielles, donc à la limite : $R_n < \tfrac{1}{n \cdot n!}$.
 
-Avec $n=7$ : $R_7 < \tfrac{1}{7\cdot 5040} < 3\cdot 10^{-5}$, et $\sum_{k=0}^{7}\tfrac{1}{k!} = 2{,}71825\ldots$, d'où $e = 2{,}71828\ldots$
+Avec $n=7$ : $R_7 < \tfrac{1}{7\cdot 5040} < 3\cdot 10^{-5}$ ; et, dans l'autre sens, $R_7$ dépasse la somme de ses deux premiers termes, $\tfrac{1}{8!} + \tfrac{1}{9!} = \tfrac{10}{9!} > 2{,}75\cdot 10^{-5}$ (la somme majore ses sommes partielles, on l'a vu). Comme $\sum_{k=0}^{7}\tfrac{1}{k!} = 2{,}7182539\ldots$, l'encadrement serre $e$ entre $2{,}718281$ et $2{,}718283$ : $e = 2{,}71828\ldots$
 
-<Badge niveau="demontre" slot="badge">Encadrement $R_n < \tfrac{1}{n\cdot n!}$ démontré : il livre $e$ avec autant de décimales voulues — et va nous servir à bien plus.</Badge>
+<Badge niveau="demontre" slot="badge">Encadrement $R_n < \tfrac{1}{n\cdot n!}$ démontré : il livre $e$ avec autant de décimales voulues — et va servir, dès l'encart suivant, à prouver l'irrationalité de $e$.</Badge>
 </Encart>
 
 Depuis $\sqrt{2}$, nous n'avions plus prouvé qu'un nombre était irrationnel. Voici la seconde preuve du cours — d'une **autre nature** : là où $\sqrt2$ tombait par un argument arithmétique de parité, $e$ tombe par un argument **analytique**, l'encadrement d'un reste.
 
 <Encart type="calcul" titre="Le bijou : e est irrationnel (Fourier, 1815)">
 
-Par l'absurde, supposons $e = \tfrac{p}{q}$ avec $p, q \in \mathbb{N}^{*}$. Comme $2 < e < 3$, $e$ n'est pas entier, donc $q \geq 2$.
+Par l'absurde, supposons $e = \tfrac{p}{q}$ avec $p, q \in \mathbb{N}$ non nuls. Comme $2 < e < 3$, $e$ n'est pas entier, donc $q \geq 2$.
 
 **Étape 1 — un candidat entier.** Multiplions par $q!$ l'écart entre $e$ et sa somme partielle :
 
@@ -233,7 +237,7 @@ $$x := q!\left(e - \sum_{n=0}^{q}\frac{1}{n!}\right) = q!\,e - \sum_{n=0}^{q}\fr
 
 $$x = q!\,R_q < q!\cdot\frac{1}{q\cdot q!} = \frac{1}{q} \leq \frac{1}{2} < 1.$$
 
-**Conclusion.** $x$ est un entier vérifiant $0 < x < 1$. Mais **aucun entier n'habite entre $0$ et $1$** : contradiction. L'hypothèse $e = p/q$ était absurde.
+**Conclusion.** $x$ est un entier vérifiant $0 < x < 1$. Mais **aucun entier n'habite entre $0$ et $1$** (un entier $x > 0$ vérifie $x \geq 1$ — <Prereq href="/maths/partie-ii/entiers-relatifs">chapitre 6</Prereq>, transporté par les plongements des chapitres 7 et 8) : contradiction. L'hypothèse $e = p/q$ était absurde.
 
 <Resultat label="Irrationalité de e">
 
