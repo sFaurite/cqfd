@@ -14,7 +14,7 @@ import Tournant from '../../../components/Tournant.astro';
 
 ## Faire des mathématiques *sur* les mathématiques
 
-Depuis vingt-trois chapitres, nous démontrons. Un théorème, c'est <Prereq href="/maths/partie-i/methode-axiomatique">une suite finie d'énoncés</Prereq> menant des axiomes à une conclusion, et nous nous en servons comme d'un outil transparent : on l'emploie, on ne le regarde pas. Ce chapitre opère un **renversement du regard** — la démonstration elle-même devient un **objet mathématique**, qu'on peut compter et coder. Nous allons faire des mathématiques *sur* les mathématiques.
+Depuis vingt-trois chapitres, nous démontrons. Un théorème, c'est l'aboutissement d'<Prereq href="/maths/partie-i/methode-axiomatique">une suite finie d'énoncés</Prereq> menant des axiomes à une conclusion, et nous nous en servons comme d'un outil transparent : on l'emploie, on ne le regarde pas. Ce chapitre opère un **renversement du regard** — la démonstration elle-même devient un **objet mathématique**, qu'on peut compter et coder. Nous allons faire des mathématiques *sur* les mathématiques.
 
 <Hypotheses titre="Le cadre de ce chapitre">
 
@@ -29,7 +29,7 @@ David Hilbert rêvait d'un socle définitif : un système d'axiomes à la fois *
 
 ## L'arithmétisation : coder le langage par des nombres
 
-L'idée de génie tient en une phrase : **à chaque symbole, chaque formule, chaque démonstration, associons un entier**. Fixons un code pour chaque signe du langage — disons, pour l'exemple, $c(\texttt{0}) = 1$ et $c(\texttt{=}) = 2$. Une formule est une suite finie de symboles ; codons-la par un produit de **puissances de premiers successifs**, l'exposant du $k$-ième premier étant le code du $k$-ième symbole.
+L'idée de génie tient en une phrase : **à chaque symbole, chaque formule, chaque démonstration, associons un entier**. Fixons pour chaque signe du langage un code entier $\geq 1$ (un code nul rendrait le signe invisible dans la factorisation) — disons, pour l'exemple, $c(\texttt{0}) = 1$ et $c(\texttt{=}) = 2$. Une formule est une suite finie de symboles ; codons-la par un produit de **puissances de premiers successifs**, l'exposant du $k$-ième premier étant le code du $k$-ième symbole.
 
 <Encart type="calcul" titre="Coder « 0 = 0 » — puis le décoder">
 
@@ -41,13 +41,13 @@ Réciproquement, partez de $90$ et factorisez : $90 = 2^1 \cdot 3^2 \cdot 5^1$. 
 
 </Encart>
 
-Une démonstration étant une suite *finie* de formules, elle se code de même — un entier encodant la suite des entiers qui encodent ses formules. Tout se numérote, exactement comme <Prereq href="/maths/partie-iii/denombrables">les suites finies se rangent en une file dénombrable</Prereq>. La conséquence est stupéfiante :
+Une démonstration étant une suite *finie* de formules, elle se code de même — un entier encodant la suite des entiers qui encodent ses formules. Tout se numérote, exactement comme <Prereq href="/maths/partie-iii/denombrables">les suites finies se rangent en une file dénombrable</Prereq>. Fixons enfin, une fois pour toutes, un système d'axiomes $T$ dont une machine sait reconnaître les axiomes — ce sera l'hypothèse (ii) du théorème à venir — : « démonstration » s'entend désormais *dans $T$*. La conséquence est stupéfiante :
 
 <Resultat label="L'arithmétique parle d'elle-même">
 
-La relation « $n$ code une démonstration de la formule codée $m$ » est **arithmétique** : une machine peut la vérifier. On note $\mathrm{Dem}(m)$ l'énoncé « il existe $n$ tel que $n$ code une démonstration de $m$ ».
+La relation « $n$ code une démonstration de la formule codée $m$ » est **arithmétique** — exprimable dans le langage des entiers — et, mieux, une machine peut la vérifier (« machine » s'entend au sens intuitif ; l'aveu précis attendra l'encart final, avec Turing). On note $\mathrm{Dem}(m)$ l'énoncé « il existe $n$ tel que $n$ code une démonstration de $m$ ».
 
-<Badge niveau="demontre" slot="badge">Construction explicite de Gödel : « être une preuve de » est une relation primitive récursive, exprimable dans l'arithmétique. Détails : <a href="https://plato.stanford.edu/entries/goedel-incompleteness/" target="_blank" rel="noopener">SEP ↗</a></Badge>
+<Badge niveau="demontre" slot="badge">Construction explicite de Gödel : « être une preuve de » est une relation primitive récursive — un sens précis de « mécaniquement vérifiable » —, exprimable dans l'arithmétique. La phrase « On note… », elle, est une simple notation, du ressort du bleu. Détails : <a href="https://plato.stanford.edu/entries/goedel-incompleteness/" target="_blank" rel="noopener">SEP ↗</a></Badge>
 
 </Resultat>
 
@@ -65,14 +65,14 @@ Pour toute propriété $P(x)$ exprimable dans le système, il existe un énoncé
 
 $$T \vdash \big( G \iff P(\ulcorner G \urcorner) \big).$$
 
-Autrement dit, $G$ « affirme » que son propre code possède la propriété $P$.
+Lire $T \vdash \varphi$ : « $\varphi$ est démontrable dans $T$ » ($T \nvdash \varphi$ en sera la négation). Autrement dit, $G$ « affirme » que son propre code possède la propriété $P$.
 
 <Badge niveau="demontre" slot="badge">Démontré (Gödel, puis Carnap). La construction est explicite, via une fonction de substitution codée arithmétiquement. <a href="https://en.wikipedia.org/wiki/Diagonal_lemma" target="_blank" rel="noopener">réf. (en) ↗</a></Badge>
 
 </Resultat>
 
 <Encart type="plusloin" titre="Esquisse honnête : la fonction de substitution">
-Le cœur technique est une fonction $\mathrm{sub}(a, b)$ qui, à partir du code $a$ d'une formule à une variable libre et d'un nombre $b$, renvoie le code de la formule obtenue en substituant le *chiffre* de $b$ à la variable. On montre qu'elle est calculable, donc exprimable dans l'arithmétique. On pose alors $D(x) := P\big(\mathrm{sub}(x,x)\big)$, de code $d$, puis $G := D(d)$. Un calcul direct donne $G \iff P\big(\mathrm{sub}(d,d)\big) \iff P(\ulcorner G \urcorner)$. C'est technique, mais parfaitement rigoureux : aucune magie, une substitution qui se mord la queue.
+Le cœur technique est une fonction $\mathrm{sub}(a, b)$ qui, à partir du code $a$ d'une formule à une variable libre et d'un nombre $b$, renvoie le code de la formule obtenue en substituant le *chiffre* de $b$ — son **numéral**, le terme qui désigne $b$ dans le langage — à la variable. On montre qu'elle est calculable, donc exprimable dans l'arithmétique — ce « donc » est un théorème à part entière, la *représentabilité* des fonctions calculables, que la construction citée établit. On pose alors $D(x) := P\big(\mathrm{sub}(x,x)\big)$, de code $d$, puis $G := D(d)$. Un calcul direct donne $G \iff P\big(\mathrm{sub}(d,d)\big) \iff P(\ulcorner G \urcorner)$. C'est technique, mais parfaitement rigoureux : aucune magie, une substitution qui se mord la queue.
 </Encart>
 
 ## Premier théorème d'incomplétude
@@ -83,21 +83,21 @@ Appliquons le lemme diagonal à la propriété « ne pas être démontrable », 
 
 Soit $T$ un système **(i)** cohérent, **(ii)** récursivement axiomatisable, **(iii)** assez riche pour l'arithmétique. Alors il existe un énoncé $G$ que $T$ ne peut ni démontrer ni réfuter.
 
-<Badge niveau="demontre" slot="badge">Théorème de 1931, rigoureusement établi. Ce n'est ni une opinion ni une conjecture : c'est un théorème, aussi solide que $2+2=4$. Preuve complète : <a href="https://plato.stanford.edu/entries/goedel-incompleteness/" target="_blank" rel="noopener">SEP ↗</a></Badge>
+<Badge niveau="demontre" slot="badge">Théorème de 1931 — sous l'ω-cohérence chez Gödel ; la forme ci-dessus, sous la seule cohérence, est due à Rosser (1936), voir l'encart des puristes. Ce n'est ni une opinion ni une conjecture : c'est un théorème, aussi solide que $2+2=4$. Preuve complète : <a href="https://plato.stanford.edu/entries/goedel-incompleteness/" target="_blank" rel="noopener">SEP ↗</a></Badge>
 
 </Resultat>
 
-Les **trois** hypothèses sont indispensables. « Récursivement axiomatisable » veut dire **une machine peut vérifier si un texte donné est un axiome**. Sans elle, l'énoncé devient *faux* : l'ensemble de tous les énoncés vrais de $\mathbb{N}$ est, lui, complet — mais sa liste d'axiomes n'est énumérable par aucun algorithme. Retenez-le : oublier (ii), c'est énoncer une contre-vérité. (Que cette liste-là échappe à tout algorithme est d'ailleurs une conséquence du théorème *lui-même* : si l'arithmétique vraie était récursivement axiomatisable, cohérente et complète, le théorème s'appliquerait à elle et la rendrait incomplète — boucle fermée.)
+Les **trois** hypothèses sont indispensables. « Récursivement axiomatisable » veut dire **une machine peut vérifier si un texte donné est un axiome** — le chapitre 1 disait « énumérer les axiomes » : version en apparence plus faible, équivalente en réalité quant aux théorèmes produits (astuce de Craig, hors parcours). Sans elle, l'énoncé devient *faux* : l'ensemble de tous les énoncés vrais de $\mathbb{N}$ est, lui, complet (tout énoncé est vrai ou faux dans $\mathbb{N}$ : l'un des deux figure parmi les axiomes) — mais sa liste d'axiomes n'est énumérable par aucun algorithme. Retenez-le : oublier (ii), c'est énoncer une contre-vérité. (Que cette liste-là échappe à tout algorithme est d'ailleurs une conséquence du théorème *lui-même* : si l'arithmétique vraie était récursivement axiomatisable, cohérente et complète, le théorème s'appliquerait à elle et la rendrait incomplète — boucle fermée.)
 
 <Encart type="calcul" titre="Le raisonnement des deux cas">
 
 $G$ dit « $G$ n'est pas démontrable », c'est-à-dire $G \iff \lnot\,\mathrm{Dem}(\ulcorner G \urcorner)$.
 
-**Cas 1 — supposons $T \vdash G$.** Il existe alors une démonstration de $G$ : un certain $n$ la code, donc $\mathrm{Dem}(\ulcorner G\urcorner)$ est vrai et $T \vdash \mathrm{Dem}(\ulcorner G \urcorner)$. Mais $G$ équivaut à $\lnot\,\mathrm{Dem}(\ulcorner G\urcorner)$, d'où $T \vdash \lnot\,\mathrm{Dem}(\ulcorner G\urcorner)$ également. $T$ démontre une chose *et* son contraire : il est **incohérent**, contre (i). Donc $T \nvdash G$.
+**Cas 1 — supposons $T \vdash G$.** Il existe alors une démonstration de $G$ : un certain $n$ la code, donc $\mathrm{Dem}(\ulcorner G\urcorner)$ est vrai — et c'est ici que l'hypothèse (iii) travaille : un système assez riche pour l'arithmétique reflète en théorème toute vérification mécanique vraie de ce type, donc $T \vdash \mathrm{Dem}(\ulcorner G \urcorner)$. Mais $G$ équivaut à $\lnot\,\mathrm{Dem}(\ulcorner G\urcorner)$, d'où $T \vdash \lnot\,\mathrm{Dem}(\ulcorner G\urcorner)$ également. $T$ démontre une chose *et* son contraire : il est **incohérent**, contre (i). Donc $T \nvdash G$.
 
 **Cas 2 — supposons $T \vdash \lnot G$.** Alors $T \vdash \mathrm{Dem}(\ulcorner G\urcorner)$ : $T$ affirme qu'une preuve de $G$ existe. Or le cas 1 vient d'établir qu'aucune n'existe réellement. Pour en tirer $T \nvdash \lnot G$, il faut un cran de plus que la seule cohérence — l'**ω-cohérence**, ou l'astuce de Rosser (voir ci-dessous).
 
-**Conclusion.** $T$ ne démontre ni $G$ ni $\lnot G$ : l'énoncé $G$ est **indécidable** dans $T$.
+**Conclusion.** $T$ ne démontre ni $G$ ni $\lnot G$ — le premier volet sous la seule cohérence, le second au prix du cran annoncé, que le témoin raffiné de Rosser permet d'économiser — : l'énoncé est **indécidable** dans $T$.
 
 $$\boxed{\;T \nvdash G \quad \text{et} \quad T \nvdash \lnot G\;}$$
 
@@ -107,25 +107,25 @@ $$\boxed{\;T \nvdash G \quad \text{et} \quad T \nvdash \lnot G\;}$$
 La version originale de Gödel suppose $T$ *ω-cohérent* : $T$ ne démontre pas $\exists x\, \varphi(x)$ tout en réfutant $\varphi(0), \varphi(1), \varphi(2), \dots$ un à un. En 1936, Rosser a raffiné $G$ en un énoncé plus rusé (« à toute preuve de moi correspond une preuve plus courte de ma négation »), ramenant l'hypothèse à la **seule cohérence**. L'esquisse principale ci-dessus escamote ce point au cas 2 : nous le signalons plutôt que de le cacher.
 </Encart>
 
-Vient alors la lecture **sémantique**, où chaque mot pèse — et où une hypothèse discrète doit être avouée. Le cas 1 a prouvé que $G$ n'est pas démontrable dans $T$ : aucun entier ne code de preuve de $G$, donc $\mathrm{Dem}(\ulcorner G\urcorner)$ est **faux dans $\mathbb{N}$** (la relation de codage, mécanique, s'y évalue sans ambiguïté). Pour en conclure que $G$ lui-même est *vrai* dans $\mathbb{N}$, il faut lire l'équivalence $G \iff \lnot\mathrm{Dem}(\ulcorner G\urcorner)$ **dans $\mathbb{N}$** — ce qui suppose que les théorèmes de $T$ y soient vrais, autrement dit que $T$ soit **correct** vis-à-vis du modèle standard. C'est le cas des systèmes usuels (les axiomes arithmétiques de PA, ou de ZF, sont vrais dans $\mathbb{N}$) ; sans cette hypothèse de correction, on garde l'indémontrabilité, mais plus la vérité.
+Vient alors la lecture **sémantique**, où chaque mot pèse — et où une hypothèse discrète doit être avouée. Le cas 1 a prouvé que $G$ n'est pas démontrable dans $T$ : aucun entier ne code de preuve de $G$, donc $\mathrm{Dem}(\ulcorner G\urcorner)$ est **faux dans $\mathbb{N}$** (la relation de codage, mécanique, s'y évalue sans ambiguïté). Pour en conclure que $G$ lui-même est *vrai* dans $\mathbb{N}$, il faut lire l'équivalence $G \iff \lnot\mathrm{Dem}(\ulcorner G\urcorner)$ **dans $\mathbb{N}$** — ce qui suppose que les théorèmes de $T$ y soient vrais, autrement dit que $T$ soit **correct** vis-à-vis du modèle standard. C'est le cas de PA, dont les axiomes sont vrais dans $\mathbb{N}$ ; pour ZF, dont les axiomes parlent d'ensembles, la correction s'entend ainsi : ses théorèmes *arithmétiques* sont vrais dans $\mathbb{N}$ — une confiance de même nature que celle du chapitre 1 sur sa cohérence, un cran au-dessus même, que nous affichons plutôt que de la taire. Sans cette hypothèse de correction, on garde l'indémontrabilité, mais plus la vérité.
 
 <Resultat label="Vrai, mais indémontrable">
 
-Si les axiomes de $T$ sont vrais dans $\mathbb{N}$, il existe un énoncé $G$ **vrai dans $\mathbb{N}$** et pourtant **indémontrable dans $T$**.
+Si $T$ remplit (ii) et (iii) et est **correct** vis-à-vis du modèle standard — ses théorèmes arithmétiques sont vrais dans $\mathbb{N}$ —, il existe un énoncé $G$ **vrai dans $\mathbb{N}$** et pourtant **indémontrable dans $T$**.
 
-<Badge niveau="demontre" slot="badge">« Vrai » est ici sémantique (dans le modèle standard $\mathbb{N}$), « indémontrable » est syntaxique (dans $T$) — et l'hypothèse de **correction** de $T$, souvent tue, est affichée dans l'énoncé. Les confondre ou l'omettre, c'est perdre le théorème.</Badge>
+<Badge niveau="demontre" slot="badge">Raisonnement déroulé ci-dessus, à partir du cas 1. « Vrai » est ici sémantique (dans le modèle standard $\mathbb{N}$), « indémontrable » est syntaxique (dans $T$) — et l'hypothèse de **correction** de $T$, souvent tue, est affichée dans l'énoncé. Les confondre ou l'omettre, c'est perdre le théorème.</Badge>
 
 </Resultat>
 
 ## Second théorème : le système ne peut pas se porter lui-même
 
-Le cas 1 ci-dessus, « si $T$ est cohérent alors $T \nvdash G$ », est un raisonnement fini, arithmétisable *dans $T$ lui-même* : il y devient l'implication interne $\mathrm{Coh}(T) \Rightarrow G$. Ce « donc » cache le vrai travail du second théorème : la formalisation exige que $\mathrm{Dem}$ vérifie trois propriétés internes — les **conditions de dérivabilité** de Hilbert–Bernays–Löb (par exemple : si $T \vdash \varphi$, alors $T \vdash \mathrm{Dem}(\ulcorner\varphi\urcorner)$) —, vérifiées pour les systèmes usuels au prix d'un travail technique considérable, que nous citons sans le dérouler. Une fois ce travail fait : si $T$ démontrait $\mathrm{Coh}(T)$, il démontrerait $G$ — ce que le premier théorème interdit.
+Le cas 1 ci-dessus, « si $T$ est cohérent alors $T \nvdash G$ », est un raisonnement fini, arithmétisable *dans $T$ lui-même* : il y devient l'implication interne $\mathrm{Con}(T) \Rightarrow G$. Ce passage du dehors au dedans cache le vrai travail du second théorème : la formalisation exige que $\mathrm{Dem}$ vérifie trois propriétés internes — les **conditions de dérivabilité** de Hilbert–Bernays–Löb (par exemple : si $T \vdash \varphi$, alors $T \vdash \mathrm{Dem}(\ulcorner\varphi\urcorner)$) —, vérifiées pour les systèmes usuels au prix d'un travail technique considérable, que nous citons sans le dérouler. Une fois ce travail fait : si $T$ démontrait $\mathrm{Con}(T)$, il démontrerait $G$ — ce que le premier théorème interdit.
 
 <Resultat label="Second théorème d'incomplétude (Gödel, 1931)">
 
-Si $T$ est cohérent (et remplit (ii), (iii)), alors $T$ ne démontre pas l'énoncé arithmétique $\mathrm{Coh}(T)$ affirmant sa propre cohérence — l'énoncé « $\texttt{0=1}$ n'est pas démontrable ».
+Si $T$ est cohérent (et remplit (ii), (iii)), alors $T$ ne démontre pas l'énoncé arithmétique $\mathrm{Con}(T)$ affirmant sa propre cohérence — l'énoncé « $\texttt{0=1}$ n'est pas démontrable ».
 
-<Badge niveau="demontre" slot="badge">Obtenu en formalisant la preuve du premier théorème à l'intérieur de $T$ : le « cas 1 » devient lui-même un théorème arithmétique.</Badge>
+<Badge niveau="demontre" slot="badge">Obtenu en formalisant la preuve du premier théorème à l'intérieur de $T$ : le « cas 1 » devient lui-même un théorème arithmétique. Preuve complète, conditions de dérivabilité incluses : <a href="https://plato.stanford.edu/entries/goedel-incompleteness/" target="_blank" rel="noopener">SEP ↗</a></Badge>
 
 </Resultat>
 
@@ -143,7 +143,7 @@ Nous **travaillons dans ZF** par un choix assumé — un siècle sans contradict
 
 Aussi important que les théorèmes eux-mêmes : ce qu'on leur fait dire à tort.
 
-- **Pas « tout est relatif ».** L'immense majorité des énoncés utiles reste tranchée ; l'incomplétude ne frappe que des énoncés soigneusement fabriqués (ou rares et pointus, comme Goodstein plus bas), pas $2+2=4$.
+- **Pas « tout est relatif ».** L'incomplétude n'empêche pas les systèmes usuels de trancher les énoncés qui font vivre les mathématiques ordinaires — à commencer par $2+2=4$ ; elle garantit seulement l'existence d'énoncés qui leur échappent, soigneusement fabriqués, ou naturels mais pointus comme Goodstein plus bas.
 - **Uniquement les systèmes formels récursivement axiomatisables.** Ces théorèmes ne parlent pas de « la pensée » ni de « la vérité en général ». Les extrapolations de type Lucas–Penrose (« l'esprit humain dépasserait toute machine ») sont **débattues philosophiquement** — nous les mentionnons sans aucun badge, car ce ne sont pas des théorèmes.
 - **Incomplétude n'est pas incohérence.** $T$ n'est pas contradictoire ; il est seulement incapable de tout trancher.
 - **Pas « la cohérence est indémontrable dans l'absolu ».** Elle est indémontrable *de l'intérieur*. En s'extrayant vers un système plus vaste, on peut la prouver : Gentzen a démontré dès 1936 la cohérence de l'arithmétique de Peano, au prix d'une récurrence transfinie (jusqu'à l'ordinal $\varepsilon_0$) que Peano ne sait pas justifier lui-même. Mais le gain est une cohérence **relative** : la confiance n'est pas éliminée, elle est déplacée vers le système hôte — qui ne peut pas davantage prouver la sienne. <Badge niveau="demontre">Preuve de Gentzen (1936), classique : $\mathrm{Con(PA)}$ relativement à la récurrence jusqu'à $\varepsilon_0$, pas dans l'absolu. <a href="https://en.wikipedia.org/wiki/Gentzen's_consistency_proof" target="_blank" rel="noopener">réf. (en) ↗</a></Badge>
@@ -159,20 +159,20 @@ Aussi important que les théorèmes eux-mêmes : ce qu'on leur fait dire à tort
 
 Partant de *n'importe quel* entier, la suite de Goodstein finit par atteindre $0$.
 
-<Badge niveau="demontre" slot="badge">Théorème de ZF (Goodstein, 1944), **cité avec son mécanisme** : à la suite d'entiers qui explose on associe une suite d'**ordinaux** qui, elle, décroît *strictement* — et une suite strictement décroissante d'ordinaux ne peut être infinie. Honnêteté : les ordinaux transfinis et leur bonne fondation ne sont **pas** construits dans ce cours (le chapitre 10 l'avait annoncé) — l'idée est donnée, la preuve vit hors parcours. <a href="https://fr.wikipedia.org/wiki/Théorème_de_Goodstein" target="_blank" rel="noopener">réf. ↗</a></Badge>
+<Badge niveau="demontre" slot="badge">Théorème de ZF (Goodstein, 1944), **cité avec son mécanisme** : à la suite d'entiers qui explose on associe une suite d'**ordinaux** qui, elle, décroît *strictement* — et une suite strictement décroissante d'ordinaux ne peut être infinie. Honnêteté : les ordinaux transfinis et leur bonne fondation — et jusqu'à l'écriture en base $b$ héréditaire que l'encart manipule — ne sont **pas** construits dans ce cours (le chapitre 10 l'avait annoncé) — l'idée est donnée, la preuve vit hors parcours. <a href="https://fr.wikipedia.org/wiki/Théorème_de_Goodstein" target="_blank" rel="noopener">réf. ↗</a></Badge>
 
 </Resultat>
 
 Et voici le second étage, jumeau de celui du <Prereq href="/maths/partie-iii/hypothese-continu">chapitre sur l'hypothèse du continu</Prereq> : ce même énoncé est **indémontrable dans l'arithmétique de Peano** (Kirby–Paris, 1982). La grille est exactement la même — deux badges, deux niveaux :
 
-<Badge niveau="indecidable">Ni prouvable ni réfutable dans PA (Kirby–Paris, 1982) : la preuve réclame des ordinaux transfinis dont PA ne dispose pas. Exactement le statut de CH dans ZFC, un étage plus bas — mais dans ZF, plus riche, il est un théorème (mécanisme cité ci-dessus, preuve hors parcours). Indécidable *dans PA*, pas dans ZF.</Badge>
+<Badge niveau="indecidable">Ni prouvable ni réfutable dans PA (Kirby–Paris, 1982) : la preuve réclame des ordinaux transfinis — plus exactement leur bonne fondation jusqu'à $\varepsilon_0$, que PA sait coder mais non démontrer. Le statut de CH dans ZFC, un étage plus bas (au conditionnel près : l'indépendance de CH suppose Con(ZF), celle de Goodstein dans PA n'en a pas besoin) — mais dans ZF, plus riche, il est un théorème (mécanisme cité ci-dessus, preuve hors parcours). Indécidable *dans PA*, pas dans ZF. <a href="https://fr.wikipedia.org/wiki/Théorème_de_Goodstein" target="_blank" rel="noopener">réf. ↗</a></Badge>
 
 **La dette du chapitre 13, soldée :** l'indépendance de CH tient à deux méta-théorèmes à part entière — Gödel, *The Consistency of the Continuum Hypothesis* (1940), pour la non-réfutabilité, puis Cohen, *Set Theory and the Continuum Hypothesis* (1966), pour la non-démontrabilité — et ne découle pas du premier théorème d'incomplétude ; ce sont eux que le chapitre 13 citait.
 
-Le théorème de **Paris–Harrington** (une variante finie du théorème de Ramsey) offre un second exemple naturel du même phénomène. Ces énoncés prouvent, sur pièces, notre quatrième mise en garde : indécidable *dans un système* n'a jamais voulu dire inconnaissable.
+Le théorème de **Paris–Harrington** (une variante finie du théorème de Ramsey) offre un second exemple naturel du même phénomène. <Badge niveau="indecidable">Théorème de ZF, ni prouvable ni réfutable dans PA — même grille que Goodstein. Cité : J. Paris et L. Harrington, *A Mathematical Incompleteness in Peano Arithmetic* (1977). <a href="https://en.wikipedia.org/wiki/Paris%E2%80%93Harrington_theorem" target="_blank" rel="noopener">réf. (en) ↗</a></Badge> Ces énoncés prouvent, sur pièces, notre quatrième mise en garde : indécidable *dans un système* n'a jamais voulu dire inconnaissable.
 
 <Encart type="plusloin" titre="La même diagonale en informatique : l'arrêt de Turing">
-En 1936, Alan Turing a démontré qu'aucun algorithme ne peut décider, pour tout programme et toute entrée, si le programme s'arrête. La preuve ? Une machine qui s'auto-examine : supposez un décideur d'arrêt $H$, fabriquez le programme $D$ qui « boucle si $H$ dit que $D$ s'arrête, et s'arrête sinon », puis demandez à $H$ ce que fait $D$ sur lui-même. Contradiction — la diagonale, encore. Incomplétude et indécidabilité de l'arrêt sont les deux visages du même geste (clin d'œil aux processeurs qui, ailleurs, exécutent ces programmes). <Badge niveau="demontre">Théorème de Turing (1936) : l'argument diagonal est donné en entier dans son principe ; sa formalisation (la définition précise des machines) dépasse ce cours. <a href="https://fr.wikipedia.org/wiki/Problème_de_l%27arrêt" target="_blank" rel="noopener">réf. ↗</a></Badge>
+En 1936, Alan Turing a démontré qu'aucun algorithme ne peut décider, pour tout programme et toute entrée, si le programme s'arrête. La preuve ? Une machine qui s'auto-examine : supposez un décideur d'arrêt $H$, fabriquez le programme $D$ qui, recevant un programme $P$, « boucle si $H$ dit que $P$ appliqué à lui-même s'arrête, et s'arrête sinon », puis demandez à $H$ ce que fait $D$ sur lui-même. Contradiction — la diagonale, encore. Incomplétude et indécidabilité de l'arrêt sont les deux visages du même geste (clin d'œil aux processeurs qui, ailleurs, exécutent ces programmes). <Badge niveau="demontre">Théorème de Turing (1936) : l'argument diagonal est donné en entier dans son principe ; sa formalisation (la définition précise des machines) dépasse ce cours. <a href="https://fr.wikipedia.org/wiki/Problème_de_l%27arrêt" target="_blank" rel="noopener">réf. ↗</a></Badge>
 </Encart>
 
-L'édifice ne peut pas se porter lui-même — et pourtant il tient, un siècle de pratique en témoigne. Nous avons croisé, quatre fois déjà, un axiome que nous n'avons jamais adopté : dans la réunion dénombrable, dans la caractérisation séquentielle, dans l'infini de Dedekind — sous sa forme dénombrable — et dans la trichotomie des cardinaux, qui le réclame tout entier. Au chapitre suivant, il est temps de le regarder en face, avec ses trésors et ses monstres — l'**axiome du choix**.
+L'édifice ne peut pas se porter lui-même — et pourtant il tient, un siècle de pratique en témoigne. Nous avons croisé, six fois déjà, un axiome que nous n'avons jamais adopté : quatre fois où l'énoncé lui-même échappe à ZF — dans la réunion dénombrable, dans la caractérisation séquentielle, dans l'infini de Dedekind sous sa forme dénombrable, et dans la trichotomie des cardinaux, qui le réclame tout entier — et deux fois où seule notre preuve a préféré sa voie, dans les bornes atteintes et dans Heine. Au chapitre suivant, il est temps de le regarder en face, avec ses trésors et ses monstres — l'**axiome du choix**.
